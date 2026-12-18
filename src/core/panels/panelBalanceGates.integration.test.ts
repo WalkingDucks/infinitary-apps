@@ -1,16 +1,16 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { undeclaredIntegrationMessage } from "@shared/personal/manifest";
 import { afterEach, expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
-import { disposableCustody } from "../../../tests/helpers/disposableCustody";
+import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { IntegrationSettingsStore, IntegrationsService } from "../integrations";
 import { PanelAsks } from "../integrations/panelAsks";
 import { mcpIntegration } from "../integrations/providers/mcp/mcpIntegration";
 import { PersonalStore } from "../personal/personalStore";
-import { ProtectedSecrets } from "../secrets/protected";
-import { SecretsSettings } from "../secrets/settings";
+import type { SecretsSettings } from "../secrets/settings";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { PanelRuntimes } from "./panelRuntimes";
 import { PanelStops } from "./panelStops";
@@ -22,27 +22,10 @@ afterEach(async () => {
   for (const close of opened.splice(0)) await close();
 });
 
-// The approved offline balance plan requires these gates together, without a provider call.
+// One case keeps the saved Secrets reference from the panel setup for the locked and unlocked cold starts.
 it("holds a scoped panel call for a single approval and refuses locked cold starts", async () => {
   const root = scratchDir("panel-balance-");
-  const secretDir = scratchDir("panel-balance-secrets-");
-  const custody = disposableCustody();
-  const makeKeys = () =>
-    new SecretsSettings({
-      open: (initialize) =>
-        ProtectedSecrets.open({
-          dir: secretDir,
-          custody,
-          initialize,
-          environment: () => ({}),
-          authentication: { available: async () => true, confirm: async () => true },
-        }),
-      raise: () => {
-        throw new Error("Unexpected Secrets approval");
-      },
-      withdraw: () => {},
-      changed: () => {},
-    });
+  const secrets = integrationKeys({ answer: undefined });
   let service: IntegrationsService;
   const panelAsks = new PanelAsks(root);
   const h = setup(fakeCrewmate(), {
@@ -77,7 +60,7 @@ it("holds a scoped panel call for a single approval and refuses locked cold star
       },
     });
   };
-  service = openService(makeKeys());
+  service = openService(secrets.keys);
   let runtimes: PanelRuntimes | undefined;
   opened.push(async () => {
     runtimes?.disposeAll();
@@ -129,7 +112,13 @@ it("holds a scoped panel call for a single approval and refuses locked cold star
     },
   );
   const before = lines();
-  expect(((await runtime.invoke("other", null)) as { refused?: string }).refused).toBe("refused");
+  await expect(runtime.invoke("other", null)).resolves.toEqual({
+    text: undeclaredIntegrationMessage("Balance", { action: "other_action" }),
+    refused: "refused",
+  });
+  expect(h.supervisor.cards.snapshot().filter((item) => item.title.includes("Balance"))).toEqual(
+    [],
+  );
   expect(lines()).toEqual(before);
   expect(((await runtime.invoke("read", null)) as { refused?: string }).refused).toBe("refused");
   expect(lines().filter((line) => line === "read")).toHaveLength(0);
@@ -171,8 +160,8 @@ it("holds a scoped panel call for a single approval and refuses locked cold star
   runtimes.disposeAll();
   await service.dispose();
   const beforeLocked = lines();
-  custody.state = "locked";
-  service = openService(makeKeys());
+  secrets.custody.state = "locked";
+  service = openService(secrets.restart());
   const locked = await service.call(
     { kind: "firstmate" },
     "Balance",
@@ -185,11 +174,12 @@ it("holds a scoped panel call for a single approval and refuses locked cold star
   expect(lines()).toEqual(beforeLocked);
   expect(readFileSync(join(root, "mcp.json"), "utf8")).not.toContain("disposable-balance-key");
   await service.dispose();
-  custody.state = "open";
-  service = openService(makeKeys());
+  secrets.custody.state = "open";
+  service = openService(secrets.restart());
   await service.check(id);
   expect(service.view().integrations.find((row) => row.id === id)?.health).toBe("ok");
   expect(lines().filter((line) => line === "start").length).toBeGreaterThan(
     beforeLocked.filter((line) => line === "start").length,
   );
+  expect(secrets.cards).toEqual([]);
 });
