@@ -1,3 +1,4 @@
+import { hereAs } from "@shared/deviceNames";
 import {
   formatDate,
   formatDateTime,
@@ -26,7 +27,9 @@ import {
   secretEntryInputSchema,
   secretsCrewOff,
   secretsRecoveryCannotConfirm,
+  secretsRestartWords,
 } from "@shared/secrets";
+import { secretFailureWords } from "@shared/secretUseFailure";
 import {
   type FormEvent,
   useCallback,
@@ -39,6 +42,7 @@ import {
 import {
   openDecisionModels,
   openIntegrations,
+  openLiveVoiceModels,
   openUsageConnection,
   openWebSearchServices,
 } from "../app/shellCommands";
@@ -203,6 +207,8 @@ function SecretsPage() {
       if (!live.current) return;
       setView(next);
       setReadError(null);
+      // Move from another tool reads the store's, so it starts as soon as this page offers it.
+      useShellStore.setState({ secretsCrewOff: secretsCrewOff(next) });
     } catch {
       if (live.current) setReadError(SECRETS_WORDS.unavailable);
     }
@@ -221,6 +227,14 @@ function SecretsPage() {
   useEffect(() => {
     if (linkReturns > 0) void refresh();
   }, [linkReturns, refresh]);
+  // Back in the window from Windows Settings, the words about a missing password come down once there is one.
+  const noPassword = view?.noPassword === true;
+  useEffect(() => {
+    if (!noPassword) return;
+    const back = () => void refresh();
+    window.addEventListener("focus", back);
+    return () => window.removeEventListener("focus", back);
+  }, [noPassword, refresh]);
   const act: Act = async (input) => {
     setActError(null);
     setPairedCopyMessage(null);
@@ -411,7 +425,7 @@ function SecretsPage() {
         <p role="status">{m.settingsSecretsReading()}</p>
       ) : (
         <>
-          {/* While storage is locked or unavailable, every message sits inside the notice under Unlock instead. */}
+          {/* While storage is locked or unavailable, every message sits inside the storage notice instead. */}
           {message && (canWrite || recoveryNeeded) && <p role="status">{message}</p>}
           {view.question?.handedOff && view.signedRemovalsHere && (
             <SecretQuestion question={view.question} answering={busy} onAnswer={answer} />
@@ -421,7 +435,9 @@ function SecretsPage() {
               {recoveryCannotConfirm ? (
                 <p data-secrets-recovery-cannot-confirm="">
                   {SECRETS_RECOVERY_WORDS.cannotConfirm(there)}{" "}
-                  {SECRETS_CREW_OFF_WORDS.wayOut(view.install)}
+                  {view.noPassword
+                    ? hereAs(SECRETS_CREW_OFF_WORDS.noPassword, there)
+                    : hereAs(SECRETS_CREW_OFF_WORDS.wayOut(view.install), there)}
                 </p>
               ) : (
                 <p>{SECRETS_RECOVERY_WORDS.needed(there)}</p>
@@ -449,6 +465,17 @@ function SecretsPage() {
               <p className="fm-secrets-muted fm-secrets-consequence">
                 {SECRETS_RECOVERY_WORDS.startOverNote}
               </p>
+            </div>
+          ) : view.restart ? (
+            // Only Infinitary's next start reconciles the write that stopped Secrets, so no Unlock is offered.
+            <div className="fm-secrets-notice" data-secrets-restart="">
+              <p>{secretsRestartWords(there)}</p>
+              {/* Unlock sent from an older window answers with these same words. */}
+              {view.message && view.message !== secretsRestartWords(there) && (
+                <p role="status" className="fm-secrets-locked-said">
+                  {view.message}
+                </p>
+              )}
             </div>
           ) : (
             !canWrite &&
@@ -499,9 +526,17 @@ function SecretsPage() {
           {crewOff && (
             <div className="fm-secrets-notice" data-secrets-crew-off="">
               <div className="fm-secrets-crew-off">
-                <p className="fm-secrets-crew-off-title">{SECRETS_CREW_OFF_WORDS.title}</p>
+                <p className="fm-secrets-crew-off-title">
+                  {hereAs(SECRETS_CREW_OFF_WORDS.title, there)}
+                </p>
                 <p>
-                  {SECRETS_CREW_OFF_WORDS.body} {SECRETS_CREW_OFF_WORDS.wayOut(view.install)}
+                  {hereAs(SECRETS_CREW_OFF_WORDS.body, there)}{" "}
+                  {hereAs(
+                    view.noPassword
+                      ? `${SECRETS_CREW_OFF_WORDS.noPassword} ${SECRETS_CREW_OFF_WORDS.approver}`
+                      : SECRETS_CREW_OFF_WORDS.wayOut(view.install, view.desktop),
+                    there,
+                  )}
                 </p>
               </div>
             </div>
@@ -539,7 +574,7 @@ function SecretsPage() {
             {!problem && (
               <p className="fm-secrets-muted">
                 {crewOff
-                  ? SECRETS_CREW_OFF_WORDS.custody
+                  ? hereAs(SECRETS_CREW_OFF_WORDS.custody, there)
                   : there !== null
                     ? m.settingsSecretsCustodyThere({ mac: there })
                     : SECRETS_WORDS.custody(thisDesktop().mac)}
@@ -547,11 +582,14 @@ function SecretsPage() {
             )}
             {confirmsElsewhere && (
               <p className="fm-secrets-muted" data-secrets-confirm-elsewhere="">
-                {SECRETS_CREW_OFF_WORDS.elsewhere(
-                  formatList(
-                    view.devices.map((device) => device.label),
-                    "or",
+                {hereAs(
+                  SECRETS_CREW_OFF_WORDS.elsewhere(
+                    formatList(
+                      view.devices.map((device) => device.label),
+                      "or",
+                    ),
                   ),
+                  there,
                 )}
               </p>
             )}
@@ -576,7 +614,7 @@ function SecretsPage() {
                 data-secret-add=""
                 variant={editing ? "secondary" : "primary"}
                 off={!canWrite || editing !== null || crewOff}
-                note={crewOff && !setUpThere ? SECRETS_CREW_OFF_WORDS.note : entryNote}
+                note={crewOff && !setUpThere ? cannotConfirmNote(there) : entryNote}
                 onClick={(event) => beginEntry("new", event.currentTarget)}
               >
                 {SECRETS_WORDS.add}
@@ -585,7 +623,7 @@ function SecretsPage() {
                 variant="secondary"
                 data-secrets-move=""
                 off={!canWrite || crewOff}
-                note={!canWrite ? entryNote : crewOff ? SECRETS_CREW_OFF_WORDS.note : undefined}
+                note={!canWrite ? entryNote : crewOff ? cannotConfirmNote(there) : undefined}
                 onClick={() => startSecretsMove()}
               >
                 {m.settingsSecretsMove()}
@@ -746,8 +784,13 @@ function SecretRow({
   const reads = view.reads.filter((read) => read.secrets.includes(entry.ref));
   const allowances = (view.allowances ?? []).filter((kept) => kept.secrets.includes(entry.ref));
   const rules = view.rules.filter((rule) => rule.secret === entry.ref);
+  // The row's last use is the newest that gave the secret out, so a newer
+  // request that never ran may follow it in the history.
   const latestCopy = entry.lastCopied
-    ? view.history.findLast((item) => item.secrets.includes(entry.ref))
+    ? view.history.findLast(
+        (item) =>
+          item.copied && item.secrets.includes(entry.ref) && item.requestedAt === entry.lastRequest,
+      )
     : undefined;
   const status = uses.some((use) => use.state === "executing")
     ? SECRETS_WORDS.inUse
@@ -932,6 +975,7 @@ const KEPT_FOR: Record<SecretConsumer, { note: () => string; open: () => void }>
   "usage-report": { note: m.settingsSecretsKeptUsageReport, open: openUsageConnection },
   "web-search": { note: m.settingsSecretsKeptWebSearch, open: openWebSearchServices },
   "decision-models": { note: m.settingsSecretsKeptDecisionModels, open: openDecisionModels },
+  "live-voice": { note: m.settingsSecretsKeptLiveVoice, open: openLiveVoiceModels },
 };
 
 /**
@@ -1128,7 +1172,7 @@ function removalRefusal(view: SecretsView, there: string | null): string | undef
       : SECRETS_CREW_OFF_WORDS.note;
   if (view.signedRemovalsHere) return undefined;
   if (view.removalMac) return onlyThere(view.removalMac);
-  return (view.allows ?? "here") === "here" ? onlyThere(there) : SECRETS_CREW_OFF_WORDS.note;
+  return (view.allows ?? "here") === "here" ? onlyThere(there) : cannotConfirmNote(there);
 }
 
 /** Saved decisions in plain sentences. Removing one asks on its own row; nothing here edits a decision. */
@@ -1423,6 +1467,11 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
                     {item.copied && item.computer && item.state === "completed"
                       ? m.settingsSecretsCopyAuthorized()
                       : SECRET_STATE_WORDS[item.state]}{" "}
+                    {item.failure && (
+                      <span data-secret-history-failure={item.failure.reason}>
+                        · {secretFailureWords(item.failure)}{" "}
+                      </span>
+                    )}
                     · {dateOf(item.requestedAt)}
                   </>
                 )}

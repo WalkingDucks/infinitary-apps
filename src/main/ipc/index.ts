@@ -36,6 +36,7 @@ import {
   type WebContents,
 } from "electron";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
+import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
@@ -142,9 +143,16 @@ export function registerIpc(options: IpcOptions): void {
     };
     sender.once("destroyed", gone);
     sender.on("did-navigate", gone);
+    // A page that died is gone as well, even one the app never loads again
+    // (../rendererRecovery.ts): it watches no browser and holds no call.
+    sender.on("render-process-gone", gone);
     const viewer: BrowserViewer = {
       show: (frame) => {
         if (!sender.isDestroyed()) sender.send("inf:browser:frame", frame);
+      },
+      hear: (live) => {
+        callsHere.heard(live);
+        if (!sender.isDestroyed()) sender.send("inf:call:live", live);
       },
       onGone: (listener) => listeners.push(listener),
     };

@@ -11,8 +11,8 @@ import {
   type WorkShapeAsk,
 } from "@shared/routingPolicy";
 import { tagExpressionRefusal } from "@shared/tagExpression";
-import { shortTaskTitle, taskTitleRefusal } from "@shared/taskTitle";
-import { keepAppToolMentions } from "../axi/appToolWords";
+import { shortTaskTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
+import { keepAppToolMentions, seatTool, seatWords } from "../axi/appToolWords";
 import type { MessageFile } from "../overflow";
 import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/crewTools";
 import { programShape } from "../program/programRunner";
@@ -23,9 +23,15 @@ import type { TaskLinkType } from "../storage/taskLinkStore";
 import type { TaskGate, TaskRecord, TaskStartPolicy } from "../storage/taskRecords";
 import { eventStartWait } from "../tasks/queueWait";
 import {
-  MERGE_FROM_START_AT_APPROVAL,
+  addedWaitRefusal,
+  isSideEffectWait,
   MOMENT_TAG_WITHOUT_TAG,
   MOMENT_WITHOUT_SIDE_EFFECT,
+  momentMissingRefusal,
+  TASK_MOMENT_FIELDS,
+} from "../tasks/sideEffectMoment";
+import {
+  MERGE_FROM_START_AT_APPROVAL,
   needsMergeKeys,
   SIDE_EFFECT_START_AT_APPROVAL,
   startAtApprovalNotABlocker,
@@ -236,6 +242,8 @@ export class TaskIntake {
    */
   async commission(input: {
     title: string;
+    /** The first mate's short title, refused past its room as the title is. */
+    shortTitle?: string;
     /** The structured intent (spawn v2); the host renders the fixed brief. */
     intent: SpawnIntent;
     repoId?: string;
@@ -245,8 +253,8 @@ export class TaskIntake {
      * and computes the tier; the Firstmate judges no class.
      */
     shape?: WorkShapeAsk;
-    /** R1: queue behind a gate instead of starting now. */
-    startAfter?: { afterTask?: string; whenQuotaResets?: string; at?: number };
+    /** R1: queue behind a gate instead of starting now; a time's gate keeps its reason. */
+    startAfter?: { afterTask?: string; whenQuotaResets?: string; at?: number; reason?: string };
     /** The graph (P2): a parent, blockers (queues the work), a priority. */
     parent?: string;
     blockedBy?: string[];
@@ -313,6 +321,9 @@ export class TaskIntake {
     // before anything exists, never cut (docs/task-record.md, "A task's title").
     const titleRefused = taskTitleRefusal(input.title);
     if (titleRefused) throw new Error(`${NOTHING_SPAWNED} ${titleRefused}`);
+    const shortRefused = input.shortTitle ? shortTitleRefusal(input.shortTitle) : undefined;
+    // i18n-exempt: served to the first mate's tool, never shown to a person
+    if (shortRefused) throw new Error(`${NOTHING_SPAWNED} ${shortRefused}`);
     // A personal-ui ask is bound by the host (Step 4): the personal
     // workspace, registered on first need, whatever repo_id came with it.
     const personalRepo = input.intent.kind === "personal-ui" ? this.personalRepo() : undefined;
@@ -448,6 +459,7 @@ export class TaskIntake {
     const graph = {
       ...(placement.parentId ? { parentId: placement.parentId } : {}),
       ...(input.priority !== undefined ? { priority: input.priority } : {}),
+      ...(input.shortTitle ? { shortTitle: input.shortTitle } : {}),
     };
 
     if (input.startAfter || placement.blockedBy.length > 0) {
@@ -540,6 +552,8 @@ export class TaskIntake {
   plan(
     input: {
       title: string;
+      /** Its author's short title, refused past its room as the title is. */
+      shortTitle?: string;
       intent: SpawnIntent;
       repoId?: string;
       parent?: string;
@@ -564,6 +578,9 @@ export class TaskIntake {
     // crewmate's start_program: past its room it is refused, never cut.
     const titleRefused = taskTitleRefusal(input.title);
     if (titleRefused) throw new TaskGraphRefusal(`Nothing was filed. ${titleRefused}`);
+    const shortRefused = input.shortTitle ? shortTitleRefusal(input.shortTitle) : undefined;
+    // i18n-exempt: served to the author's tool, never shown to a person
+    if (shortRefused) throw new TaskGraphRefusal(`Nothing was filed. ${shortRefused}`);
     const placement = this.resolveGraphPlacement(input);
     const brief = renderIntentBrief(
       input.intent,
@@ -601,6 +618,23 @@ export class TaskIntake {
     const badTag = tagExpressionRefusal(momentTag);
     // i18n-exempt: served to the first mate's tool, never shown to a person
     if (badTag) throw new TaskGraphRefusal(`Nothing was filed. ${badTag}`);
+    // One check at every door that declares an outside action (`momentMissingRefusal`).
+    const unsaid = sideEffect
+      ? momentMissingRefusal(
+          // i18n-exempt: served to the first mate's tool, never shown to a person
+          "This side-effect task",
+          {
+            moment,
+            event: input.gate
+              ? eventStartWait({ status: "open", gate: input.gate }) !== undefined
+              : false,
+          },
+          placement.blockedBy.some((id) => isSideEffectWait(this.options.tasks.get(id))),
+          TASK_MOMENT_FIELDS,
+        )
+      : undefined;
+    // i18n-exempt: served to the first mate's tool, never shown to a person
+    if (unsaid) throw new TaskGraphRefusal(`Nothing was filed. ${unsaid}`);
     const needsMerge = this.needsMerge(input.shape?.needs_merge, placement.blockedBy, startAt);
     // The same two reader refusals a spawn answers, in create_task's words.
     if (input.shape?.unsafe_data_reader && placement.personal)
@@ -632,6 +666,7 @@ export class TaskIntake {
         id: taskId,
         kind: "work",
         title,
+        ...(input.shortTitle ? { shortTitle: input.shortTitle } : {}),
         prompt: brief,
         intent: input.intent,
         repoId: placement.repoId,
@@ -937,7 +972,8 @@ export class TaskIntake {
     const record = this.options.tasks.resolve(ref);
     if (!record) {
       throw new Error(
-        `Unknown task "${ref}" in ${param}. Use a task id or key from the context's crew, crew_status, or the tasks tool.`,
+        // i18n-exempt: served to the first mate in English
+        `Unknown task "${ref}" in ${param}. Use a task id or key from the context's crew, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`,
       );
     }
     return record;
@@ -953,6 +989,7 @@ export class TaskIntake {
       afterTask?: string;
       whenQuotaResets?: string;
       at?: number;
+      reason?: string;
     },
     blockedBy: string[] = [],
   ): { gate?: TaskGate; blockedBy?: string[] } {
@@ -961,7 +998,7 @@ export class TaskIntake {
       const after = this.options.tasks.resolve(startAfter.afterTask);
       if (!after) {
         throw new Error(
-          `Unknown task "${startAfter.afterTask}" in start_after. Use a task id from crew_status.`,
+          `Unknown task "${startAfter.afterTask}" in start_after. Use a task id from ${seatTool("crew_status")}.`,
         );
       }
       if (!blockers.includes(after.id)) blockers.push(after.id);
@@ -980,7 +1017,11 @@ export class TaskIntake {
     }
     if (startAfter.at !== undefined) {
       return {
-        gate: { kind: "at-time", until: startAfter.at },
+        gate: {
+          kind: "at-time",
+          until: startAfter.at,
+          ...(startAfter.reason ? { reason: startAfter.reason } : {}),
+        },
         ...(blockers.length > 0 ? { blockedBy: blockers } : {}),
       };
     }
@@ -995,12 +1036,19 @@ export class TaskIntake {
     intent: SpawnIntent,
     repoId: string | null,
     shape: WorkShape,
-    wait: { gate?: TaskGate; blockedBy?: string[]; parentId?: string; priority?: number },
+    wait: {
+      gate?: TaskGate;
+      blockedBy?: string[];
+      parentId?: string;
+      priority?: number;
+      shortTitle?: string;
+    },
   ): void {
     this.options.tasks.create({
       id: taskId,
       kind: "work",
       title,
+      ...(wait.shortTitle ? { shortTitle: wait.shortTitle } : {}),
       prompt: brief,
       intent,
       repoId,
@@ -1179,6 +1227,10 @@ export class TaskIntake {
   linkTasks(fromRef: string, toRef: string, type: TaskLinkType): string {
     const from = this.resolveTaskRef(fromRef, "from");
     const to = this.resolveTaskRef(toRef, "to");
+    // A wait the first mate adds asks the moment its filing would have (`addedWaitRefusal`).
+    const unsaid = type === "blocks" ? addedWaitRefusal(to, from) : undefined;
+    // i18n-exempt: served to the first mate's tool, never shown to a person
+    if (unsaid) return `Not linked: ${unsaid}`;
     let created: boolean;
     try {
       created = this.options.tasks.graph.link(from.id, to.id, type, "firstmate");
@@ -1246,7 +1298,7 @@ export class TaskIntake {
     const handle = `${record.key || record.id} "${record.title}"`;
     if (record.status !== "open") {
       return record.status === "active"
-        ? `Cannot drop ${handle} here: a crewmate holds it. Use settle_task (discard) for work that has started, or done with why carried_on when another task carries its work.`
+        ? `Cannot drop ${handle} here: a crewmate holds it. Use ${seatTool("settle_task")} (discard) for work that has started, or done with why carried_on when another task carries its work.`
         : `${handle} is already ${describeStatus(record)}.`;
     }
     const started = this.options.tasks.graph

@@ -32,9 +32,12 @@ A debugger pause, which the watchdog once used, read every frame's scopes on the
 
 ## At startup
 
-The app's main entry (`src/main/index.ts`) arms the watchdog before it loads the app's own code (`armWatchdog`) and waits until the watchdog has started and connected to the main thread.
-Reading a call path reads no script, so the code the app loads after that costs the watchdog nothing.
-The recorder takes that watchdog when the core starts it (`takeWatchdog`), so a stall from its first heartbeat is named.
+Only a program that starts a core arms the watchdog (`armFreezeRecorder`, `src/main/freezeArming.ts`), and waits until it has started and connected to the main thread (`armWatchdog`).
+A run arms it at its entry (`src/main/index.ts`), before it loads the app's own code; a window arms it as it starts its own core (`src/main/app.ts`), before the core's code loads.
+A window beside a run, or viewing another computer's first mate, starts no core and runs no recorder, so it arms none.
+Reading a call path reads no script, so the code the app loads after arming costs the watchdog nothing.
+An armed watchdog sets no timer and watches nothing until a recorder hands it its record, so one that no recorder takes never wakes its program (INF-15562: an untaken one looking every 20 ms woke an alpha's window about 90 times a second at rest).
+The recorder takes the armed watchdog when the core starts it (`takeWatchdog`), so a stall from its first heartbeat is named.
 A core started with nothing armed, such as one in plain Node, starts a watchdog without waiting, which connects while the recorder already watches.
 
 Electron's creation of the app's first window is one long native call on a slow processor, which the app cannot divide.
@@ -148,8 +151,9 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
 - `message:<channel>`, tallied: every message on the app's connections, a window's, a phone's or another computer's, as the core's dispatcher starts answering it; a request queued behind others runs its handler later as `handler:<channel>`, tallied too.
 - `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`).
 - `card-broadcast`, `card-presentation` and `card-order`: the card stack's broadcast timer, its presentation check, and its order check after a task change (`StackOrder`).
+- `crew-task-read`, tallied: a crewmate's `tasks` read (`CrewToolHooks.queryTasks`), each of its synchronous parts a run: its start, which builds a key read whole, and a list's rows, built once the record's thread answers its page (INF-14038, which found crew reads holding 44.7 s of an alpha's stalls against 7.9 s in a lab replay of the same reads).
 - `load-reading`, `load-line` and `resource-feed`, tallied: keeping each reading of a work computer's declared runs (`ComputerLoads`), this computer's heavy-run line's watch, and the resource feed's rounds and pushes.
-- `standby-rescan` and `standby-look-over`: the standby stream's rescan, and, tallied, each turn of its look over the record and what it does with what it found.
+- `standby-rescan` and `standby-look-over`: the standby stream's rescan, and, tallied, what the main thread does with each part of what a look over the record found; the walk itself runs on the record's own thread (`docs/devices.md`, "Keeping a copy on another computer").
 - `quota-reading` and `quota-snapshot`: keeping an allowance reading as it lands, and each snapshot's push to the rest of the app.
 - `catalog-refresh` and `account-liveness`: the model lists' refresh and the daily sign-in sweep.
 
@@ -194,7 +198,8 @@ It records no values or text, and nothing sends it anywhere.
 Beside the record, the recorder keeps every stall each installed version had, over every run of it on this computer (INF-3044's plan, the captain's ask that the once-per-version summary "cover all freezses that happened from that app version").
 The tally is `freeze-tally.json` in the app's data folder (`AppPaths.freezeTallyPath`, `src/core/freeze/freezeTally.ts`), kept and written only by a worker thread of its own, and the record's 500-line bound does not cut it short.
 The main thread only posts each run, minute and stall to it: writing the whole tally on the main thread held it up to 120 ms once the tally reached 8 MB on an efficiency core (INF-10149).
-For each version it holds the runs the recorder started, the time those runs were awake on the monotonic clock, which a sleeping computer stops, the completed stalls with their time between heartbeats and processor time in all, the unfinished ones, and every captured location with its count, time, processor time, longest stall, first and last seen and how many of its stalls were marked `waited` or `late`.
+For each version it holds the runs the recorder started, the time those runs were awake on the monotonic clock, which a sleeping computer stops, the completed stalls with their time between heartbeats and processor time in all, the unfinished ones, and every captured location with its count, time, processor time, garbage collection time (`gcMs`), longest stall, first and last seen and how many of its stalls were marked `waited` or `late`.
+A location's `gcMs` sums its stalls' `gc` readings and is part of its `stallMs` and `cpuMs`, never added to them; a location kept before it was counted leaves it absent, since its earlier stalls' collections are unknown (INF-14038, which could not tell whether 25.5 s of an alpha's stalls with no captured frames were collections).
 A location is the exact captured call path; a stall with no frames captured has a location of its own.
 It also keeps the longest completed stall whole, or the newest unfinished one when none completed, as the summary's example.
 Each stall counts toward the version in its own build identity, so an unfinished stall recovered at the next start counts for the version that had it.
@@ -213,6 +218,8 @@ A wake saved before the tally (one stall, or one run's stalls with its longest) 
 Explicit captain questions are independent of this automatic allowance.
 The captain's answer on INF-2061 asked for exactly this: "offer a fix task only if the canonical infinitary github repo is a project in the project list".
 The wake gives the facts and leaves the judgment to the first mate: whether investigation is worthwhile, and if so a decision card offering a fix task whose first work is diagnosis.
+It first asks the first mate to judge whether a standing direction already says what to do with the app's stalls: when one says to start diagnosis, the first mate starts that fix task with no card and cites the direction, and when an open task already investigates them, it hands that task the wake instead.
+The host reads no direction's words; the first mate judges whether one covers the stalls.
 A cause remains a hypothesis until measured in the affected context; a targeted repair requires causal before/after evidence with comparable workload and instrumentation.
 A later fast lookup in a different process or snapshot neither identifies nor excludes the original cause.
 The brief preserves incident/build identity, interval measurements and request/capture timing, explicitly naming missing evidence instead of inventing it.
