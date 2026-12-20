@@ -264,6 +264,47 @@ export const taskDeliveryViewSchema = z.object({
 });
 export type TaskDeliveryView = z.infer<typeof taskDeliveryViewSchema>;
 
+/**
+ * What a Tasks row's delivery keeps from a home with `board-rows-slim`
+ * (INF-15578's plan, part slim-board): the facts the crew summary, the peek
+ * and a phone's record draw from a row before the record's own read
+ * answers - the change, its checks and its review. Evidence, captain
+ * actions, review lines and check records stay on the record's read: on a
+ * copy of a real record they were 8.4 MB of a 22.0 MB board.
+ */
+export const BOARD_DELIVERY_FIELDS = [
+  "mode",
+  "prUrl",
+  "prNumber",
+  "changeLabel",
+  "headSha",
+  "ci",
+  "ciAt",
+  "checks",
+  "ciStartedAt",
+  "ciFinishedAt",
+  "runChecks",
+  "landedMode",
+  "reviewVerdict",
+  "reviewSha",
+  "reviewCovers",
+  "reviewSameFiles",
+  "reviewRisk",
+  "reviewFrom",
+] as const satisfies readonly (keyof TaskDeliveryView)[];
+
+/**
+ * The `BOARD_DELIVERY_FIELDS` a row of done or dropped work leaves off: the
+ * check readings, which every view draws only while the work is live
+ * (`deliveryOf` in `src/shared/taskFacts.ts`, `PhoneTaskFacts.delivery`). On
+ * a copy of a real record, done rows' readings were 2.6 MB of the 9.1 MB
+ * board left once goals and evidence went.
+ */
+export const LIVE_ONLY_DELIVERY_FIELDS = [
+  "checks",
+  "runChecks",
+] as const satisfies readonly (typeof BOARD_DELIVERY_FIELDS)[number][];
+
 /** Derived on read, never stored (design principle 4). */
 export const taskFlagsSchema = z.object({
   /** An uncleared `blocks` edge points at it. */
@@ -295,6 +336,12 @@ export type StartAttempt = z.infer<typeof startAttemptSchema>;
  */
 export const startNoticeSchema = z.object({
   reason: z.string(),
+  /**
+   * The start failed for want of room where the task runs, so the app starts
+   * it again by itself once a subscription there has room
+   * (docs/task-graph.md, "A start that found no room").
+   */
+  retries: z.literal(true).optional(),
 });
 export type StartNotice = z.infer<typeof startNoticeSchema>;
 
@@ -468,6 +515,19 @@ const taskViewShape = {
   modelSwitchable: z.literal(true).optional(),
   kind: taskKindSchema,
   title: z.string(),
+  /**
+   * Its name in at most three words, as its title's author wrote it
+   * (docs/task-record.md, "A task's short title"). Absent when none was
+   * written, and on an older home: a reader uses `taskShortTitle`.
+   */
+  shortTitle: z.string().optional(),
+  /**
+   * The task's goal text. A home with `board-rows-slim` sends null on every
+   * row it sends as a Tasks row (the board, its pushes, search and key
+   * lookups, a record's parts), which keeps the published row shape, and the
+   * whole text on the record's own read (`inf:tasks:detail`); an older home
+   * sends it on every row.
+   */
   goal: z.string().nullable(),
   /** 0 urgent .. 3 low. */
   priority: z.number(),
@@ -508,11 +568,18 @@ const taskViewShape = {
   /**
    * Its parts: how many, how many closed, and the closed ones' ids in the
    * order they closed, oldest first. `closedIds` is absent on an older home.
+   * `tree` counts every task under it at any depth the same way, on a board
+   * row one of whose parts has parts of its own (the Tasks panel's count and
+   * bar, INF-13436's plan, the captain's choice "Count and bar read the
+   * whole tree"); absent on every other row, and from an older home.
    */
   children: z.object({
     total: z.number(),
     closed: z.number(),
     closedIds: z.array(z.string()).optional(),
+    tree: z
+      .object({ total: z.number(), closed: z.number(), closedIds: z.array(z.string()) })
+      .optional(),
   }),
   /**
    * The most pressing status among its open parts, on a backlog parent that
@@ -545,6 +612,11 @@ const taskViewShape = {
       into: z.string().optional(),
     })
     .nullable(),
+  /**
+   * On a Tasks row from a home with `board-rows-slim`, only the summary its
+   * rows draw (`BOARD_DELIVERY_FIELDS`): the change, its checks and its
+   * review. The record's own read carries the whole delivery.
+   */
   delivery: taskDeliveryViewSchema.nullable(),
   /**
    * The latest report's one-line headline: the summary its crewmate gave,
@@ -645,6 +717,13 @@ const taskViewShape = {
 // limit (TS7056).
 type TaskViewFields = typeof taskViewShape;
 export interface TaskViewShape extends TaskViewFields {}
+/**
+ * How many keys one exact-key lookup carries (`inf:tasks:keys`): a bound on
+ * the request's size, well above the keys a window draws at once; a window
+ * with more sends several.
+ */
+export const TASK_KEYS_PER_READ = 500;
+
 export const taskViewSchema: z.ZodObject<TaskViewShape> = z.object(taskViewShape);
 export type TaskView = z.infer<typeof taskViewSchema>;
 
@@ -765,6 +844,14 @@ export type TaskBoard = z.infer<typeof taskBoardSchema>;
  */
 export const taskBoardReadSchema = z.object({ closed: z.boolean() });
 export type TaskBoardRead = z.infer<typeof taskBoardReadSchema>;
+
+/**
+ * How a reader asks `inf:tasks:search` (`board-rows-slim`): `board: true`
+ * also lists, first, the board's rows whose goal holds the text, for a
+ * reader that matched goals on board rows before they left the goal off.
+ */
+export const taskSearchReadSchema = z.strictObject({ board: z.literal(true).optional() });
+export type TaskSearchRead = z.infer<typeof taskSearchReadSchema>;
 
 /** Closed rows stay on the board this long after closing. */
 export const BOARD_RECENT_MS = 7 * 24 * 60 * 60 * 1000;
@@ -912,8 +999,14 @@ export const taskCardRowSchema = z.strictObject({
   state: z.enum(["open", "closed"]),
   /** Open but taken off the Mac stack by the captain. */
   minimized: z.literal(true).optional(),
-  /** How a closed card ended (`pastCardEndingWords`); absent while it is open. */
+  /** How a closed card ended, in English (`endingSaid`'s); absent while it is open. */
   ending: z.string().optional(),
+  /**
+   * The fact `ending` was worded from (`pastCardEndingSaid`), which a window
+   * and the phone word in their own language; absent while it is open, and
+   * from an older home.
+   */
+  endingSaid: saidSchema.optional(),
   /** When it ended, or when an open card was raised. */
   at: z.number(),
   /**
@@ -933,6 +1026,14 @@ const taskDetailObject = taskViewSchema.extend({
    * older home.
    */
   parts: z.array(taskViewSchema).optional(),
+  /**
+   * The open work under its finished parts, each as its Tasks row reads it:
+   * down each line from a finished part, the nearest open task. Its parts
+   * sentence counts these beside its open parts, as its status word reads
+   * them (INF-13436's plan). Absent when there is none, and from an older
+   * home.
+   */
+  partsUnderFinished: z.array(taskViewSchema).optional(),
   liveValidation: liveValidationSummarySchema.optional(),
   /** Current policies, separate from dispatch and published delivery history. */
   policies: effectiveTaskPoliciesSchema.nullable().optional(),

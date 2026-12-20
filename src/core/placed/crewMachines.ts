@@ -1,10 +1,12 @@
 import type { CutOffClass } from "@shared/authFailure";
 import type { InvokeRequest, InvokeResponse } from "@shared/ipc";
+import type { BrowserRuleValues } from "@shared/managedPolicy";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { placedTaskFolders, WorkingCopyBase, WorkOrderResponse } from "@shared/work";
 import type { CheckedOut, Unpushed } from "@shared/workCopies";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
 import type { JobExit } from "../jobs/jobManager";
+import type { SaveThere } from "../orchestrator/crewUpdates";
 import type { ServedPool } from "../routing/computerPool";
 import type { PersonalVersion } from "../session/personalSet";
 import type { ModelSession, SessionFactories } from "../session/session";
@@ -202,7 +204,7 @@ export type PlacedHost = {
    * longer follows - it restarted, or lost that computer or its release - is
    * let go before anything waiting goes to it (`CrewUpdates.letGoReturned`).
    */
-  letGoUpdate?(machine: string): Promise<void>;
+  letGoUpdate?(machine: string): Promise<unknown>;
 };
 
 /** A read a computer that runs work answered "ask again", and how long it had waited. */
@@ -222,6 +224,12 @@ export type CrewMachines = {
   keepsTaskCommands?(machine: string): boolean;
   /** The task's computer is in reach and caught up, so its lane may go on. */
   ready(machine: string, taskId: string): boolean;
+  /**
+   * The save that computer does itself before its home updates it, while it
+   * is in reach and lists `work-update-saving` (`saveThereFor`); undefined
+   * for any other.
+   */
+  saveThere?(machine: string): SaveThere | undefined;
   /**
    * The bytes that computer's link would add now to an order on `channel` past the frame
    * `orderFrameBytes` gives it under the shortest request id in its shortest spelling (`frameRoom`),
@@ -458,10 +466,15 @@ export type CrewMachines = {
   retireMoved?(machine: string, taskId: string): Promise<void>;
   /**
    * A moved task's conversation starts over where it runs now: what this Mac
-   * kept of its conversation on the computer it left - the newest event, the
-   * callbacks answered - is set aside, so the new one's numbers start fresh.
+   * kept of an earlier conversation on a computer that runs work - the newest
+   * event, the callbacks answered - is set aside, so the new one's numbers
+   * start fresh. Asked at every move, one off this Mac included, just
+   * before its commit: it refuses while that conversation is still held
+   * here, and answers the step that sets the place aside, taken only once
+   * the commit is written. A move that does not commit keeps the place, so
+   * the computer it stays on is read on from its next event.
    */
-  forgetExecution?(taskId: string): void;
+  forgetExecution?(taskId: string): () => void;
   /**
    * A closed task's working copy there retired now, for a close that waits
    * on it (`PlacedSessions.retireClosedCopy`); `discard` is the person's own.
@@ -551,9 +564,11 @@ export type CrewMachines = {
   servingAccount(session: ModelSession): string | undefined;
   /**
    * The same account for a task, keyed as the cut-off contract names an
-   * account (`<account>@<computer>`, never one of this Mac's ids): from its
-   * open conversation, else the computer's roster. Undefined when it names
-   * none, or nothing has said yet.
+   * account (`<account>@<computer>`, never one of this Mac's ids), as that
+   * computer last said it: from its open conversation; else, while its
+   * roster is read, the one a conversation this Mac let go since that read
+   * was bound to, else that roster's row, read once at each contact's start.
+   * Undefined when it names none, or nothing has said yet.
    */
   accountOf(machine: string, taskId: string): string | undefined;
   /**
@@ -573,7 +588,10 @@ export type CrewMachines = {
    * `accountOf` keyed (docs/quota.md, "A hold on one model"), until its
    * reset; undefined for none, and for a key of this Mac's own.
    */
-  modelHeldOf?(account: string, model: string): { since: number; resetsAt: number } | undefined;
+  modelHeldOf?(
+    account: string,
+    model: string,
+  ): { since: number; resetsAt: number; limit?: string } | undefined;
   /**
    * Whether that computer has said anything of its sign-ins since this Mac
    * started, so a cut-off on the account is known to stand or to be over;
@@ -618,6 +636,8 @@ export type PlacedBrowserSink = {
   privateSiteList?: (taskId: string) => string[];
   /** Whether this Mac's own managed policy turned off the built-in engine, read as a browser there opens. */
   installedOnly?: () => boolean;
+  /** This Mac's own managed policy's browser keys, which a browser there also follows. */
+  browserRules?: () => BrowserRuleValues;
   automaticSignIn?: (
     task: string,
     site: string,
