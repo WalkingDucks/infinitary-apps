@@ -430,6 +430,11 @@ describe("the core, driven with no Electron in the process", () => {
     });
     expect(await projectOf()).not.toHaveProperty("rowHidden");
 
+    const lines: string[] = [];
+    const off = core.events.subscribe((channel, event) => {
+      const said = event as FmEvent;
+      if (channel === "inf:event" && said.type === "personalized") lines.push(said.text);
+    });
     expect(await core.dispatch("inf:projects:row-hidden", [id, true])).toMatchObject({
       id,
       hidden: true,
@@ -441,6 +446,9 @@ describe("the core, driven with no Electron in the process", () => {
     expect(await core.dispatch("inf:projects:row-hidden", [id, true])).toMatchObject({
       changed: false,
     });
+    off();
+    // The captain's own press leaves one line naming the project, and the quiet one leaves none.
+    expect(lines).toEqual(["Hid row-hide-app from the project row"]);
 
     await change.run({
       action: "project-row-hidden",

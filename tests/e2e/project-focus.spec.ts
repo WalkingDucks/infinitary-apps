@@ -424,8 +424,8 @@ test("Delete on a project pill hides it from the row, the hidden menu shows it a
       if (!web) throw new Error("The journey seeds a website project");
       await pressWindowKey(app, ",", ["meta"]);
       await pressKey(page.locator('[role="tab"][id$="-tab-projects"]'), "Enter");
-      const settings = await openProject(page, web.id);
-      const shown = settings.locator("[data-project-row-shown]");
+      await openProject(page, web.id);
+      const shown = page.getByRole("switch", { name: m.settingsProjectsRowShown() });
       await expect(shown).not.toBeChecked();
       await pressKey(shown, "Space");
       await expect(shown).toBeChecked();
@@ -436,7 +436,23 @@ test("Delete on a project pill hides it from the row, the hidden menu shows it a
               (project) => project.key === "WEB",
             )?.rowHidden,
         )
-        .not.toBe(true);
+        .toBeUndefined();
+      // The first Escape goes from the project's page back to the list, the second out of Settings;
+      // the row was left open, and website is in it again beside infinitary.
+      await page.keyboard.press("Escape");
+      await page.keyboard.press("Escape");
+      await expect(page.locator('[role="tablist"]')).toHaveCount(0);
+      // Leaving Settings may leave the row open or fold it as the window settles: open it if it is folded.
+      await expect
+        .poll(async () => {
+          if (await option(page, "WEB").isVisible()) return true;
+          if (await pill(page).isVisible()) await pill(page).click();
+          return false;
+        })
+        .toBe(true);
+      await expect(option(page, "WEB")).toBeVisible();
+      await expect(option(page, "INF")).toBeVisible();
+      await expect(page.locator("[data-project-focus-hide]")).toHaveCount(2);
     });
   } finally {
     await launched.close();
@@ -710,6 +726,46 @@ test("with one project and an idle workspace the top bar shows no pill, and a wo
       await expect(option(page, "INF")).toBeVisible();
       await expect(page.locator("[data-project-focus-option]")).toHaveCount(3);
     });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("Scratch hidden from the row comes back from Settings → Projects, which has no page for it", async () => {
+  // INF-22 review: with Scratch and one project, hiding Scratch leaves one shown project, so the
+  // row and its hidden menu are gone, and Scratch has no project page to turn it on from.
+  test.setTimeout(180_000);
+  const userDataDir = scratchDir("infinitary-project-hide-scratch-");
+  seed(userDataDir, [PROJECTS[0]]);
+  const db = openDatabase(userDataDir);
+  seedTask(new TaskService({ db, strict: true }), {
+    id: "scr-1",
+    title: "Sort the loose notes",
+    status: "queued",
+    startPolicy: "on-request",
+  });
+  db.close();
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    await expect(pill(page)).toContainText("All projects");
+    await pressWindowKey(app, "p", ["meta", "shift"]);
+    await expect(option(page, "SCR")).toBeVisible();
+    await pressKey(option(page, "SCR"), "Delete");
+    await expect(pill(page)).toHaveCount(0);
+
+    await pressWindowKey(app, ",", ["meta"]);
+    await pressKey(page.locator('[role="tab"][id$="-tab-projects"]'), "Enter");
+    const shown = page
+      .locator("[data-project-scratch-row]")
+      .getByRole("switch", { name: m.settingsProjectsRowShown() });
+    await expect(shown).not.toBeChecked();
+    await pressKey(shown, "Space");
+    await expect(shown).toBeChecked();
+    await page.keyboard.press("Escape");
+    await expect(pill(page)).toContainText("All projects");
+    await pressWindowKey(app, "p", ["meta", "shift"]);
+    await expect(option(page, "SCR")).toBeVisible();
   } finally {
     await launched.close();
   }

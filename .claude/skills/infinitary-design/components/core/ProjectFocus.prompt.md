@@ -24,6 +24,7 @@ Delete or Backspace on a focused project pill does the same and moves focus to t
 Before the fold arrow, a dashed 26px pill in `--fg-3`, "{count} hidden", opens a menu in the +N menu's style whose items are "Show {name}" with the project's counts; a pick puts the pill back in its place and focuses it.
 A row that re-measures after a hide or a show stays where it is and plays no second glide.
 Settings → Projects, on each project's page, has a "Show in the project row" switch: the way back when fewer than two projects stay shown, since the row is not drawn then.
+Scratch has no page, so its switch sits under the project list.
 The phone has no hide control; its Filter leaves hidden projects out.
 
 **Motion.**

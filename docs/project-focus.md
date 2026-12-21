@@ -162,6 +162,7 @@ The row is measured with every × in it, and measures again, in place, when a pr
 Hiding the focused project lets the window's focus go to All projects.
 A dashed "N hidden" pill before the fold arrow opens a menu of the hidden projects, each Show {name}, which puts the pill back in its place and focuses it.
 Each project's page in Settings → Projects has a Show in the project row switch, the way back when fewer than two projects stay shown, since the row and its menu are not drawn then.
+Scratch has no page, so its switch sits under the project list in Settings → Projects (`data-project-scratch-row`).
 The first mate has the same request as the action `project-row-hidden`.
 
 The mark is the project's own, `projects.row_hidden_at` (null shows), written only by `ProjectStore.setRowHidden` through `inf:projects:row-hidden`, so every window, every computer that controls this one and both phone apps read the same row (the captain's answer on INF-22: where, everywhere).

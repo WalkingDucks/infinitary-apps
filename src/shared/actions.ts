@@ -367,6 +367,11 @@ const actionLines = {
         .filter((project) => !project.archived)
         .map(({ id, key, name, rowHidden }) => ({ id, key, name, hidden: rowHidden === true })),
     }),
+    // A press that found the mark as asked changed nothing, so it leaves no line.
+    trailOf: (_args, result) => {
+      const done = result as { name: string; hidden: boolean; changed: boolean };
+      return done.changed ? { name: done.name, hidden: done.hidden } : null;
+    },
     // i18n-exempt: activity trail line matching sibling project-* actions
     done: (v) =>
       v.hidden
