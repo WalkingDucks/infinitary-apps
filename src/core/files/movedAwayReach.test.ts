@@ -16,6 +16,8 @@ import {
   setAsideRecord,
   WAY_BACK_KEY,
 } from "../homeMove/record";
+import { FRESH_PROFILES_FOLDER } from "../host";
+import { STANDBY_DIR } from "../standby/keeper";
 import { openDatabase } from "../storage/db";
 import { FileReach, FileRefusal, isProtectedFile, protectedPlaces } from "./fileReach";
 
@@ -89,6 +91,18 @@ function computer() {
   writeFileSync(join(homeData, "display.auth"), "display key");
   writeFileSync(join(homeData, "display.auth.4242.part"), "display key");
   writeJson(join(homeData, "Partitions", "task-browser-kept", "Cookies.json"), {});
+  writeJson(join(homeData, "task-browser-chrome-kept", "Default", "Cookies.json"), {});
+  writeJson(join(homeData, "task-browser-edge-kept", "Default", "Cookies.json"), {});
+  // Under the organization's policy a running browser's own installed browser profile.
+  writeJson(
+    join(
+      homeData,
+      FRESH_PROFILES_FOLDER,
+      "chrome-64e3d250-266e-4f54-967a-33915313af04",
+      "Local State",
+    ),
+    { profile: { info_cache: { Default: {} } } },
+  );
   // The work service's folder.
   writeJson(join(workDir, "home.json"), { grant: "kept until the first mate starts" });
   writeJson(join(workDir, "installed.json"), { version: 1, service: null, app: "app/1" });
@@ -201,6 +215,9 @@ describe("the files command after something is set aside under moved-away", () =
           (eachMove) => !relative(at.homeData, place).startsWith(eachMove),
         ),
       )
+      // A hand-over leaves the work folder's kept copy of the record in place (`KEPT_IN_WORK`);
+      // keptCopyReach.bounded.test.ts holds the record in its places through the real keeper.
+      .filter((place) => !inside(place, join(at.workDir, STANDBY_DIR)))
       .filter((place) =>
         [...filesUnder(at.homeData).values()].every((file) => !inside(file, place)),
       );

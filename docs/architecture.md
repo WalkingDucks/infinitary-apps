@@ -351,8 +351,10 @@ Marking and unmarking take their turn in the repository's queue for its shared g
 It is **pooled, not rebuilt** (scout `fm3000-warm-worktree-pool-s1`: Infinitary's own code on treehouse's design, no bundled binary): a closed task's tree, once its work is saved on the kept ref, is detached and moved into `userData/worktree-pool/<repo key>/`, reset clean in the background with only `node_modules` kept, and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
 A slot is handed out only when git proves it a detached, pristine checkout of that repository; anything else is retired, never reused.
 A slot keeps its commit on a ref of that checkout's own, `refs/worktree/infinitary/handed-over`, from its move to the task's path until the task's branch switch, so a quit between the two leaves a copy whose switch loses nothing.
+A start that reuses a copy already on the task's branch drops that ref as well, since a quit can also come between the switch and the ref's drop.
 A start that finds a copy at its task's path not on the task's branch switches it as it would a slot when it is detached, holds nothing but dependency trees, has no git operation waiting to be finished and sits on a commit a ref holds; any other copy there is refused and left as it was (`copyToTakeBack` in `src/core/workspace/worktreePool.ts`).
 Idle slots are bounded per repository, in total and by age, and boot finishes any return a quit interrupted.
+A tree the pool cannot give is **cloned where the disk clones** (APFS on a Mac; `src/core/workspace/worktreeSeeds.ts`, issue #276) from one clean detached checkout per repository kept in `userData/worktree-seeds/<repo key>`, so its tracked files share blocks with that checkout until either side changes one; a clone git does not read clean falls back to `git worktree add`.
 
 ### A task's branch
 
@@ -362,6 +364,8 @@ The first mate reads the destination's instructions through the plan or a crewma
 A task with no written name starts with `inf/` and a slug of its title: Latin letters, accents dropped, and digits, lowercased and joined by hyphens, at most 48 characters cut at a hyphen, and the task's key when the title has none.
 Only for an unnamed task the app adds a hyphen and a code from the task's id, its first four characters, and one more for as long as that name is taken: by a branch or a remote-tracking branch of the repository, or as the saved branch of another task of the same project, closed ones included.
 A branch the repository already marks as the task's, left by a start that did not finish or whose answer was lost, is the name chosen then, whatever name a later attempt sends.
+A start marks the branch only after git made it in the task's working copy, so a quit between the two leaves it unmarked there.
+A later start takes such a branch as the task's and marks it only when it is checked out in the task's own working copy of the same project, no other task's mark or saved name claims it, and it is the name that start would choose; any other branch is left as it was (`branchForWorktree`).
 The filing tool refuses invalid Git names and the names reserved for batches (`infinitary-batch` and `infinitary-batch/…`) or legacy tasks (`fm/task-…`).
 At start, the allocator refuses a written name that is already taken, conflicts with an existing ref, or names the branch work goes into.
 It explains the refusal instead of rewriting the name.
@@ -379,6 +383,8 @@ Persistence:
   Unsupported state shows a standalone refusal, without changing saved work; fresh and supported older state still migrate forward.
   Contract and activation limitation: `docs/saved-data-compatibility.md`.
 - **One writer per table** (the primitives review's R2, built as P6): every table has one store or service that writes it, and `src/core/orchestrator/` runs no SQL.
+  When a fix makes one reader of a rule match another, move the rule into one owner every reader calls instead of copying it again ([standing build principle](principles.md#standing-build-principle-captain-2026-10-19)).
+  Add a check that exercises every reader on the same inputs and fails if they disagree.
   The task record - `tasks`, `task_events`, `task_links`, `captain_asks`, `projects`, `task_board` - is `TaskService` over its stores (`taskRecords`, `taskEventStore`, `taskLinkStore`, `askStore`, `projectStore`); `repos` is `RepoRegistry`.
   `cards`, `card_revisions`, `card_messages`, `card_contributions`, `card_observations` and `card_capture_epochs` are `CardStore`, which only `CardService` (the card stack, `src/core/orchestrator/cardService.ts`, with the owners it composes beside it, including `hostCardStack.ts` for host-authored cards, `cardRelease.ts` for when a card reaches the stage, `cardResolutions.ts` for what a resolution records, `cardRequiredActions.ts` for a plan step's card and `cardFactsRefresh.ts` for a card's host facts) writes; a task's close - record, lane, cards and worktree - is `TaskClosing` (`taskClose.ts`), one of the settle owners `createSettleOwners` composes (`settleOwners.ts`).
   `inbox` is `InboxStore`, `decisions` `DecisionStore` (which `Router`, `AccountSelector` and the crew's `CrewTurns.recordSort` write through), `activity_events` `ActivityStore`, `schedules` `ScheduleStore`, `settings` `SettingsStore`, `usage_events` `UsageStore`, `quota_snapshots` `QuotaSnapshotStore`, `jobs` `JobStore` (all under `src/core/storage/`); `pushed_quota` is `PushedQuotaStore`, `plugins` `PluginRecords`, `plugin_kv` `PersonalStore`.
@@ -1024,6 +1030,7 @@ On a Mac the background's output is `run.log`, a file Node writes synchronously 
 The derived presentation refresh stays held across the sweep's separate turns and runs once after it, with its own `presentation-refresh` duration measuring the actual deferred work, not merely its scheduling callback.
 Outside a sweep, the refresh runs a quarter second after the first ask (`PRESENTATION_WAIT_MS`), so writes landing in separate callbacks or turns, such as the check watch's readings answered together, share one refresh rather than running one each.
 The task protocol holds its board timer over the same sweep, then sends one board push for it; the timer cannot send intermediate snapshots between registrations.
+The core's start holds both the same way until it ends (`startHomeWorkPresentation`, INF-15995): on a slow processor a quarter second from the start's first ask passes inside the start, so the refresh would run in the start's own stall, and the push that builds the board from nothing a page per turn would run a page in the turn of boot recovery's idle sweep.
 That push carries each written row as its write read it, and the refresh after it publishes again only a row whose posture or place the board or the row's last change lacks, so a sweep whose writes moved only their own rows sends no second push (`TaskProtocol.refreshPresentation`).
 A throwing pass does not skip the rest, and every throw of a tick is raised after it; tests move that clock instead of faking `Date` through the synchronous `tick()` driver.
 Separate turns shorten the combined task, not an individual SQLite call: they are not a frame-time guarantee.

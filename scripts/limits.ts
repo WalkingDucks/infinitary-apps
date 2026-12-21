@@ -74,6 +74,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a longer command is listed as Not run, shown cut; the person moves it into a script the command names",
     ),
   },
+  // Test counts are read from both versions of each changed test file inside
+  // the merge question's 20-second deadline (docs/decision-models.md, "merge").
+  "src/core/workspace/changeFileStats.ts": {
+    MAX_TEST_FILE_BYTES: physical(
+      "a test file over 2 MiB in either version carries no test counts; the merge question reads its status and line counts as before",
+    ),
+    MAX_TEST_FILES: physical(
+      "a change touching more than 100 test files carries no test counts for any of them; the merge question reads their status and line counts as before",
+    ),
+  },
   // One read or search answer is one tool result in the first mate's context
   // (docs/axi-commands.md, "The first mate's reads"); each answer says where it
   // stopped and how to narrow or read on.
@@ -564,10 +574,21 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest readings drop so the file on disk stays small; the newest week is kept",
     ),
   },
+  // GitHub's rate-limit page asks a caller it refused without naming a time to wait at least a minute.
+  "src/core/forge/forge.ts": {
+    HOST_WAIT_FLOOR_MS: outside(
+      "a refused timed read waits a minute or the time the host named, then reads again by itself; nothing to do",
+    ),
+  },
   "src/core/forge/api.ts": {
     API_REQUEST_MAX_BYTES: physical("refused in words naming 256 KiB; send a smaller body"),
     API_RESPONSE_MAX_BYTES: physical("refused in words naming 256 KiB; ask a smaller page with per_page"),
     API_PER_PAGE_MAX: outside("refused in words: per_page must be 1 to 100; follow nextPath"),
+  },
+  "src/core/forge/storyMap.ts": {
+    UNPACKED_MAX: physical(
+      "a story's map that unpacks past 4 MiB is refused in words; preparation packs at most 1 MB of map data, so the crewmate prepares the story again with fewer map files",
+    ),
   },
   "src/core/forge/providers/github/attachments.ts": {
     RESPONSE_LIMIT: physical("upload said uncertain; a deliberate retry after the orphan is checked"),
@@ -1058,6 +1079,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/workspace/worktreePool.ts": {
     MAX_IDLE_AGE_MS: physical("the idle slot is retired; the next task builds a fresh copy"),
   },
+  "src/core/workspace/worktreeSeeds.ts": {
+    MAX_IDLE_AGE_MS: physical(
+      "the kept checkout is retired; the next new copy of that project checks it out again",
+    ),
+  },
   "src/main/frames/fileViews.ts": {
     MAX_VIEWS: physical(
       "the oldest open view is forgotten; the window shows one viewer at a time, and View opens a file again",
@@ -1505,6 +1531,11 @@ export const BASELINE: Record<string, Record<string, string>> = {
   // kernel holds task programs rather than stopping them all (#480's "stop one only if holding fails").
   "src/core/crewGroups.ts": {
     APP_RESERVE_MAX_SHARE: "an app past half of memory still leaves the crew half; if memory then runs out, the kernel stops a task program first, at its higher score",
+  },
+  // GitHub asks for growing waits while it keeps refusing but names no longest one; an hour is the
+  // hourly allowance's window, chosen so a host that answers again is read within the hour.
+  "src/core/forge/forge.ts": {
+    HOST_WAIT_CAP_MS: "a host still refusing is read again once an hour until it answers; nothing to do",
   },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",

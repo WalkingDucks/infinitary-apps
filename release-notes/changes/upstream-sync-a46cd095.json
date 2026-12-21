@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "upstream-sync-a46cd095",
+      "reason": "Brings infinitary-labs main at a46cd095 into the clone's main as one merge; the merged commits are upstream's own changes, which upstream's release notes already cover, and the clone adds no behavior."
+    }
+  ]
+}
