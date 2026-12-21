@@ -16,6 +16,8 @@ const PROJECTS = [
   { repoId: "repo-lab", name: "quota-lab", key: "LAB" },
 ];
 
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+
 const box = (selector: string) => document.querySelector(selector)?.getBoundingClientRect() ?? null;
 
 function part(selector: string) {
@@ -34,6 +36,7 @@ test("the × on a project pill hides it from the row, All projects has none, and
   bridge.answer("inf:projects:row-hidden", (projectId, hidden) => {
     bridge.push("inf:tasks", {
       ...board,
+      seq: board.seq + 1,
       projects: board.projects.map((project) =>
         project.id === projectId ? { ...project, rowHidden: hidden || undefined } : project,
       ),
@@ -42,8 +45,12 @@ test("the × on a project pill hides it from the row, All projects has none, and
   });
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
+  await expect.poll(() => document.querySelector("[data-project-focus-pill]")).not.toBeNull();
   await userEvent.click(part("[data-project-focus-pill]"));
   await expect.poll(() => document.querySelector("[data-project-focus-row]")).not.toBeNull();
+
+  // The slots slide in on a stagger; measure them once they have come to rest.
+  for (let left = 60; left > 0; left--) await nextFrame();
 
   // Section: a × for each project, none beside All projects, each named for its project.
   const hideLabels = [...document.querySelectorAll("[data-project-focus-hide]")].map((button) =>

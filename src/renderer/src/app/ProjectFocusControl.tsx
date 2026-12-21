@@ -239,6 +239,8 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [stop, setStop] = useState<string>("all");
   const [menu, setMenu] = useState<"more" | "hidden" | null>(null);
+  /** The home's own words when it refused to hide or show a project. */
+  const [failure, setFailure] = useState<string | null>(null);
   /** The row re-measured while open: its pills stay where they are, with no second glide. */
   const [settled, setSettled] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -272,7 +274,11 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
 
   const projects: readonly ProjectPill[] = pills?.projects ?? [];
   const hiddenProjects: readonly ProjectPill[] = pills?.hidden ?? [];
-  const projectsKey = [...projects, ...hiddenProjects].map((project) => project.id).join(",");
+  // Shown and hidden ids are kept apart: hiding or showing the trailing project
+  // leaves the concatenated ids as they were, and the row would not be measured.
+  const projectsKey = `${projects.map((project) => project.id).join(",")}|${hiddenProjects
+    .map((project) => project.id)
+    .join(",")}`;
   const focused = projects.find((project) => project.id === focus) ?? null;
   const items: Item[] = [
     {
@@ -298,6 +304,7 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
     } else if (!state.open && (phase === "open" || phase === "measuring")) {
       returnFocus.current = rootRef.current?.contains(document.activeElement) ?? false;
       setMenu(null);
+      setFailure(null);
       setPhase("closing");
     }
   }, [state.open, phase]);
@@ -440,26 +447,36 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
   }, [pillShown, state.open]);
 
   const pick = (id: string) => projectFocus.pick(id === "all" ? null : id);
-  // Hiding is the row's own mark: a refusal means the project is already gone,
-  // and the board read that follows drops its pill, so there is nothing to say.
+  // A refused write leaves the row, the focus and the menu as they were and
+  // says why; the home's read that follows a success is what moves the pills.
+  const refused = (caught: unknown) => {
+    pendingFocus.current = null;
+    setFailure(caught instanceof Error ? caught.message : String(caught));
+  };
   const hide = (id: string) => {
     const order = ["all", ...(placement?.shown ?? [])];
     const at = order.indexOf(id);
     const next = order[at + 1] ?? order[at - 1] ?? "all";
+    setFailure(null);
     setStop(next);
     pillRefs.current.get(next)?.focus();
     pendingFocus.current = { id: next, from: projectsKey };
-    projectFocus.release(id);
-    window.infinitary.projects.rowHidden(id, true).catch(() => {
-      pendingFocus.current = null;
-    });
+    window.infinitary.projects
+      .rowHidden(id, true)
+      .then(() => projectFocus.release(id))
+      .catch((caught: unknown) => {
+        setStop(id);
+        pillRefs.current.get(id)?.focus();
+        refused(caught);
+      });
   };
   const show = (id: string) => {
+    setFailure(null);
     pendingFocus.current = { id, from: projectsKey };
-    setMenu(null);
-    window.infinitary.projects.rowHidden(id, false).catch(() => {
-      pendingFocus.current = null;
-    });
+    window.infinitary.projects
+      .rowHidden(id, false)
+      .then(() => setMenu(null))
+      .catch(refused);
   };
   // A press from the keyboard (Enter or Space: a click with no pointer
   // detail) puts focus on the row's pills, as the command does.
@@ -656,6 +673,11 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
           at={moreRef.current?.offsetLeft ?? 0}
           onPick={pick}
         />
+      )}
+      {failure && (
+        <div className="fm-pf-menu" role="alert" data-project-focus-failure="" style={{ left: 0 }}>
+          {failure}
+        </div>
       )}
       {menu === "hidden" && hiddenProjects.length > 0 && (
         <HiddenMenu

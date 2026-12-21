@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "aa2755c9bb4339b9"
+    "d58bfee1c9322256"
   "#how-changes-reach-your-project":
     "6049a8fd02f8feb8"
   "#settings-from-a-projects-files":
@@ -181,7 +181,7 @@ Chaque clé de tâche dans l’en-tête d’une carte, son texte, son titre et s
 Appuyez sur le **×** à côté de la pastille (**Afficher tous les projets**), ou choisissez **Tous les projets** dans la rangée, pour tout revoir.
 Infinitary se souvient de votre focus quand vous le redémarrez.
 
-Pour retirer un projet terminé de la rangée, ouvrez la rangée et appuyez sur le **×** de sa pastille (**Masquer {name} de cette rangée**), ou sur Suppr. Rien n’est supprimé : ses tâches, cartes et historique restent, et **Tous les projets** les compte toujours. Une pastille en pointillés **N masqués** au bout de la rangée liste les projets masqués ; choisissez-en un (**Afficher {name}**) pour le remettre. Vous pouvez aussi activer ou désactiver **Afficher dans la rangée des projets** sur la page d’un projet, dans **Réglages → Projets** ; c’est le chemin du retour quand moins de deux projets restent affichés. Un projet masqué quitte aussi le Filtre de votre iPhone ou iPad ; le téléphone n’a pas de commande pour masquer.
+Pour retirer un projet terminé de la rangée, ouvrez la rangée et appuyez sur le **×** de sa pastille (**Masquer {name} de cette rangée**), ou sur Suppr. Rien n’est supprimé : ses tâches, cartes et historique restent, et **Tous les projets** les compte toujours. Une pastille en pointillés **N masqués** au bout de la rangée liste les projets masqués ; choisissez-en un (**Afficher {name}**) pour le remettre. Vous pouvez aussi activer ou désactiver **Afficher dans la rangée des projets** sur la page d’un projet, dans **Réglages → Projets** ; c’est le chemin du retour quand moins de deux projets restent affichés. Un projet masqué quitte aussi le Filtre de votre iPhone, iPad ou téléphone Android ; le téléphone n’a pas de commande pour masquer.
 
 Sur votre iPhone ou iPad, touchez **Filtre** à droite de la barre du haut pour concentrer le téléphone sur un projet.
 Le téléphone garde son propre focus pour chaque ordinateur, à part de celui de votre ordinateur.

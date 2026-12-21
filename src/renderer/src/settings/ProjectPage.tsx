@@ -265,9 +265,10 @@ export function ProjectPage({
  * The project's Show in the project row switch (docs/project-focus.md,
  * "Hiding a project"): off hides its pill from the top bar's row, on shows it
  * again. It is the way back when fewer than two projects stay shown, since
- * the row and its hidden menu are not drawn then. Nothing is deleted.
+ * the row and its hidden menu are not drawn then. Scratch has no page, so
+ * the projects list draws this switch for it. Nothing is deleted.
  */
-function ProjectRowShown({ projectId }: { projectId: string }) {
+export function ProjectRowShown({ projectId }: { projectId: string }) {
   const [shown, setShown] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(

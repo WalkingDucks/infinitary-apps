@@ -22,6 +22,7 @@ import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
+import { addedProjects, openProject } from "./projects";
 import { promptInput } from "./prompt";
 import { latestServedTurn, servedContext } from "./providerRequest";
 import {
@@ -416,6 +417,26 @@ test("Delete on a project pill hides it from the row, the hidden menu shows it a
       await option(page, "WEB").hover();
       await page.locator('[data-project-focus-hide="WEB"]').click();
       await expect(pill(page)).toHaveCount(0);
+    });
+
+    await test.step("with the row gone, the project's Show in the project row switch in Settings puts it back", async () => {
+      const web = (await addedProjects(page)).find((repo) => repo.name === "website");
+      if (!web) throw new Error("The journey seeds a website project");
+      await pressWindowKey(app, ",", ["meta"]);
+      await pressKey(page.locator('[role="tab"][id$="-tab-projects"]'), "Enter");
+      const settings = await openProject(page, web.id);
+      const shown = settings.locator("[data-project-row-shown]");
+      await expect(shown).not.toBeChecked();
+      await pressKey(shown, "Space");
+      await expect(shown).toBeChecked();
+      await expect
+        .poll(
+          async () =>
+            (await page.evaluate(() => window.infinitary.projects.list())).find(
+              (project) => project.key === "WEB",
+            )?.rowHidden,
+        )
+        .not.toBe(true);
     });
   } finally {
     await launched.close();
