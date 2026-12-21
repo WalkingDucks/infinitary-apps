@@ -109,6 +109,13 @@
   "shellProjectCloseRow": "Close the project row",
   "shellProjectFocusPill": "Focus on a project: {words}",
   "shellProjectFocusRow": "Focus on a project",
+  "shellProjectHiddenCount": {
+    "plural": "count",
+    "one": "{count} hidden",
+    "other": "{count} hidden"
+  },
+  "shellProjectHiddenMenu": "Hidden projects",
+  "shellProjectHide": "Hide {name} from this row",
   "shellProjectMoreCount": {
     "plural": "count",
     "one": "{count} more projects",
@@ -117,6 +124,7 @@
   "shellProjectMoreMenu": "More projects",
   "shellProjectPillWords": "{name} · {waiting} waiting on you · {working} working · {idle} idle",
   "shellProjectShowAll": "Show all projects",
+  "shellProjectShowHidden": "Show {name}",
   "shellPromptCheckConnection": "check your connection first",
   "shellPromptConnectFirst": "connect a subscription first",
   "shellPromptFirstTask": "give your first mate a task",

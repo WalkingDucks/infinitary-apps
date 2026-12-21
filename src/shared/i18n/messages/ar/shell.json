@@ -113,6 +113,17 @@
   "shellProjectCloseRow": "إغلاق صف المشاريع",
   "shellProjectFocusPill": "التركيز على مشروع: {words}",
   "shellProjectFocusRow": "التركيز على مشروع",
+  "shellProjectHiddenCount": {
+    "plural": "count",
+    "zero": "{count} مخفي",
+    "one": "{count} مخفي",
+    "two": "{count} مخفيان",
+    "few": "{count} مخفية",
+    "many": "{count} مخفيًا",
+    "other": "{count} مخفي"
+  },
+  "shellProjectHiddenMenu": "المشاريع المخفية",
+  "shellProjectHide": "إخفاء {name} من هذا الصف",
   "shellProjectMoreCount": {
     "plural": "count",
     "zero": "{count} مشروع آخر",
@@ -125,6 +136,7 @@
   "shellProjectMoreMenu": "مشاريع أخرى",
   "shellProjectPillWords": "{name} · {waiting} بانتظارك · {working} قيد العمل · {idle} خامل",
   "shellProjectShowAll": "عرض كل المشاريع",
+  "shellProjectShowHidden": "عرض {name}",
   "shellPromptCheckConnection": "افحص اتصالك أولًا",
   "shellPromptConnectFirst": "اربط اشتراكًا أولًا",
   "shellPromptFirstTask": "كلّف نائب القبطان بمهمة",

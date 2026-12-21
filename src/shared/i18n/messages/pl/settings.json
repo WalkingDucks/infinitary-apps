@@ -2083,6 +2083,8 @@
   "settingsProjectsRowPersonal": "buduje bezpośrednio w folderze",
   "settingsProjectsRowRecommends": "poleca opcje",
   "settingsProjectsRowRuns": "działa {where}",
+  "settingsProjectsRowShown": "Pokaż w rzędzie projektów",
+  "settingsProjectsRowShownDescription": "Wyłącz, aby zdjąć pastylkę tego projektu z rzędu projektów na górnym pasku. Nic nie jest usuwane: zadania i historia zostają, a Wszystkie projekty nadal je liczy.",
   "settingsProjectsSaveDetails": "Zapisz szczegóły",
   "settingsProjectsScope": "Zakres",
   "settingsProjectsScopeDescription": "Jaka praca należy do tego projektu. Twój pierwszy oficer czyta ten opis, żeby wybrać, dokąd trafi nowa praca.",

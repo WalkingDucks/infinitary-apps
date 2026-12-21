@@ -1954,6 +1954,8 @@
   "settingsProjectsRowPersonal": "xây dựng tại chỗ",
   "settingsProjectsRowRecommends": "đề xuất mặc định",
   "settingsProjectsRowRuns": "chạy {where}",
+  "settingsProjectsRowShown": "Hiện trong hàng dự án",
+  "settingsProjectsRowShownDescription": "Tắt để bỏ nhãn của dự án này khỏi hàng dự án ở thanh trên. Không có gì bị xóa: các tác vụ và lịch sử vẫn còn, và Tất cả dự án vẫn tính chúng.",
   "settingsProjectsSaveDetails": "Lưu chi tiết",
   "settingsProjectsScope": "Phạm vi",
   "settingsProjectsScopeDescription": "Những loại công việc thuộc về dự án này. Thuyền phó đọc mục này để chọn nơi giao công việc mới.",

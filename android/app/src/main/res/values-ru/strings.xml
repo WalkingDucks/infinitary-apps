@@ -8003,6 +8003,8 @@
     <string name="settingsProjectsRowPersonal">собирается прямо в папке</string>
     <string name="settingsProjectsRowRecommends">рекомендует варианты</string>
     <string name="settingsProjectsRowRuns">работает %1$s</string>
+    <string name="settingsProjectsRowShown">Показывать в ряду проектов</string>
+    <string name="settingsProjectsRowShownDescription">Выключите, чтобы убрать значок этого проекта из ряда проектов в верхней панели. Ничего не удаляется: задачи и история остаются, а «Все проекты» по-прежнему их считает.</string>
     <string name="settingsProjectsSaveDetails">Сохранить подробности</string>
     <string name="settingsProjectsScope">Область</string>
     <string name="settingsProjectsScopeDescription">Какая работа относится к этому проекту. Ваш старпом читает это, чтобы решить, куда направить новую работу.</string>
@@ -9263,6 +9265,14 @@
     <string name="shellProjectCloseRow">Закрыть строку проектов</string>
     <string name="shellProjectFocusPill">Фокус на проекте: %1$s</string>
     <string name="shellProjectFocusRow">Фокус на проекте</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="one">%1$s скрыт</item>
+        <item quantity="few">%1$s скрыто</item>
+        <item quantity="many">%1$s скрыто</item>
+        <item quantity="other">%1$s скрыто</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">Скрытые проекты</string>
+    <string name="shellProjectHide">Скрыть %1$s из этого ряда</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="one">Ещё %1$s проект</item>
         <item quantity="few">Ещё %1$s проекта</item>
@@ -9272,6 +9282,7 @@
     <string name="shellProjectMoreMenu">Другие проекты</string>
     <string name="shellProjectPillWords">%2$s · ждут вас: %3$s · в работе: %4$s · простаивают: %1$s</string>
     <string name="shellProjectShowAll">Показать все проекты</string>
+    <string name="shellProjectShowHidden">Показать %1$s</string>
     <string name="shellPromptCheckConnection">сначала проверьте подключение</string>
     <string name="shellPromptConnectFirst">сначала подключите подписку</string>
     <string name="shellPromptFirstTask">дайте старпому задачу</string>

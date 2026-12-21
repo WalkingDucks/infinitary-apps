@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "aa2755c9bb4339b9"
   "#how-changes-reach-your-project":
     "6049a8fd02f8feb8"
   "#settings-from-a-projects-files":
@@ -180,6 +180,8 @@ Toda chave de tarefa no cabeçalho de um cartão, no seu texto, no seu título e
 
 Pressione o **×** ao lado da pílula (**Mostrar todos os projetos**), ou escolha **Todos os projetos** na fileira, para ver tudo de novo.
 O Infinitary lembra do seu foco quando você o reinicia.
+
+Para tirar um projeto concluído da fileira, abra a fileira e pressione o **×** da pílula dele (**Ocultar {name} desta fileira**), ou pressione Delete nela. Nada é apagado: as tarefas, os cartões e o histórico ficam, e **Todos os projetos** continua contando. Uma pílula tracejada **N ocultos** no fim da fileira lista os projetos ocultos; escolha um (**Mostrar {name}**) para trazê-lo de volta. Você também pode ligar ou desligar **Mostrar na fileira de projetos** na página de um projeto, em **Ajustes → Projetos**; é o caminho de volta quando menos de dois projetos continuam à mostra. Um projeto oculto também sai do Filtro do seu iPhone ou iPad; o telefone não tem um controle próprio para ocultar.
 
 No seu iPhone ou iPad, toque em **Filtro** à direita da barra superior para focar o celular em um projeto.
 O celular guarda o próprio foco para cada computador, separado do foco no seu computador.

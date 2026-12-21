@@ -1948,6 +1948,8 @@
   "settingsProjectsRowPersonal": "그 자리에서 만듦",
   "settingsProjectsRowRecommends": "기본값 추천",
   "settingsProjectsRowRuns": "{where} 실행",
+  "settingsProjectsRowShown": "프로젝트 줄에 표시",
+  "settingsProjectsRowShownDescription": "끄면 이 프로젝트의 알약이 상단 바의 프로젝트 줄에서 빠집니다. 삭제되는 것은 없습니다. 작업과 기록은 그대로 남고 '모든 프로젝트'는 계속 집계합니다.",
   "settingsProjectsSaveDetails": "세부 정보 저장",
   "settingsProjectsScope": "범위",
   "settingsProjectsScopeDescription": "이 프로젝트에 속하는 작업이에요. 일등항해사는 이것을 읽고 새 작업을 어디에 둘지 정해요.",

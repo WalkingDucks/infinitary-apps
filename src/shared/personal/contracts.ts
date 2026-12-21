@@ -1246,6 +1246,7 @@ export type PanelChangeSetting =
   | "project-batch-control"
   | "project-move"
   | "project-name"
+  | "project-row-hidden"
   | "project-runs-on"
   | "project-settings"
   | "projects-folder"

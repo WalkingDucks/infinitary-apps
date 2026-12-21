@@ -1,5 +1,5 @@
 The top bar's project pill: one pill, centred in the bar, that focuses the window on one project and opens into a row of project pills centred on the bar (`docs/project-focus.md`).
-It shows only while there are two projects or more; Scratch and the app's own workspace count only while each has a task the Tasks panel lists.
+It shows only while there are two shown projects or more; Scratch and the app's own workspace count only while each has a task the Tasks panel lists.
 The bar's left group stops 12px short of the pill at rest, so its words never run under it: the line that names another computer gives up its room first, its name cut short.
 
 **The pill at rest.**
@@ -16,6 +16,15 @@ The checked pill has the focused pill's accent; a project with nothing waiting, 
 The row is centred on the bar, the same line as the folded pill, and held 12px inside the room between the bar's two groups when it is wider.
 A row too wide for that room ends in a +N pill with the hidden projects' waiting count, which opens a menu of the rest (`--bg-2`, a `--line-2` hairline, `--radius-m`); the focused project always keeps its pill in the row.
 The row ends in a 26px icon button, the same chevron turned back to point left, Close the project row, with the key Esc.
+
+**Hiding a project from the row.**
+Each project's pill in the open row sits in a slot with a 20px quiet icon button ×, "Hide {name} from this row", never beside All projects; it is invisible until the pointer or the keyboard is on the slot, and its width is always in the slot so the row never jumps and is measured with it.
+It hides the pill and deletes nothing: tasks, cards, crew and history stay, and All projects still counts them.
+Delete or Backspace on a focused project pill does the same and moves focus to the next pill; hiding the focused project returns the window to All projects.
+Before the fold arrow, a dashed 26px pill in `--fg-3`, "{count} hidden", opens a menu in the +N menu's style whose items are "Show {name}" with the project's counts; a pick puts the pill back in its place and focuses it.
+A row that re-measures after a hide or a show stays where it is and plays no second glide.
+Settings → Projects, on each project's page, has a "Show in the project row" switch: the way back when fewer than two projects stay shown, since the row is not drawn then.
+The phone has no hide control; its Filter leaves hidden projects out.
 
 **Motion.**
 Opening, each pill glides from the pill's left edge to its place, so the row fans out both ways, over `--dur-med` (`--ease-out`), fading in, each one 24ms after the last up to 120ms, and its counts fade in a beat after.

@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "يُبنى في مكانه";
 "settingsProjectsRowRecommends" = "يقترح الافتراضيات";
 "settingsProjectsRowRuns" = "يعمل %1$@";
+"settingsProjectsRowShown" = "العرض في صف المشاريع";
+"settingsProjectsRowShownDescription" = "أوقفه لإزالة شارة هذا المشروع من صف المشاريع في الشريط العلوي. لا يُحذف شيء: تبقى مهامه وسجله، وما زالت «كل المشاريع» تحتسبها.";
 "settingsProjectsSaveDetails" = "حفظ التفاصيل";
 "settingsProjectsScope" = "النطاق";
 "settingsProjectsScopeDescription" = "ما العمل الذي ينتمي إلى هذا المشروع. يقرؤه نائب القبطان ليختار أين يذهب العمل الجديد.";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "إغلاق صف المشاريع";
 "shellProjectFocusPill" = "التركيز على مشروع: %1$@";
 "shellProjectFocusRow" = "التركيز على مشروع";
+"shellProjectHiddenMenu" = "المشاريع المخفية";
+"shellProjectHide" = "إخفاء %1$@ من هذا الصف";
 "shellProjectMoreMenu" = "مشاريع أخرى";
 "shellProjectPillWords" = "%2$@ · %3$@ بانتظارك · %4$@ قيد العمل · %1$@ خامل";
 "shellProjectShowAll" = "عرض كل المشاريع";
+"shellProjectShowHidden" = "عرض %1$@";
 "shellPromptCheckConnection" = "افحص اتصالك أولًا";
 "shellPromptConnectFirst" = "اربط اشتراكًا أولًا";
 "shellPromptFirstTask" = "كلّف نائب القبطان بمهمة";

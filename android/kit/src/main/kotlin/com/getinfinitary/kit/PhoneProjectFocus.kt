@@ -28,7 +28,7 @@ object PhoneProjectFocus {
     private class Count { var waiting = 0; var working = 0; var idle = 0; var listed = 0 }
 
     /**
-     * The Mac's `projectPillsOf`: every project that is not archived, in the board's order, except Scratch (no
+     * The Mac's `projectPillsOf`: every project that is not archived or hidden from the Mac's project row, in the board's order, except Scratch (no
      * repository) and the app's own workspace (a repository of kind `personal`), which get one only while each has a
      * task Tasks lists, counting the Done rows a board read without its closed rows left out. Each task counts once, by
      * its own state (`PhoneTask.group`, the Mac's `nowGroupOf`), not the Working tree Tasks draws it in, a task resting
@@ -48,7 +48,7 @@ object PhoneProjectFocus {
             }
         }
         val projects = board.projects.filter { project ->
-            if (project.archived == true) return@filter false
+            if (project.archived == true || project.rowHidden == true) return@filter false
             if (project.repo != null && project.repo.kind != "personal") return@filter true
             (counts[project.id]?.listed ?: 0) + (board.closedLeftOut?.done?.get(project.id)?.size ?: 0) > 0
         }.map { project ->

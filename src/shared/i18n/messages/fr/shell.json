@@ -110,6 +110,14 @@
   "shellProjectCloseRow": "Fermer la rangée des projets",
   "shellProjectFocusPill": "Se concentrer sur un projet : {words}",
   "shellProjectFocusRow": "Se concentrer sur un projet",
+  "shellProjectHiddenCount": {
+    "plural": "count",
+    "one": "{count} masqué",
+    "many": "{count} de masqués",
+    "other": "{count} masqués"
+  },
+  "shellProjectHiddenMenu": "Projets masqués",
+  "shellProjectHide": "Masquer {name} de cette rangée",
   "shellProjectMoreCount": {
     "plural": "count",
     "one": "{count} projet de plus",
@@ -119,6 +127,7 @@
   "shellProjectMoreMenu": "Plus de projets",
   "shellProjectPillWords": "{name} · {waiting} en attente de vous · {working} en cours · {idle} au repos",
   "shellProjectShowAll": "Afficher tous les projets",
+  "shellProjectShowHidden": "Afficher {name}",
   "shellPromptCheckConnection": "vérifiez d’abord votre connexion",
   "shellPromptConnectFirst": "connectez d’abord un abonnement",
   "shellPromptFirstTask": "confiez une tâche à votre second",

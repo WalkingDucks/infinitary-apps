@@ -7503,6 +7503,8 @@
     <string name="settingsProjectsRowPersonal">builds in place</string>
     <string name="settingsProjectsRowRecommends">recommends defaults</string>
     <string name="settingsProjectsRowRuns">runs %1$s</string>
+    <string name="settingsProjectsRowShown">Show in the project row</string>
+    <string name="settingsProjectsRowShownDescription">Turn off to take this project\'s pill out of the top bar\'s project row. Nothing is deleted: its tasks and history stay, and All projects still counts them.</string>
     <string name="settingsProjectsSaveDetails">Save details</string>
     <string name="settingsProjectsScope">Scope</string>
     <string name="settingsProjectsScopeDescription">What work belongs in this project. Your first mate reads it to choose where new work goes.</string>
@@ -8715,6 +8717,12 @@
     <string name="shellProjectCloseRow">Close the project row</string>
     <string name="shellProjectFocusPill">Focus on a project: %1$s</string>
     <string name="shellProjectFocusRow">Focus on a project</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="one">%1$s hidden</item>
+        <item quantity="other">%1$s hidden</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">Hidden projects</string>
+    <string name="shellProjectHide">Hide %1$s from this row</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="one">%1$s more projects</item>
         <item quantity="other">%1$s more projects</item>
@@ -8722,6 +8730,7 @@
     <string name="shellProjectMoreMenu">More projects</string>
     <string name="shellProjectPillWords">%2$s · %3$s waiting on you · %4$s working · %1$s idle</string>
     <string name="shellProjectShowAll">Show all projects</string>
+    <string name="shellProjectShowHidden">Show %1$s</string>
     <string name="shellPromptCheckConnection">check your connection first</string>
     <string name="shellPromptConnectFirst">connect a subscription first</string>
     <string name="shellPromptFirstTask">give your first mate a task</string>

@@ -111,6 +111,15 @@
   "shellProjectCloseRow": "Закрыть строку проектов",
   "shellProjectFocusPill": "Фокус на проекте: {words}",
   "shellProjectFocusRow": "Фокус на проекте",
+  "shellProjectHiddenCount": {
+    "plural": "count",
+    "one": "{count} скрыт",
+    "few": "{count} скрыто",
+    "many": "{count} скрыто",
+    "other": "{count} скрыто"
+  },
+  "shellProjectHiddenMenu": "Скрытые проекты",
+  "shellProjectHide": "Скрыть {name} из этого ряда",
   "shellProjectMoreCount": {
     "plural": "count",
     "one": "Ещё {count} проект",
@@ -121,6 +130,7 @@
   "shellProjectMoreMenu": "Другие проекты",
   "shellProjectPillWords": "{name} · ждут вас: {waiting} · в работе: {working} · простаивают: {idle}",
   "shellProjectShowAll": "Показать все проекты",
+  "shellProjectShowHidden": "Показать {name}",
   "shellPromptCheckConnection": "сначала проверьте подключение",
   "shellPromptConnectFirst": "сначала подключите подписку",
   "shellPromptFirstTask": "дайте старпому задачу",

@@ -37,6 +37,11 @@ export type ProjectRecord = {
   archivedAt: number | null;
   /** The project a move combined this removed one into (INF-5005), when one did. */
   combinedInto?: string | null;
+  /**
+   * When the captain hid the project from the top bar's project row, or
+   * absent while it shows (docs/project-focus.md). Only the row reads it.
+   */
+  rowHiddenAt?: number;
 };
 
 type Row = {
@@ -49,6 +54,7 @@ type Row = {
   created_at: number;
   archived_at: number | null;
   combined_into?: string | null;
+  row_hidden_at?: number | null;
 };
 
 function fromRow(row: Row): ProjectRecord {
@@ -62,6 +68,7 @@ function fromRow(row: Row): ProjectRecord {
     createdAt: row.created_at,
     archivedAt: row.archived_at,
     ...(row.combined_into ? { combinedInto: row.combined_into } : {}),
+    ...(row.row_hidden_at ? { rowHiddenAt: row.row_hidden_at } : {}),
   };
 }
 
@@ -268,6 +275,23 @@ export class ProjectStore {
         "UPDATE projects SET name = ? WHERE id = ? AND kind = 'repo' AND archived_at IS NULL",
       )
       .run(name, projectId);
+  }
+
+  /**
+   * Hide a project from the top bar's project row, or show it again
+   * (docs/project-focus.md): the only writer of `row_hidden_at`. Nothing
+   * else about the project changes. Answers whether the mark changed; an
+   * archived or unknown project answers null, since it has no pill.
+   */
+  setRowHidden(projectId: string, hidden: boolean): boolean | null {
+    const project = this.get(projectId);
+    if (!project || project.archivedAt !== null) return null;
+    if ((project.rowHiddenAt !== undefined) === hidden) return false;
+    this.db
+      // i18n-exempt: SQL
+      .prepare("UPDATE projects SET row_hidden_at = ? WHERE id = ?")
+      .run(hidden ? Date.now() : null, projectId);
+    return true;
   }
 
   /** A row verbatim (the task export's reload); the caller checked for collisions. */

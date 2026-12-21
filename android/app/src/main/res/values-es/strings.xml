@@ -7753,6 +7753,8 @@
     <string name="settingsProjectsRowPersonal">construido en el lugar</string>
     <string name="settingsProjectsRowRecommends">recomienda por defecto</string>
     <string name="settingsProjectsRowRuns">se ejecuta %1$s</string>
+    <string name="settingsProjectsRowShown">Mostrar en la fila de proyectos</string>
+    <string name="settingsProjectsRowShownDescription">Desactívalo para quitar la píldora de este proyecto de la fila de proyectos de la barra superior. No se borra nada: sus tareas y su historial se quedan, y Todos los proyectos los sigue contando.</string>
     <string name="settingsProjectsSaveDetails">Guardar detalles</string>
     <string name="settingsProjectsScope">Alcance</string>
     <string name="settingsProjectsScopeDescription">Qué trabajo pertenece a este proyecto. Tu primer oficial lo lee para elegir adónde va el trabajo nuevo.</string>
@@ -8989,6 +8991,13 @@
     <string name="shellProjectCloseRow">Cerrar la fila de proyectos</string>
     <string name="shellProjectFocusPill">Centrarse en un proyecto: %1$s</string>
     <string name="shellProjectFocusRow">Centrarse en un proyecto</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="one">%1$s oculto</item>
+        <item quantity="many">%1$s de ocultos</item>
+        <item quantity="other">%1$s ocultos</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">Proyectos ocultos</string>
+    <string name="shellProjectHide">Ocultar %1$s de esta fila</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="one">%1$s proyecto más</item>
         <item quantity="many">%1$s de proyectos más</item>
@@ -8997,6 +9006,7 @@
     <string name="shellProjectMoreMenu">Más proyectos</string>
     <string name="shellProjectPillWords">%2$s · %3$s esperándote · %4$s trabajando · %1$s en reposo</string>
     <string name="shellProjectShowAll">Mostrar todos los proyectos</string>
+    <string name="shellProjectShowHidden">Mostrar %1$s</string>
     <string name="shellPromptCheckConnection">comprueba primero tu conexión</string>
     <string name="shellPromptConnectFirst">conecta primero una suscripción</string>
     <string name="shellPromptFirstTask">dale una tarea a tu primer oficial</string>

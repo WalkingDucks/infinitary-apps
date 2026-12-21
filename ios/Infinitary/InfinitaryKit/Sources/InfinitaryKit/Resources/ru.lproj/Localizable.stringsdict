@@ -5483,6 +5483,26 @@
       <string>Ваш старпом отвечает через %2$@, и его %1$ld моделям нужна одна новая проверка. Проверка может расходовать платные токены и отправляет только тестовый текст, но не вашу работу.</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld скрыт</string>
+      <key>few</key>
+      <string>%1$ld скрыто</string>
+      <key>many</key>
+      <string>%1$ld скрыто</string>
+      <key>other</key>
+      <string>%1$ld скрыто</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

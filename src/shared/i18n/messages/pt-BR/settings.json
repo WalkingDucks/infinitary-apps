@@ -2040,6 +2040,8 @@
   "settingsProjectsRowPersonal": "feito no local",
   "settingsProjectsRowRecommends": "recomenda padrões",
   "settingsProjectsRowRuns": "roda {where}",
+  "settingsProjectsRowShown": "Mostrar na fileira de projetos",
+  "settingsProjectsRowShownDescription": "Desative para tirar a pílula deste projeto da fileira de projetos da barra superior. Nada é apagado: as tarefas e o histórico ficam, e Todos os projetos continua contando.",
   "settingsProjectsSaveDetails": "Salvar detalhes",
   "settingsProjectsScope": "Escopo",
   "settingsProjectsScopeDescription": "Que trabalho pertence a este projeto. Seu imediato lê isso para escolher para onde vai o trabalho novo.",

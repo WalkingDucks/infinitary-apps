@@ -88,6 +88,7 @@ describe("projectPillsOf", () => {
         { id: "p-app", key: "INF", name: "infinitary", waiting: 1, working: 1, idle: 0 },
         { id: "p-site", key: "WEB", name: "website", waiting: 0, working: 0, idle: 0 },
       ],
+      hidden: [],
       waiting: 1,
       working: 1,
       idle: 0,
@@ -112,6 +113,7 @@ describe("projectPillsOf", () => {
         { id: "p-app", key: "INF", name: "infinitary", waiting: 0, working: 1, idle: 2 },
         { id: "p-site", key: "WEB", name: "website", waiting: 0, working: 1, idle: 1 },
       ],
+      hidden: [],
       waiting: 0,
       working: 2,
       idle: 3,
@@ -127,6 +129,37 @@ describe("projectPillsOf", () => {
       tasks: [task("x1", "p-scratch"), task("o1", "p-old")],
     });
     expect(withScratch.projects.map((p) => p.key)).toEqual(["INF", "SCR"]);
+  });
+
+  // INF-22, the captain's × on a pill: a hidden project leaves the row but its tasks still count
+  // in the All projects totals, and its pill waits in `hidden` for the Show menu.
+  it("leaves a project the captain hid out of the row, keeps it in hidden, and still counts its tasks in the totals", () => {
+    const hiddenSite = project("p-site", "WEB", "website", { rowHidden: true });
+    const pills = projectPillsOf({
+      projects: [app, hiddenSite],
+      tasks: [
+        task("a1", "p-app"),
+        task("s1", "p-site", { waitingCardId: "card-merge" }),
+        task("s2", "p-site"),
+      ],
+    });
+    expect(pills.projects.map((one) => one.id)).toEqual(["p-app"]);
+    expect(pills.hidden).toEqual([
+      { id: "p-site", key: "WEB", name: "website", waiting: 1, working: 1, idle: 0 },
+    ]);
+    expect(pills).toMatchObject({ waiting: 1, working: 2, idle: 0 });
+    expect(pillShown(pills)).toBe(false);
+  });
+
+  it("keeps the order of the shown and the hidden projects, and a project hidden alone leaves a choice of two", () => {
+    const third = project("p-third", "THI", "third");
+    const pills = projectPillsOf({
+      projects: [app, project("p-site", "WEB", "website", { rowHidden: true }), third],
+      tasks: [],
+    });
+    expect(pills.projects.map((one) => one.id)).toEqual(["p-app", "p-third"]);
+    expect(pills.hidden.map((one) => one.id)).toEqual(["p-site"]);
+    expect(pillShown(pills)).toBe(true);
   });
 
   // INF-1292: one project of yours plus the idle workspace showed the pill,
@@ -159,6 +192,15 @@ describe("the focus that holds", () => {
     expect(heldFocus(null, two)).toBeNull();
     expect(heldFocus("p-gone", two)).toBeNull();
     expect(heldFocus("p-app", one)).toBeNull();
+  });
+
+  it("lets go of the focus on a project the captain hid from the row", () => {
+    const pills = projectPillsOf({
+      projects: [app, site, project("p-third", "THI", "third", { rowHidden: true })],
+      tasks: [],
+    });
+    expect(heldFocus("p-third", pills)).toBeNull();
+    expect(heldFocus("p-site", pills)).toBe("p-site");
   });
 
   it("counts what waits on the captain in the other projects for the tail", () => {

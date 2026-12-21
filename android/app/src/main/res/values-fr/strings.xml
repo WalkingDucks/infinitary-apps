@@ -7753,6 +7753,8 @@
     <string name="settingsProjectsRowPersonal">construit sur place</string>
     <string name="settingsProjectsRowRecommends">propose les choix par défaut</string>
     <string name="settingsProjectsRowRuns">s’exécute %1$s</string>
+    <string name="settingsProjectsRowShown">Afficher dans la rangée des projets</string>
+    <string name="settingsProjectsRowShownDescription">Désactivez pour retirer la pastille de ce projet de la rangée des projets de la barre du haut. Rien n’est supprimé : ses tâches et son historique restent, et Tous les projets les compte toujours.</string>
     <string name="settingsProjectsSaveDetails">Enregistrer les détails</string>
     <string name="settingsProjectsScope">Périmètre</string>
     <string name="settingsProjectsScopeDescription">Le travail qui relève de ce projet. Votre second le lit pour choisir où va le nouveau travail.</string>
@@ -8989,6 +8991,13 @@
     <string name="shellProjectCloseRow">Fermer la rangée des projets</string>
     <string name="shellProjectFocusPill">Se concentrer sur un projet : %1$s</string>
     <string name="shellProjectFocusRow">Se concentrer sur un projet</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="one">%1$s masqué</item>
+        <item quantity="many">%1$s de masqués</item>
+        <item quantity="other">%1$s masqués</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">Projets masqués</string>
+    <string name="shellProjectHide">Masquer %1$s de cette rangée</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="one">%1$s projet de plus</item>
         <item quantity="many">%1$s projets de plus</item>
@@ -8997,6 +9006,7 @@
     <string name="shellProjectMoreMenu">Plus de projets</string>
     <string name="shellProjectPillWords">%2$s · %3$s en attente de vous · %4$s en cours · %1$s au repos</string>
     <string name="shellProjectShowAll">Afficher tous les projets</string>
+    <string name="shellProjectShowHidden">Afficher %1$s</string>
     <string name="shellPromptCheckConnection">vérifiez d’abord votre connexion</string>
     <string name="shellPromptConnectFirst">connectez d’abord un abonnement</string>
     <string name="shellPromptFirstTask">confiez une tâche à votre second</string>

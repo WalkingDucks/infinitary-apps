@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "buduje bezpośrednio w folderze";
 "settingsProjectsRowRecommends" = "poleca opcje";
 "settingsProjectsRowRuns" = "działa %1$@";
+"settingsProjectsRowShown" = "Pokaż w rzędzie projektów";
+"settingsProjectsRowShownDescription" = "Wyłącz, aby zdjąć pastylkę tego projektu z rzędu projektów na górnym pasku. Nic nie jest usuwane: zadania i historia zostają, a Wszystkie projekty nadal je liczy.";
 "settingsProjectsSaveDetails" = "Zapisz szczegóły";
 "settingsProjectsScope" = "Zakres";
 "settingsProjectsScopeDescription" = "Jaka praca należy do tego projektu. Twój pierwszy oficer czyta ten opis, żeby wybrać, dokąd trafi nowa praca.";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "Zamknij wiersz projektów";
 "shellProjectFocusPill" = "Skup się na projekcie: %1$@";
 "shellProjectFocusRow" = "Skup się na projekcie";
+"shellProjectHiddenMenu" = "Ukryte projekty";
+"shellProjectHide" = "Ukryj %1$@ w tym rzędzie";
 "shellProjectMoreMenu" = "Więcej projektów";
 "shellProjectPillWords" = "%2$@ · czeka na ciebie: %3$@ · pracuje: %4$@ · bezczynne: %1$@";
 "shellProjectShowAll" = "Pokaż wszystkie projekty";
+"shellProjectShowHidden" = "Pokaż %1$@";
 "shellPromptCheckConnection" = "najpierw sprawdź połączenie";
 "shellPromptConnectFirst" = "najpierw połącz subskrypcję";
 "shellPromptFirstTask" = "daj zadanie swojemu pierwszemu oficerowi";

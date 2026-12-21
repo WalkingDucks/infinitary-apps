@@ -6579,6 +6579,30 @@
       <string>يجيب نائب القبطان عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld مخفي</string>
+      <key>one</key>
+      <string>%1$ld مخفي</string>
+      <key>two</key>
+      <string>%1$ld مخفيان</string>
+      <key>few</key>
+      <string>%1$ld مخفية</string>
+      <key>many</key>
+      <string>%1$ld مخفيًا</string>
+      <key>other</key>
+      <string>%1$ld مخفي</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -774,6 +774,47 @@
         "startedAt": null,
         "closedAt": null,
         "firstmate": "handed"
+      },
+      {
+        "id": "t-20",
+        "key": "HID-20",
+        "projectId": "p-hid",
+        "parentId": null,
+        "kind": "work",
+        "title": "Mend the dock",
+        "goal": null,
+        "priority": 2,
+        "status": "active",
+        "activity": "idle",
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": null,
+        "tier": null,
+        "repo": null,
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": "card-20",
+        "createdAt": 1793805600000,
+        "updatedAt": 1793984340000,
+        "startedAt": 1793984100000,
+        "closedAt": null,
+        "workPosture": {
+          "state": "inactive",
+          "reason": "captain"
+        }
       }
     ],
     "projects": [
@@ -848,6 +889,25 @@
           "active": 0,
           "doneRecent": 0
         }
+      },
+      {
+        "id": "p-hid",
+        "key": "HID",
+        "name": "Dock",
+        "archived": false,
+        "repo": {
+          "name": "dock",
+          "delivery": "direct-pr",
+          "autonomy": false
+        },
+        "counts": {
+          "needsYou": 0,
+          "waitingOnYou": 0,
+          "open": 0,
+          "active": 0,
+          "doneRecent": 0
+        },
+        "rowHidden": true
       },
       {
         "id": "p-scr",
@@ -1372,7 +1432,17 @@
         "idle": 0
       }
     ],
-    "waiting": 4,
+    "hidden": [
+      {
+        "id": "p-hid",
+        "key": "HID",
+        "name": "Dock",
+        "waiting": 1,
+        "working": 0,
+        "idle": 0
+      }
+    ],
+    "waiting": 5,
     "working": 6,
     "idle": 5
   },
@@ -1453,6 +1523,10 @@
     {
       "id": "t-19",
       "light": "now"
+    },
+    {
+      "id": "t-20",
+      "light": null
     }
   ],
   "oneShown": false,
@@ -1464,6 +1538,11 @@
     },
     {
       "saved": "p-old",
+      "held": null,
+      "oneHeld": null
+    },
+    {
+      "saved": "p-hid",
       "held": null,
       "oneHeld": null
     },
@@ -1485,15 +1564,19 @@
     },
     {
       "focus": "p-inf",
-      "waiting": 3
+      "waiting": 4
     },
     {
       "focus": "p-har",
-      "waiting": 2
+      "waiting": 3
     },
     {
       "focus": "p-web",
-      "waiting": 4
+      "waiting": 5
+    },
+    {
+      "focus": "p-hid",
+      "waiting": 5
     }
   ],
   "kept": [

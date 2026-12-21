@@ -2169,6 +2169,8 @@
   "settingsProjectsRowPersonal": "يُبنى في مكانه",
   "settingsProjectsRowRecommends": "يقترح الافتراضيات",
   "settingsProjectsRowRuns": "يعمل {where}",
+  "settingsProjectsRowShown": "العرض في صف المشاريع",
+  "settingsProjectsRowShownDescription": "أوقفه لإزالة شارة هذا المشروع من صف المشاريع في الشريط العلوي. لا يُحذف شيء: تبقى مهامه وسجله، وما زالت «كل المشاريع» تحتسبها.",
   "settingsProjectsSaveDetails": "حفظ التفاصيل",
   "settingsProjectsScope": "النطاق",
   "settingsProjectsScopeDescription": "ما العمل الذي ينتمي إلى هذا المشروع. يقرؤه نائب القبطان ليختار أين يذهب العمل الجديد.",

@@ -7253,6 +7253,8 @@
     <string name="settingsProjectsRowPersonal">就地建置</string>
     <string name="settingsProjectsRowRecommends">推薦預設</string>
     <string name="settingsProjectsRowRuns">%1$s執行</string>
+    <string name="settingsProjectsRowShown">在專案列中顯示</string>
+    <string name="settingsProjectsRowShownDescription">關閉後，此專案的標籤會從頂端列的專案列中移除。不會刪除任何內容：它的任務與歷史都會保留，「所有專案」仍會統計它們。</string>
     <string name="settingsProjectsSaveDetails">儲存詳細資料</string>
     <string name="settingsProjectsScope">範圍</string>
     <string name="settingsProjectsScopeDescription">哪些工作屬於這個專案。你的大副會讀它來決定新工作要放在哪裡。</string>
@@ -8441,12 +8443,18 @@
     <string name="shellProjectCloseRow">關閉專案列</string>
     <string name="shellProjectFocusPill">聚焦在一個專案：%1$s</string>
     <string name="shellProjectFocusRow">聚焦在一個專案</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="other">已隱藏 %1$s 個</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">已隱藏的專案</string>
+    <string name="shellProjectHide">從此列隱藏 %1$s</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="other">還有 %1$s 個專案</item>
     </plurals>
     <string name="shellProjectMoreMenu">更多專案</string>
     <string name="shellProjectPillWords">%2$s · %3$s 項等你處理 · %4$s 項進行中 · %1$s 項閒置</string>
     <string name="shellProjectShowAll">顯示所有專案</string>
+    <string name="shellProjectShowHidden">顯示 %1$s</string>
     <string name="shellPromptCheckConnection">請先檢查你的連線</string>
     <string name="shellPromptConnectFirst">請先連結一個訂閱方案</string>
     <string name="shellPromptFirstTask">交給你的大副一項任務</string>

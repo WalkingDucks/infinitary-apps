@@ -654,6 +654,8 @@ try {
       row(n, title, { key: `${key}-${n}`, projectId, ...patch });
     const projects = [project("p-inf", "INF", "Infinitary", "infinitary"), project("p-har", "HAR", "Harbour", "harbour"),
       project("p-web", "WEB", "Website", "website"), { ...project("p-old", "OLD", "Old site", "old-site"), archived: true },
+      // The captain hid it from the row (docs/project-focus.md): no pill and no Filter row, though its task still counts.
+      { ...project("p-hid", "HID", "Dock", "dock"), rowHidden: true },
       project("p-scr", "SCR", "Scratch", null), project("p-ws", "WS", "Workspace", "workspace", "personal"),
       project("p-own", "OWN", "Your notes", "notes", "personal")];
     const tasks = [
@@ -687,6 +689,7 @@ try {
       keyed(18, "HAR", "p-har", "Answer the guidance", { ...started(6), activity: "idle",
         workPosture: { state: "active", reason: "guidance" } }),
       keyed(19, "INF", "p-inf", "Plan the next pier", { status: "open", firstmate: "handed" }),
+      keyed(20, "HID", "p-hid", "Mend the dock", { ...started(5), ...idle("captain"), waitingCardId: "card-20" }),
     ];
     const board = { seq: 1, tasks, projects, closedLeftOut: { done: { "p-scr": ["t-99"] } } };
     const pills = projectPillsOf(board);
@@ -710,9 +713,9 @@ try {
       board, one, lines,
       pills, shown: pillShown(pills),
       lights: tasks.map((task) => ({ id: task.id, light: workingLightOf(task) })), oneShown: pillShown(projectPillsOf(one)),
-      held: ["p-inf", "p-old", "p-gone", null].map((saved) => ({ saved, held: heldFocus(saved, pills),
+      held: ["p-inf", "p-old", "p-hid", "p-gone", null].map((saved) => ({ saved, held: heldFocus(saved, pills),
         oneHeld: heldFocus(saved, projectPillsOf(one)) })),
-      elsewhere: [null, "p-inf", "p-har", "p-web"].map((focus) => ({ focus, waiting: waitingElsewhere(pills, focus) })),
+      elsewhere: [null, "p-inf", "p-har", "p-web", "p-hid"].map((focus) => ({ focus, waiting: waitingElsewhere(pills, focus) })),
       kept: [null, "p-inf", "p-har"].map((focus) => ({ focus,
         lines: linesInFocus(lines as never, focusedKeyOf(projects, focus)).map((line) => line.text) })),
       cards,

@@ -1954,6 +1954,8 @@
   "settingsProjectsRowPersonal": "就地构建",
   "settingsProjectsRowRecommends": "推荐默认",
   "settingsProjectsRowRuns": "{where}运行",
+  "settingsProjectsRowShown": "在项目行中显示",
+  "settingsProjectsRowShownDescription": "关闭后，此项目的标签会从顶部栏的项目行中移除。不会删除任何内容：它的任务和历史都会保留，“所有项目”仍会统计它们。",
   "settingsProjectsSaveDetails": "保存详细信息",
   "settingsProjectsScope": "范围",
   "settingsProjectsScopeDescription": "哪些工作属于这个项目。你的大副会读取它来决定新工作放在哪里。",

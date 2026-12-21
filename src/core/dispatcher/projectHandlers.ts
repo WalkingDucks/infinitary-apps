@@ -1,6 +1,6 @@
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import type { CoreServices } from "../coreServices";
-import { renameProject } from "./projectRename";
+import { renameProject, setProjectRowHidden } from "./projectRename";
 
 type ProjectHandlers = {
   [C in Extract<CoreInvokeChannel, `inf:projects:${string}`>]: (
@@ -18,6 +18,8 @@ export function projectHandlers(
   return {
     "inf:projects:list": () => services.taskProtocol.projects(),
     "inf:projects:rename": (projectId, name) => renameProject(services, projectId, name),
+    "inf:projects:row-hidden": (projectId, hidden) =>
+      setProjectRowHidden(services, projectId, hidden),
     "inf:projects:tags": (change) => services.tasks.changeProjectTags(change),
     // Automatic tagging starts after the record opens; until then no check has counts.
     "inf:projects:tag-checks": (read) => services.tagging?.tagger.views(read) ?? [],

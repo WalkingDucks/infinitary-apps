@@ -723,6 +723,8 @@ data class PhoneBoard(
         /** Every repository the project holds, first first; absent from an older Mac, read as `repo` alone. */
         val repos: List<Repo>? = null,
         val archived: Boolean? = null,
+        /** Whether the captain hid the project from the Mac's project row; the Filter leaves it out. Absent while it shows, and from an older Mac. */
+        val rowHidden: Boolean? = null,
         /** The project's own tags, alphabetical (`projectTagViewSchema`); absent while it has none, and from an older Mac. */
         val tags: List<PhoneTask.Tag>? = null,
     ) {
@@ -748,7 +750,7 @@ data class PhoneBoard(
                 val repo = { it: JsonElement -> val r = PhoneFields.of(it); Repo(r.string("name"), r.stringOr("kind")) }
                 return Project(
                     f.string("id"), f.stringOr("key"), f.string("name"), f.objOr("repo", repo), f.listOr("repos", repo),
-                    f.boolOr("archived"), f.listOr("tags", PhoneTask.Tag::read),
+                    f.boolOr("archived"), f.boolOr("rowHidden"), f.listOr("tags", PhoneTask.Tag::read),
                 )
             }
         }

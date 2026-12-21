@@ -25,6 +25,7 @@ import {
 } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import type { DeviceSignIns } from "@shared/signIns";
+import type { ProjectView } from "@shared/tasks";
 import {
   AUTONOMY_SWITCH_NAME,
   AUTONOMY_WORDS,
@@ -37,6 +38,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button, GroupedPills, Input, Switch } from "../design";
 import { useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
+import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { AddProject } from "./AddProject";
 import { BatchHoldPanel, BatchWaitPanel } from "./BatchHoldPanel";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
@@ -227,6 +229,7 @@ export function ProjectPage({
                 }}
               />
             )}
+            {project && <ProjectRowShown projectId={project.id} />}
             {project && <ProjectAccounts projectId={project.id} />}
             {project && <ProjectIntegrations projectId={project.id} />}
           </Box>
@@ -255,6 +258,58 @@ export function ProjectPage({
         </>
       )}
     </div>
+  );
+}
+
+/**
+ * The project's Show in the project row switch (docs/project-focus.md,
+ * "Hiding a project"): off hides its pill from the top bar's row, on shows it
+ * again. It is the way back when fewer than two projects stay shown, since
+ * the row and its hidden menu are not drawn then. Nothing is deleted.
+ */
+function ProjectRowShown({ projectId }: { projectId: string }) {
+  const [shown, setShown] = useState<boolean | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(
+    () =>
+      appReadExecutor().subscribe(
+        "projects.list",
+        {},
+        {
+          onValue: (value) => {
+            const found = (value as ProjectView[]).find((each) => each.id === projectId);
+            setShown(found ? found.rowHidden !== true : null);
+          },
+          onError: () => {},
+        },
+      ),
+    [projectId],
+  );
+  if (shown === null) return null;
+  return (
+    <>
+      <PolicyRow
+        title={m.settingsProjectsRowShown()}
+        description={m.settingsProjectsRowShownDescription()}
+        wrapsBesideControl
+        control={
+          <Switch
+            checked={shown}
+            aria-label={m.settingsProjectsRowShown()}
+            data-project-row-shown=""
+            onChange={(next) => {
+              setError(null);
+              setShown(next);
+              window.infinitary.projects.rowHidden(projectId, !next).catch((caught: unknown) => {
+                setShown(!next);
+                setError(caught instanceof Error ? caught.message : String(caught));
+              });
+            }}
+          />
+        }
+      />
+      <SettingError error={error} surface="project-row-hidden" />
+    </>
   );
 }
 

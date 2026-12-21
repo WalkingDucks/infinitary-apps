@@ -8003,6 +8003,8 @@
     <string name="settingsProjectsRowPersonal">buduje bezpośrednio w folderze</string>
     <string name="settingsProjectsRowRecommends">poleca opcje</string>
     <string name="settingsProjectsRowRuns">działa %1$s</string>
+    <string name="settingsProjectsRowShown">Pokaż w rzędzie projektów</string>
+    <string name="settingsProjectsRowShownDescription">Wyłącz, aby zdjąć pastylkę tego projektu z rzędu projektów na górnym pasku. Nic nie jest usuwane: zadania i historia zostają, a Wszystkie projekty nadal je liczy.</string>
     <string name="settingsProjectsSaveDetails">Zapisz szczegóły</string>
     <string name="settingsProjectsScope">Zakres</string>
     <string name="settingsProjectsScopeDescription">Jaka praca należy do tego projektu. Twój pierwszy oficer czyta ten opis, żeby wybrać, dokąd trafi nowa praca.</string>
@@ -9263,6 +9265,14 @@
     <string name="shellProjectCloseRow">Zamknij wiersz projektów</string>
     <string name="shellProjectFocusPill">Skup się na projekcie: %1$s</string>
     <string name="shellProjectFocusRow">Skup się na projekcie</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="one">%1$s ukryty</item>
+        <item quantity="few">%1$s ukryte</item>
+        <item quantity="many">%1$s ukrytych</item>
+        <item quantity="other">%1$s ukrytego</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">Ukryte projekty</string>
+    <string name="shellProjectHide">Ukryj %1$s w tym rzędzie</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="one">Jeszcze %1$s projekt</item>
         <item quantity="few">Jeszcze %1$s projekty</item>
@@ -9272,6 +9282,7 @@
     <string name="shellProjectMoreMenu">Więcej projektów</string>
     <string name="shellProjectPillWords">%2$s · czeka na ciebie: %3$s · pracuje: %4$s · bezczynne: %1$s</string>
     <string name="shellProjectShowAll">Pokaż wszystkie projekty</string>
+    <string name="shellProjectShowHidden">Pokaż %1$s</string>
     <string name="shellPromptCheckConnection">najpierw sprawdź połączenie</string>
     <string name="shellPromptConnectFirst">najpierw połącz subskrypcję</string>
     <string name="shellPromptFirstTask">daj zadanie swojemu pierwszemu oficerowi</string>

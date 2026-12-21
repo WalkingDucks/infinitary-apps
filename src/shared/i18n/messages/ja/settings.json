@@ -1954,6 +1954,8 @@
   "settingsProjectsRowPersonal": "その場で作成",
   "settingsProjectsRowRecommends": "既定をおすすめ",
   "settingsProjectsRowRuns": "実行は{where}",
+  "settingsProjectsRowShown": "プロジェクトの列に表示",
+  "settingsProjectsRowShownDescription": "オフにすると、このプロジェクトのピルが上部バーのプロジェクトの列から外れます。何も削除されません。タスクと履歴は残り、「すべてのプロジェクト」は引き続きそれらを数えます。",
   "settingsProjectsSaveDetails": "詳細を保存",
   "settingsProjectsScope": "範囲",
   "settingsProjectsScopeDescription": "このプロジェクトに含める作業です。一等航海士はこれを読んで、新しい作業の行き先を選びます。",

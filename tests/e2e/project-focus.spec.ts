@@ -241,6 +241,13 @@ function crewLight(page: Page, taskId: string): Promise<number> {
 }
 
 const pill = (page: Page): Locator => page.locator("[data-project-focus-pill]");
+const hiddenPill = (page: Page): Locator => page.locator("[data-project-focus-hidden]");
+
+/** Opens the row from the keyboard, as Focus on a project does. */
+async function openRow(page: Page, app: Parameters<typeof pressWindowKey>[0]): Promise<void> {
+  await pressWindowKey(app, "p", ["meta", "shift"]);
+  await expect(row(page)).toBeVisible();
+}
 const row = (page: Page): Locator => page.locator("[data-project-focus-row]");
 const option = (page: Page, key: string): Locator =>
   page.locator(`[data-project-focus-option="${key}"]`);
@@ -334,6 +341,81 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       expect(await filterLineFor(launched, "What is waiting on me?")).toEqual(
         expect.stringMatching(/^All projects - the project filter at the top/),
       );
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+/**
+ * Hiding a project from the row (INF-22, the captain's "a cross mark which will remove it from the top
+ * panel ... nothing deleting from the system"): Delete on a focused project pill and the × both hide it,
+ * the hidden menu shows it again, All projects keeps counting its tasks, and the mark survives a restart.
+ */
+test("Delete on a project pill hides it from the row, the hidden menu shows it again, and no task goes", async () => {
+  test.setTimeout(180_000);
+  const userDataDir = scratchDir("infinitary-project-hide-");
+  seed(userDataDir);
+  let launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    let { app, page } = launched;
+    const board = () => page.evaluate(() => window.infinitary.tasks.board());
+    await expect.poll(async () => (await board()).tasks.length).toBe(WORK.length + WAITS_ON.length);
+    const everyKey = (await board()).tasks.map((task) => task.key).sort();
+    await expandDock(page, "now");
+
+    await test.step("Delete on the focused website pill hides it, and focus moves to the next pill", async () => {
+      await pressWindowKey(app, "p", ["meta", "shift"]);
+      await expect(option(page, "all")).toBeFocused();
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("ArrowRight");
+      await expect(option(page, "WEB")).toBeFocused();
+      await page.keyboard.press("Delete");
+      await expect(option(page, "WEB")).toHaveCount(0);
+      await expect(option(page, "LAB")).toBeFocused();
+      await expect(hiddenPill(page)).toHaveText(m.shellProjectHiddenCount({ count: 1 }));
+    });
+
+    await test.step("the project's tasks stay, and All projects still lists them", async () => {
+      await expect.poll(() => listedKeys(page)).toEqual(everyKey);
+      expect((await board()).projects.find((project) => project.key === "WEB")).toMatchObject({
+        rowHidden: true,
+        archived: false,
+      });
+    });
+
+    await test.step("the mark survives a restart", async () => {
+      await launched.close();
+      launched = await launchApp({ userDataDir, withMockProvider: true });
+      ({ app, page } = launched);
+      await expect
+        .poll(async () =>
+          (await page.evaluate(() => window.infinitary.tasks.board())).projects
+            .filter((project) => project.rowHidden)
+            .map((project) => project.key),
+        )
+        .toEqual(["WEB"]);
+    });
+
+    await test.step("the hidden menu shows a project again, in its place and focused", async () => {
+      await openRow(page, app);
+      await hiddenPill(page).press("Enter");
+      await page.locator('[data-project-focus-show="WEB"]').click();
+      await expect(option(page, "WEB")).toBeFocused();
+      await expect(hiddenPill(page)).toHaveCount(0);
+      await expect(row(page).locator("[data-project-focus-option]")).toHaveCount(4);
+    });
+
+    await test.step("the × on a pill hides it too, All projects has none, and the row goes once one project is left", async () => {
+      await expect(page.locator('[data-pf-id="all"][data-project-focus-hide]')).toHaveCount(0);
+      await option(page, "LAB").hover();
+      await page.locator('[data-project-focus-hide="LAB"]').click();
+      await expect(option(page, "LAB")).toHaveCount(0);
+      await expect(hiddenPill(page)).toHaveText(m.shellProjectHiddenCount({ count: 1 }));
+      await expect.poll(() => listedKeys(page)).toEqual(everyKey);
+      await option(page, "WEB").hover();
+      await page.locator('[data-project-focus-hide="WEB"]').click();
+      await expect(pill(page)).toHaveCount(0);
     });
   } finally {
     await launched.close();

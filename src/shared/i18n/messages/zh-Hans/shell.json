@@ -108,6 +108,12 @@
   "shellProjectCloseRow": "关闭项目栏",
   "shellProjectFocusPill": "聚焦于一个项目：{words}",
   "shellProjectFocusRow": "聚焦于一个项目",
+  "shellProjectHiddenCount": {
+    "plural": "count",
+    "other": "已隐藏 {count} 个"
+  },
+  "shellProjectHiddenMenu": "已隐藏的项目",
+  "shellProjectHide": "从此行隐藏 {name}",
   "shellProjectMoreCount": {
     "plural": "count",
     "other": "还有 {count} 个项目"
@@ -115,6 +121,7 @@
   "shellProjectMoreMenu": "更多项目",
   "shellProjectPillWords": "{name} · {waiting} 个等你处理 · {working} 个进行中 · {idle} 个空闲",
   "shellProjectShowAll": "显示所有项目",
+  "shellProjectShowHidden": "显示 {name}",
   "shellPromptCheckConnection": "请先检查你的连接",
   "shellPromptConnectFirst": "请先连接一个订阅",
   "shellPromptFirstTask": "给你的大副一个任务",

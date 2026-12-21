@@ -1736,4 +1736,9 @@ export const MIGRATIONS: readonly Migration[] = [
   // `UsageStore` is the only writer; no published view reads it. Dropping
   // the column reverses it.
   (db) => addColumn(db, "usage_events", "question", "TEXT"),
+  // When the captain hid a project from the top bar's project row
+  // (docs/project-focus.md): null on every existing project, which shows.
+  // `ProjectStore.setRowHidden` is the only writer; `ProjectView.rowHidden`
+  // reads it. Dropping the column reverses it.
+  (db) => addColumn(db, "projects", "row_hidden_at", "INTEGER"),
 ];

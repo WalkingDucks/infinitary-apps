@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "xây dựng tại chỗ";
 "settingsProjectsRowRecommends" = "đề xuất mặc định";
 "settingsProjectsRowRuns" = "chạy %1$@";
+"settingsProjectsRowShown" = "Hiện trong hàng dự án";
+"settingsProjectsRowShownDescription" = "Tắt để bỏ nhãn của dự án này khỏi hàng dự án ở thanh trên. Không có gì bị xóa: các tác vụ và lịch sử vẫn còn, và Tất cả dự án vẫn tính chúng.";
 "settingsProjectsSaveDetails" = "Lưu chi tiết";
 "settingsProjectsScope" = "Phạm vi";
 "settingsProjectsScopeDescription" = "Những loại công việc thuộc về dự án này. Thuyền phó đọc mục này để chọn nơi giao công việc mới.";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "Đóng hàng dự án";
 "shellProjectFocusPill" = "Tập trung vào một dự án: %1$@";
 "shellProjectFocusRow" = "Tập trung vào một dự án";
+"shellProjectHiddenMenu" = "Dự án đã ẩn";
+"shellProjectHide" = "Ẩn %1$@ khỏi hàng này";
 "shellProjectMoreMenu" = "Thêm dự án";
 "shellProjectPillWords" = "%2$@ · %3$@ đang chờ bạn · %4$@ đang làm · %1$@ đang nghỉ";
 "shellProjectShowAll" = "Hiện tất cả dự án";
+"shellProjectShowHidden" = "Hiện %1$@";
 "shellPromptCheckConnection" = "hãy kiểm tra kết nối trước";
 "shellPromptConnectFirst" = "hãy kết nối gói đăng ký trước";
 "shellPromptFirstTask" = "giao tác vụ cho thuyền phó của bạn";

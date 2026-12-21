@@ -124,6 +124,8 @@ const PANEL_SETTINGS = contractChange("panel-settings-from-a-view");
 const FILE_REFERENCES = contractChange("message-file-references");
 /** A project's name and tags changed from here (`paired-project-edits.md`). */
 const PAIRED_PROJECT_EDITS = contractChange("paired-project-edits");
+/** A project hidden from, or shown in, the top bar's project row from here (`project-row-hidden.md`). */
+const PROJECT_ROW_HIDDEN = contractChange("project-row-hidden");
 /** A home that keeps a custom connection's allowance reader (`custom-allowance-reader.md`). */
 const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 /** A home that carries a work computer's sign-in with another account there (`computer-sign-in-another.md`). */
@@ -998,6 +1000,13 @@ export class ViewBackend {
     )
       throw new Error(
         `Update Infinitary on ${HOME.the} before changing a project's name or tags here.`,
+      );
+    if (
+      channel === "inf:projects:row-hidden" &&
+      !listsChange(this.link.state().homeChanges, PROJECT_ROW_HIDDEN)
+    )
+      throw new Error(
+        `Update Infinitary on ${HOME.the} before hiding a project from the row here.`,
       );
     // An older home reads a schedule strictly, and would refuse further times in its own words.
     if (

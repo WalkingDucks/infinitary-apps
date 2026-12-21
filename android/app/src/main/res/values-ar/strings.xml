@@ -8503,6 +8503,8 @@
     <string name="settingsProjectsRowPersonal">يُبنى في مكانه</string>
     <string name="settingsProjectsRowRecommends">يقترح الافتراضيات</string>
     <string name="settingsProjectsRowRuns">يعمل %1$s</string>
+    <string name="settingsProjectsRowShown">العرض في صف المشاريع</string>
+    <string name="settingsProjectsRowShownDescription">أوقفه لإزالة شارة هذا المشروع من صف المشاريع في الشريط العلوي. لا يُحذف شيء: تبقى مهامه وسجله، وما زالت «كل المشاريع» تحتسبها.</string>
     <string name="settingsProjectsSaveDetails">حفظ التفاصيل</string>
     <string name="settingsProjectsScope">النطاق</string>
     <string name="settingsProjectsScopeDescription">ما العمل الذي ينتمي إلى هذا المشروع. يقرؤه نائب القبطان ليختار أين يذهب العمل الجديد.</string>
@@ -9811,6 +9813,16 @@
     <string name="shellProjectCloseRow">إغلاق صف المشاريع</string>
     <string name="shellProjectFocusPill">التركيز على مشروع: %1$s</string>
     <string name="shellProjectFocusRow">التركيز على مشروع</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="zero">%1$s مخفي</item>
+        <item quantity="one">%1$s مخفي</item>
+        <item quantity="two">%1$s مخفيان</item>
+        <item quantity="few">%1$s مخفية</item>
+        <item quantity="many">%1$s مخفيًا</item>
+        <item quantity="other">%1$s مخفي</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">المشاريع المخفية</string>
+    <string name="shellProjectHide">إخفاء %1$s من هذا الصف</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="zero">%1$s مشروع آخر</item>
         <item quantity="one">%1$s مشروع آخر</item>
@@ -9822,6 +9834,7 @@
     <string name="shellProjectMoreMenu">مشاريع أخرى</string>
     <string name="shellProjectPillWords">%2$s · %3$s بانتظارك · %4$s قيد العمل · %1$s خامل</string>
     <string name="shellProjectShowAll">عرض كل المشاريع</string>
+    <string name="shellProjectShowHidden">عرض %1$s</string>
     <string name="shellPromptCheckConnection">افحص اتصالك أولًا</string>
     <string name="shellPromptConnectFirst">اربط اشتراكًا أولًا</string>
     <string name="shellPromptFirstTask">كلّف نائب القبطان بمهمة</string>

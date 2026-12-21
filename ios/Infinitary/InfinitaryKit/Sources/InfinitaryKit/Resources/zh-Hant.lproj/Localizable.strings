@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "就地建置";
 "settingsProjectsRowRecommends" = "推薦預設";
 "settingsProjectsRowRuns" = "%1$@執行";
+"settingsProjectsRowShown" = "在專案列中顯示";
+"settingsProjectsRowShownDescription" = "關閉後，此專案的標籤會從頂端列的專案列中移除。不會刪除任何內容：它的任務與歷史都會保留，「所有專案」仍會統計它們。";
 "settingsProjectsSaveDetails" = "儲存詳細資料";
 "settingsProjectsScope" = "範圍";
 "settingsProjectsScopeDescription" = "哪些工作屬於這個專案。你的大副會讀它來決定新工作要放在哪裡。";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "關閉專案列";
 "shellProjectFocusPill" = "聚焦在一個專案：%1$@";
 "shellProjectFocusRow" = "聚焦在一個專案";
+"shellProjectHiddenMenu" = "已隱藏的專案";
+"shellProjectHide" = "從此列隱藏 %1$@";
 "shellProjectMoreMenu" = "更多專案";
 "shellProjectPillWords" = "%2$@ · %3$@ 項等你處理 · %4$@ 項進行中 · %1$@ 項閒置";
 "shellProjectShowAll" = "顯示所有專案";
+"shellProjectShowHidden" = "顯示 %1$@";
 "shellPromptCheckConnection" = "請先檢查你的連線";
 "shellPromptConnectFirst" = "請先連結一個訂閱方案";
 "shellPromptFirstTask" = "交給你的大副一項任務";

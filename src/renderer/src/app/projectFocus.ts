@@ -112,6 +112,16 @@ export const projectFocus = {
     railStore.focusProject(projectId);
     notify();
   },
+  /**
+   * A project hidden from the row lets go of the focus: the window goes back
+   * to All projects, and the row stays open.
+   */
+  release(projectId: string): void {
+    if (railStore.focusedProject() !== projectId) return;
+    rest = null;
+    railStore.focusProject(null);
+    notify();
+  },
   setOpen(next: boolean): void {
     if (open === next) return;
     open = next;

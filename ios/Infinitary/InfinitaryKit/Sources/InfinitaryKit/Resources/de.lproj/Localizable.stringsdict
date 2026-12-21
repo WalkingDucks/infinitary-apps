@@ -4387,6 +4387,22 @@
       <string>Dein erster Offizier antwortet über %2$@, und seine %1$ld Modelle brauchen eine neue Prüfung. Die Prüfung kann kostenpflichtige Tokens verbrauchen und sendet nur Testtext, nie deine Arbeit.</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ausgeblendet</string>
+      <key>other</key>
+      <string>%1$ld ausgeblendet</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

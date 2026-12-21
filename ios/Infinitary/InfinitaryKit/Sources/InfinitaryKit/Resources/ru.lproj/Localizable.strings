@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "собирается прямо в папке";
 "settingsProjectsRowRecommends" = "рекомендует варианты";
 "settingsProjectsRowRuns" = "работает %1$@";
+"settingsProjectsRowShown" = "Показывать в ряду проектов";
+"settingsProjectsRowShownDescription" = "Выключите, чтобы убрать значок этого проекта из ряда проектов в верхней панели. Ничего не удаляется: задачи и история остаются, а «Все проекты» по-прежнему их считает.";
 "settingsProjectsSaveDetails" = "Сохранить подробности";
 "settingsProjectsScope" = "Область";
 "settingsProjectsScopeDescription" = "Какая работа относится к этому проекту. Ваш старпом читает это, чтобы решить, куда направить новую работу.";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "Закрыть строку проектов";
 "shellProjectFocusPill" = "Фокус на проекте: %1$@";
 "shellProjectFocusRow" = "Фокус на проекте";
+"shellProjectHiddenMenu" = "Скрытые проекты";
+"shellProjectHide" = "Скрыть %1$@ из этого ряда";
 "shellProjectMoreMenu" = "Другие проекты";
 "shellProjectPillWords" = "%2$@ · ждут вас: %3$@ · в работе: %4$@ · простаивают: %1$@";
 "shellProjectShowAll" = "Показать все проекты";
+"shellProjectShowHidden" = "Показать %1$@";
 "shellPromptCheckConnection" = "сначала проверьте подключение";
 "shellPromptConnectFirst" = "сначала подключите подписку";
 "shellPromptFirstTask" = "дайте старпому задачу";

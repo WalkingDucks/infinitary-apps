@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "その場で作成";
 "settingsProjectsRowRecommends" = "既定をおすすめ";
 "settingsProjectsRowRuns" = "実行は%1$@";
+"settingsProjectsRowShown" = "プロジェクトの列に表示";
+"settingsProjectsRowShownDescription" = "オフにすると、このプロジェクトのピルが上部バーのプロジェクトの列から外れます。何も削除されません。タスクと履歴は残り、「すべてのプロジェクト」は引き続きそれらを数えます。";
 "settingsProjectsSaveDetails" = "詳細を保存";
 "settingsProjectsScope" = "範囲";
 "settingsProjectsScopeDescription" = "このプロジェクトに含める作業です。一等航海士はこれを読んで、新しい作業の行き先を選びます。";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "プロジェクトの列を閉じる";
 "shellProjectFocusPill" = "プロジェクトに絞り込む：%1$@";
 "shellProjectFocusRow" = "プロジェクトに絞り込む";
+"shellProjectHiddenMenu" = "非表示のプロジェクト";
+"shellProjectHide" = "%1$@をこの列から非表示にする";
 "shellProjectMoreMenu" = "その他のプロジェクト";
 "shellProjectPillWords" = "%2$@ · %3$@件があなた待ち · %4$@件が作業中 · %1$@件がアイドル";
 "shellProjectShowAll" = "すべてのプロジェクトを表示";
+"shellProjectShowHidden" = "%1$@を表示";
 "shellPromptCheckConnection" = "先に接続を確認";
 "shellPromptConnectFirst" = "先にサブスクリプションを接続";
 "shellPromptFirstTask" = "一等航海士にタスクを依頼";

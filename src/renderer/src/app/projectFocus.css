@@ -181,3 +181,34 @@
   background: var(--accent-dim);
   color: var(--fg-1);
 }
+
+/*
+ * A project's pill and its ×: the × is in the slot's width, so the row
+ * measures with it, and shows while the pointer or the keyboard is on the
+ * slot (the captain's answer: the × shows on the pill at rest).
+ */
+.fm-pf-slot {
+  display: inline-flex;
+  align-items: center;
+  --pf-x-opacity: 0;
+}
+
+.fm-pf-slot:hover,
+.fm-pf-slot:focus-within {
+  --pf-x-opacity: 1;
+}
+
+.fm-pf-x {
+  margin-inline-start: -2px;
+}
+
+[data-pf-settled] .fm-pf-slide,
+[data-pf-settled] .fm-pf-slide .fm-pf-n {
+  animation: none;
+}
+
+/* The hidden projects' pill: dashed and quiet, so it reads as a tray, not a project. */
+.fm-pf-hidden {
+  border-style: dashed;
+  color: var(--fg-3);
+}

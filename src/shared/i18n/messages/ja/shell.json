@@ -108,6 +108,12 @@
   "shellProjectCloseRow": "プロジェクトの列を閉じる",
   "shellProjectFocusPill": "プロジェクトに絞り込む：{words}",
   "shellProjectFocusRow": "プロジェクトに絞り込む",
+  "shellProjectHiddenCount": {
+    "plural": "count",
+    "other": "{count}件を非表示"
+  },
+  "shellProjectHiddenMenu": "非表示のプロジェクト",
+  "shellProjectHide": "{name}をこの列から非表示にする",
   "shellProjectMoreCount": {
     "plural": "count",
     "other": "ほか{count}件のプロジェクト"
@@ -115,6 +121,7 @@
   "shellProjectMoreMenu": "その他のプロジェクト",
   "shellProjectPillWords": "{name} · {waiting}件があなた待ち · {working}件が作業中 · {idle}件がアイドル",
   "shellProjectShowAll": "すべてのプロジェクトを表示",
+  "shellProjectShowHidden": "{name}を表示",
   "shellPromptCheckConnection": "先に接続を確認",
   "shellPromptConnectFirst": "先にサブスクリプションを接続",
   "shellPromptFirstTask": "一等航海士にタスクを依頼",

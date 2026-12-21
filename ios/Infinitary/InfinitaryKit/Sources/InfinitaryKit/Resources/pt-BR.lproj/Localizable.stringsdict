@@ -4935,6 +4935,24 @@
       <string>Seu imediato responde por %2$@, e os %1$ld modelos dele precisam de uma nova verificação. A verificação pode usar tokens cobrados e envia só um texto de teste, nunca o seu trabalho.</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld oculto</string>
+      <key>many</key>
+      <string>%1$ld de ocultos</string>
+      <key>other</key>
+      <string>%1$ld ocultos</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

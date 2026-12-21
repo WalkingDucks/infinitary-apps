@@ -7253,6 +7253,8 @@
     <string name="settingsProjectsRowPersonal">그 자리에서 만듦</string>
     <string name="settingsProjectsRowRecommends">기본값 추천</string>
     <string name="settingsProjectsRowRuns">%1$s 실행</string>
+    <string name="settingsProjectsRowShown">프로젝트 줄에 표시</string>
+    <string name="settingsProjectsRowShownDescription">끄면 이 프로젝트의 알약이 상단 바의 프로젝트 줄에서 빠집니다. 삭제되는 것은 없습니다. 작업과 기록은 그대로 남고 \'모든 프로젝트\'는 계속 집계합니다.</string>
     <string name="settingsProjectsSaveDetails">세부 정보 저장</string>
     <string name="settingsProjectsScope">범위</string>
     <string name="settingsProjectsScopeDescription">이 프로젝트에 속하는 작업이에요. 일등항해사는 이것을 읽고 새 작업을 어디에 둘지 정해요.</string>
@@ -8441,12 +8443,18 @@
     <string name="shellProjectCloseRow">프로젝트 줄 닫기</string>
     <string name="shellProjectFocusPill">프로젝트에 집중: %1$s</string>
     <string name="shellProjectFocusRow">프로젝트에 집중</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="other">%1$s개 숨김</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">숨긴 프로젝트</string>
+    <string name="shellProjectHide">이 줄에서 %1$s 숨기기</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="other">프로젝트 %1$s개 더</item>
     </plurals>
     <string name="shellProjectMoreMenu">프로젝트 더 보기</string>
     <string name="shellProjectPillWords">%2$s · 내 응답 대기 %3$s · 작업 중 %4$s · 유휴 %1$s</string>
     <string name="shellProjectShowAll">모든 프로젝트 보기</string>
+    <string name="shellProjectShowHidden">%1$s 표시</string>
     <string name="shellPromptCheckConnection">먼저 연결을 확인하세요</string>
     <string name="shellPromptConnectFirst">먼저 구독을 연결하세요</string>
     <string name="shellPromptFirstTask">일등항해사에게 작업 맡기기</string>

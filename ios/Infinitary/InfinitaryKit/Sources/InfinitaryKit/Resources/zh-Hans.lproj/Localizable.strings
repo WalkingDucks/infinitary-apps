@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "就地构建";
 "settingsProjectsRowRecommends" = "推荐默认";
 "settingsProjectsRowRuns" = "%1$@运行";
+"settingsProjectsRowShown" = "在项目行中显示";
+"settingsProjectsRowShownDescription" = "关闭后，此项目的标签会从顶部栏的项目行中移除。不会删除任何内容：它的任务和历史都会保留，“所有项目”仍会统计它们。";
 "settingsProjectsSaveDetails" = "保存详细信息";
 "settingsProjectsScope" = "范围";
 "settingsProjectsScopeDescription" = "哪些工作属于这个项目。你的大副会读取它来决定新工作放在哪里。";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "关闭项目栏";
 "shellProjectFocusPill" = "聚焦于一个项目：%1$@";
 "shellProjectFocusRow" = "聚焦于一个项目";
+"shellProjectHiddenMenu" = "已隐藏的项目";
+"shellProjectHide" = "从此行隐藏 %1$@";
 "shellProjectMoreMenu" = "更多项目";
 "shellProjectPillWords" = "%2$@ · %3$@ 个等你处理 · %4$@ 个进行中 · %1$@ 个空闲";
 "shellProjectShowAll" = "显示所有项目";
+"shellProjectShowHidden" = "显示 %1$@";
 "shellPromptCheckConnection" = "请先检查你的连接";
 "shellPromptConnectFirst" = "请先连接一个订阅";
 "shellPromptFirstTask" = "给你的大副一个任务";

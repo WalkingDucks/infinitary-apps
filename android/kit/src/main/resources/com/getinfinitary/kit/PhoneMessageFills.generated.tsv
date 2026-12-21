@@ -6749,6 +6749,8 @@ settingsProjectsRowNoChecks
 settingsProjectsRowPersonal		
 settingsProjectsRowRecommends		
 settingsProjectsRowRuns	where	
+settingsProjectsRowShown		
+settingsProjectsRowShownDescription		
 settingsProjectsSaveDetails		
 settingsProjectsScope		
 settingsProjectsScopeDescription		
@@ -7889,10 +7891,14 @@ shellProjectAll
 shellProjectCloseRow		
 shellProjectFocusPill	words	
 shellProjectFocusRow		
+shellProjectHiddenCount	count	count
+shellProjectHiddenMenu		
+shellProjectHide	name	
 shellProjectMoreCount	count	count
 shellProjectMoreMenu		
 shellProjectPillWords	idle,name,waiting,working	
 shellProjectShowAll		
+shellProjectShowHidden	name	
 shellPromptCheckConnection		
 shellPromptConnectFirst		
 shellPromptFirstTask		
