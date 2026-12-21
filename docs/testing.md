@@ -78,6 +78,8 @@ Record the version, selection reasons, files or parts, required platforms or dev
   So are the owners split out of `src/core/orchestrator/changePresentations.ts`, `storyAttachments.ts`, `storyHostWords.ts` and `storyRetainedMedia.ts` beside it, to the tests an edit to that code selected while it lived there.
   So are the moves to another computer split out of `TaskMoves`, `src/core/orchestrator/computerMoves.ts`, which only `taskMoves.ts` imports, to the tests an edit to that code selected while it lived in `taskMoves.ts`.
   So are the link writes split out of `TaskGraph`, `src/core/tasks/taskLinkWrites.ts`, which only `taskGraph.ts` imports, to the tests an edit to that code selected while it lived in `taskGraph.ts`.
+  So are the claims split out of `LoadLine`, `src/core/placed/loadClaims.ts`, which only `loadLine.ts` imports, to the tests an edit to that code selected while it lived in `loadLine.ts`.
+  The placed-session owner `crewSessionPlacement.ts` keeps the unit readers and host-card journey fallbacks of `crewSupervisor.ts` when the owner changes by itself.
   The rows for owners split out of a file live in `scripts/unit-reach-split-links.ts`, which only `scripts/unit-reach-links.ts` imports and which is linked to the tests an edit to those rows selected while they lived there.
   The Integrations settings owners `IntegrationActions.tsx`, `IntegrationInbox.tsx`, `IntegrationKeys.tsx` and `IntegrationSignInAsides.tsx` select the tests that reach them through `IntegrationsTab.tsx`.
   The revision reads in `src/core/workspace/reviewRevision.ts` select the branch-head and review handoff tests that reach them through the workspace service on the home and helper.
@@ -127,10 +129,11 @@ Full local journey suites remain prohibited.
 
 ## Actions artifact retention
 
-Large, short-lived uploads use explicit three-day retention: `phone-results`, `phone-pictures`, `phone-logs`, `phone-simulator-logs`, `linux-packages`, the Android check's `android-pictures`, `android-test-reports` and `android-journeys-job-<n>`, and the `source-desktop-*` family, including overflow-parallel journeys.
+Large, short-lived uploads use explicit three-day retention: `phone-results`, `phone-pictures`, `phone-logs`, `phone-simulator-logs`, `linux-packages`, the Android check's `android-pictures`, `android-test-reports` and `android-journeys-job-<n>`, the release launch check's `android-release-bundle-launch` and, in a release, `android-bundle-<version>-<code>-launch`, and the `source-desktop-*` family, including overflow-parallel journeys.
 Two of them are shorter.
 A requested run's `linux-packages` are kept 1 day, while a release's stay 3 days for a release that resumes.
 `phone-results` from a failed phone check are kept 1 day, while a recording run's stay 3 days for its export.
+The unsigned `android-release-bundle` the Android check builds for its release launch check is kept 1 day, since only that run's launch reads it.
 This keeps recent diagnostic evidence and same-run package handoffs without accumulating weeks of bundles and binaries.
 Phone result bundles upload only on failure or a recording request.
 A `source-desktop-*` upload from a run whose journeys passed holds only `source-results.json`, any recorded demo and each test's `evidence/` folder (`testInfo.outputPath("evidence", name)`); a run that did not pass keeps the window and everything under `test-results/`.
@@ -1345,6 +1348,7 @@ Status-only TestFlight requests start no phone or signing job.
 Like `phone.yml`, no pull request starts it (INF-2139): a task whose change touches `android/`, a phone generator or the check itself requests it once at its final version with `POST /repos/{owner}/{repo}/actions/workflows/android.yml/dispatches` and `{"ref":"<branch>","inputs":{"affected":"true"},"return_run_details":true}` ("What a task branch requests").
 Its `checks` job runs `./gradlew :kit:build :app:assembleDebug :app:testDebugUnitTest` in `android/`: the build, the JVM tests of both modules in Robolectric, the screen pictures, and the kit's release build check, which reads saved facts and a board through the kit as R8 renames it for release (`docs/android-build.md`, "The release build check").
 It then runs `node scripts/android-alignment.ts` on the debug APK, which refuses a native library that would not load on a phone with 16 KB pages (`docs/android-build.md`, "Tailscale").
+Wherever it runs journeys, its `release-launch` job calls `android-release-launch.yml`, which builds `:app:bundleRelease` unsigned, installs it on an API 36 emulator as Play would split it, walks the sample's first steps and holds that the app keeps running (`docs/android-build.md`, "The release launch check").
 Every job that builds the app first takes the Tailscale library from `.github/actions/android-tailscale`, which restores main's build of the same sources or builds it with Go and the NDK.
 The pictures are Roborazzi's, each screen in `PICTURED_SCREENS` drawn in light, dark, Arabic, 200% font, a compact phone, a wide tablet and a book-style foldable's inner screen (`android/app/src/test/kotlin/com/getinfinitary/app/pictures/`), and the job keeps them as `android-pictures`, the before and after pictures an Android change's story takes ("Capturing pictures of a change").
 Its `journeys` jobs run the emulator journeys, instrumented test classes under `android/app/src/androidTest/`, each one a part in `ANDROID_PARTS` (`scripts/android-test-plan.ts`), on an API 36 x86_64 emulator that runs at full speed through the hosted image's KVM.
@@ -1397,6 +1401,9 @@ The `journeys` jobs write no Gradle cache and restore the `checks` job's from `m
 With no cache, each job downloads its plugins and libraries from Google, Maven Central and the Gradle Plugin Portal, any of which can refuse a burst of downloads with 429 Too Many Requests or miss a file for a moment and fail the job.
 A failed run keeps the JVM test reports as `android-test-reports` and each failed journey job's reports as `android-journeys-job-<n>`, for three days.
 So the job's log outlasts them, `scripts/android-journeys.ts` ends a failed job's log with each failed test's words from its JUnit report, its assertion message and the frames naming the journey's line, cutting a test's words past 12,000 characters at a line's end and saying how many lines it left out (`failureLines`).
+While a class runs on the emulator, the runner follows the adb server's device list (`adb track-devices`), which the server sends again each time a device's state changes, so a link that drops and comes back within a second still shows.
+A class whose run saw the emulator leave that list or go offline, or whose JUnit report holds the Android plugin's own `testRunFailed` test because its test run ended before every test reported, keeps an `adb-link` folder beside its results: the device lists with their times, the adb server's own log, and, once `adb wait-for-device` sees the emulator back within three minutes, the emulator's whole log since boot with its kernel lines (`adb logcat -d -b all`), whose buffers hold a whole job.
+Its failure lines then start with when the link dropped, how long it was gone and where the record is kept (`linkLines`); the record changes no class's result, so a drop that breaks a test still fails its class, now with what the next drop needs to show its cause.
 A journeys job that fails before its emulator step has no reports to keep, so it skips that step and ends; the step itself has five minutes, since an upload takes seconds (`tests/android-journeys-job.test.ts`).
 `tests/affected-android.test.ts` holds the chooser's reach, that a changed journey helper chooses every part whose class extends it, the dealing and the batch's reading, and `tests/android-parity.test.ts` requires an Android journey or kit test for every iPhone part, with no pending rows (`docs/android.md`, "The parity ledger").
 

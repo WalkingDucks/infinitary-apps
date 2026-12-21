@@ -187,6 +187,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/placed/loadRestart.integration.test.ts` | real native wrappers, the task channel's command process and the line on its saved file across a stand-in app restart: the channel closed and the line disposed, then both opened again over the same folder | 20 s (Mac case 3.3 s) |
 | `src/core/placed/placementSlowHost.integration.test.ts` | real git at the run's own priority against throwaway project hosts: a local repository, a closed port and a local port that never answers, which waits out the project read's fixed 5 s limit | 15 s, sized to that limit |
 | `src/core/runbooks/cleanupProcessReads.integration.test.ts` | real programs planted with tokens in their name, arguments and environment, and every process read the served cleanup skills name (`ps`, `lsof`, `readlink`, and `vmmap` and `footprint` on a Mac) run against them | 10 s for the planting and reads (Mac 1.3 s) |
+| `src/core/workspace/worktreeSeeds.integration.test.ts` | real git and a Mac's own disk: clones read by where their blocks sit (`F_LOG2PHYS`), at the run's own priority; runs on a Mac only | 5 s default (Mac slowest case 0.8 s) |
 | `src/core/workspace/worktreePool.test.ts` | real git, real pnpm, at the run's own priority | 15 s for the file; the real-pnpm measurement test is 600 s |
 | `src/core/orchestrator/changeChecks.test.ts` | real git at the run's own priority | 5 s default (Mac slowest case 0.59 s) |
 | `src/core/orchestrator/changeChecks.watch.test.ts` | real git at the run's own priority | 5 s default (Mac slowest case 0.36 s) |
@@ -227,6 +228,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/workspace/workspaceService.test.ts` | real git, at the run's own priority | 15 s |
 | `src/core/workspace/movingTaskBranch.test.ts` | real git: every state of a moving task's branch where it arrives, 50 cases in one repository, at the run's own priority | 55 s for the bounded check (Mac fastest 10.5 s) |
 | `src/core/workspace/takeBackCopy.bounded.test.ts` | real git: every case of the rule that a start takes back a copy at its task's path only when switching it loses nothing, 128 copies in four lanes at once, at the run's own priority | 35 s for the bounded check (Mac fastest 6.6 s) |
+| `src/core/workspace/unmarkedBranch.bounded.test.ts` | real git: every case of the rule that a start takes an unmarked branch as its task's only when a quit left it in the task's own copy, 48 copies in four lanes at once, at the run's own priority | 15 s for the bounded check (Mac fastest 2.8 s) |
 | `src/core/workspace/managedCheckoutRefresh.test.ts` | real git: a project's folder brought up to date from a bare origin after a merge and at app start, and a fetch that a lock, a missing origin or a slow one stops, at the run's own priority | 15 s |
 | `src/core/workspace/savedWorkRefs.bounded.test.ts` | real git in scratch projects: every state of one saved-work ref and every pair of the main ones, four lanes at once, and a cleanup stopped before each of its steps by a stand-in for git's own programs, at the run's own priority | 30 s (Mac pairs fastest of five 2.6 s, the cleanup's steps 2.3 s) |
 | `src/core/workspace/clone.test.ts` | real git: the one clone of a project from a bare repository on disk, at the run's own priority | 5 s default (Mac whole file 1.4 s) |
@@ -283,7 +285,11 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/placed/placedRunsOn.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
 | `src/core/placed/placedComputers.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
 | `src/core/placed/placedMoveLeftoverBranch.test.ts` | real git on both sides of a started task's move to a computer whose clone fetched its branch, at the run's own priority | 20 s (Mac fastest of the slowest case 3.3 s) |
+| `src/core/placed/placedMoveKeeps.test.ts` | real git on both sides of a started task's move home, at the run's own priority, and the stops' and kept jobs' commands run on the computer it leaves | 20 s (Mac slowest case 3.4 s) |
 | `src/core/placed/placedMoveSoak.test.ts` | real Git and Pi across four successful crossings, two restarts, one cancellation and one refused landing, at the run's own priority | 135 s (Mac reference 26.1 s) |
+| `src/core/placed/placedMoveRehearsal.test.ts` | real git on both sides of a started task's move whose rehearsal the computer it moves to answers, at the run's own priority | 20 s, as `placedMoveLeftoverBranch.test.ts` |
+| `src/core/helper/landingRehearsal.bounded.test.ts` | real git: one template of a computer's work folder copied for each of 112 states and read by a move's rehearsal there, at the run's own priority | 120 s (Mac whole file 7.3 s) |
+| `src/core/orchestrator/taskMoves.rehearsal.test.ts` | real git for a started task here whose move's rehearsal refuses at the safe pause, at the run's own priority | 10 s |
 | `src/core/placed/placedPersonal.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority: the home's personal set kept on the computer by the app's own triggers | 10 s |
 | `src/core/placed/placedAccounts.test.ts` | real git for each side's workspace of a placed task, at the run's own priority | 5 s default |
 | `src/core/placed/placedCutOff.test.ts` | real git for each side's workspace of a placed task whose sign-in there is cut off, at the run's own priority | 10 s |
@@ -331,6 +337,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/input-gate-claude-client.test.ts` | the boxed real Claude client in print mode through the evaluation's input gate to a stand-in Anthropic API (a probe) | 35 s on the `beforeAll` that runs the client (Mac fastest 6.2 s); 5 s default for the cases, which read its record |
 | `tests/stall-recovery-eval.test.ts` | real git: the disposable project's committed branch and the working copies started from it, at the run's own priority | 25 s |
 | `tests/radar-care-eval.test.ts` | real git: the raise case's disposable project with its builder's committed branch, and the review started from it | 25 s |
+| `tests/conditional-handoff.integration.test.ts` | a first mate choice and report with native source attribution in a disposable Git project; queue the measurement without starting the switch | 30 s per host case |
 | `tests/heartbeat-handoffs.integration.test.ts` | the disconnected first mate and crew sessions in disposable Git projects; ask coverage, an accepted steer and a reachable decision | 30 s per host case |
 | `tests/intake-replay-set.test.ts` | real Git and closed-check scripts in disposable replay seats; the in-memory scorer runs separately in `tests/intake-replay-score.test.ts` | 15 s |
 | `tests/intake-round-brief-eval.test.ts` | real git: the disposable project's history and tags the intake host writes, at the run's own priority | 10 s (Mac fastest of three 1.6 s) |
@@ -383,6 +390,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/orchestrator/settleOwners.keptMergeRepairs.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 0.8 s) |
 | `src/core/orchestrator/settleOwners.keptMergeUnknown.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default |
 | `src/core/orchestrator/settleOwners.keptMergeQuestion.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac case 1.1 s) |
+| `src/core/orchestrator/settleOwners.startSetMerge.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/settleOwners.keptMergeUnconfirmed.bounded.test.ts` | real git in the kept merge fixture's project folder for each of the bounded checks' 50 and 98 sequences, at the run's own priority | 40 s for the bounded check without GitHub's reference (Mac fastest 7.3 s, on a loaded host); 80 s for the one with it (Mac fastest 15.8 s, on a loaded host) |
 | `src/core/orchestrator/settleOwners.queuedWithoutApproval.bounded.test.ts` | real git in the kept merge fixture's project folder for each of the bounded check's 29 cases, at the run's own priority | 5 s default (Mac slowest case 0.9 s) |
 | `src/core/orchestrator/settleOwners.keptMergeReview.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default |

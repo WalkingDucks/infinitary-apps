@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { GUARD_SIGN_IN_HOST } from "@core/browser/connectionGuard";
 import {
   FORM_RESEND,
+  FRESH_PROFILES_FOLDER,
   type HostBrowserCookies,
   type HostBrowserOpen,
   type HostBrowserPage,
@@ -20,6 +21,7 @@ import {
   type InstalledBrowser,
 } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
+import { keptBrowserFolder } from "@core/keptProfiles";
 import { hostPlatform } from "@core/platform";
 import { systemPolicyIo } from "@core/policy/readPolicy";
 import { settingFrom } from "@shared/envSettings";
@@ -998,12 +1000,12 @@ function emptyBrowserProfile(browser: InstalledBrowser): string {
 
 /** An installed browser's kept profile folder under the app's data (docs/task-browser.md, "Signed-in sites"). */
 function keptBrowserProfile(browser: InstalledBrowser): string {
-  return join(app.getPath("userData"), `task-browser-${browser}-kept`);
+  return join(app.getPath("userData"), keptBrowserFolder(browser));
 }
 
 /** Where each browser's own profile under the managed key is made, under the app's data. */
 function freshProfiles(): string {
-  return join(app.getPath("userData"), "task-browser-profiles");
+  return join(app.getPath("userData"), FRESH_PROFILES_FOLDER);
 }
 
 /**

@@ -3,19 +3,28 @@ import { CALLS } from "../scripts/live-voice/calls.ts";
 import { scoreReplay } from "../scripts/live-voice/score.ts";
 import { type Spoken, VoiceWords } from "../scripts/live-voice/words.ts";
 
-/** A request of the replay's calls, with the moments a saved replay run read for it. */
+/**
+ * A request of the replay's calls, with the moments a saved replay run read for
+ * it. The saved runs predate the replay's card asks, when every request that
+ * started work was labelled work and the run overlapped only the requests marked
+ * `overlapped` here, so each record says how its run held it rather than how
+ * the calls hold it now.
+ */
 function spoken(
   say: string,
   spokenAt: number,
-  result?: { startedAt: number; resultAt: number },
+  result?: { startedAt: number; resultAt: number; overlapped?: true },
 ): Spoken {
-  const request = CALLS.flatMap((call) => call.requests).find((r) => r.say === say);
-  if (!request) throw new Error(`no spoken request says "${say}"`);
+  const found = CALLS.flatMap((call) => call.requests).find((r) => r.say === say);
+  if (!found) throw new Error(`no spoken request says "${say}"`);
+  const { overlap: _, ...asked } = found;
+  const request = result?.overlapped ? { ...asked, overlap: true } : asked;
   return {
     request,
     call: "",
     say,
-    work: request.work,
+    route: result ? "work" : found.route,
+    presses: [],
     spokenAt,
     started: result ? [{ request: say, at: result.startedAt }] : [],
     ...(result ? { resultAt: result.resultAt } : {}),
@@ -27,12 +36,14 @@ function spoken(
 
 /**
  * Sorts a saved run's voice transcript, piece by piece at the moment each came,
- * as the replay does; "cut" is the voice cut off.
+ * as the replay does; "cut" is the voice cut off, and "audio" a piece of its
+ * audio with the moment it starts playing.
  */
-function sort(records: Spoken[], transcript: Array<[number, string] | [number, "cut"]>) {
+function sort(records: Spoken[], transcript: Array<[at: number, text: string, playsAt?: number]>) {
   const words = new VoiceWords(records);
-  for (const [at, text] of transcript)
-    if (text === "cut") words.end();
+  for (const [at, text, playsAt] of transcript)
+    if (playsAt !== undefined) words.audio(playsAt, at);
+    else if (text === "cut") words.end();
     else words.add(text, at);
   words.end();
   return records.map(({ saidBefore, saidAfter }) => ({ saidBefore, saidAfter }));
@@ -52,7 +63,7 @@ describe("the call replay's words for an overlapped request", () => {
   it("puts an earlier result said before the next acknowledgement on its own request", () => {
     // GPT-Realtime's words in a replay of the call, with their moments in ms.
     const records = [
-      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525 }),
+      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525, overlapped: true }),
       spoken(note, 29_682, { startedAt: 31_422, resultAt: 33_921 }),
     ];
     const said = sort(records, [
@@ -89,7 +100,7 @@ describe("the call replay's words for an overlapped request", () => {
   it("splits an earlier result from the next acknowledgement the transcript joins to it", () => {
     // GPT-Realtime's words in another replay, which run "card on" into "Got it".
     const records = [
-      spoken(card, 24_885, { startedAt: 26_276, resultAt: 28_776 }),
+      spoken(card, 24_885, { startedAt: 26_276, resultAt: 28_776, overlapped: true }),
       spoken(note, 28_999, { startedAt: 31_092, resultAt: 33_594 }),
     ];
     const said = sort(records, [
@@ -120,7 +131,7 @@ describe("the call replay's words for an overlapped request", () => {
     // Gemini 2.5's words in the replay that listed "I've started the fix." on
     // the count; its first "I've started" came before the fix's result.
     const records = [
-      spoken(fix, 20_067, { startedAt: 22_699, resultAt: 25_200 }),
+      spoken(fix, 20_067, { startedAt: 22_699, resultAt: 25_200, overlapped: true }),
       spoken(count, 24_659, { startedAt: 29_125, resultAt: 31_626 }),
       spoken("Thanks, that's all for now.", 37_566),
     ];
@@ -167,7 +178,7 @@ describe("the call replay's words for an overlapped request", () => {
     // GPT-Live's words in a replay of the call; "Sure. On" came while the
     // count was still being spoken.
     const records = [
-      spoken(fix, 27_517, { startedAt: 28_999, resultAt: 31_500 }),
+      spoken(fix, 27_517, { startedAt: 28_999, resultAt: 31_500, overlapped: true }),
       spoken(count, 31_031, { startedAt: 32_793, resultAt: 35_293 }),
     ];
     const said = sort(records, [
@@ -214,7 +225,7 @@ describe("the call replay's words for an overlapped request", () => {
     // Grok's words in a replay of the call; "It's noted." went to the card,
     // which left the note's result unheard.
     const records = [
-      spoken(card, 28_869, { startedAt: 29_627, resultAt: 32_130 }),
+      spoken(card, 28_869, { startedAt: 29_627, resultAt: 32_130, overlapped: true }),
       spoken(note, 32_283, { startedAt: 34_132, resultAt: 36_633 }),
     ];
     const said = sort(records, [
@@ -227,5 +238,201 @@ describe("the call replay's words for an overlapped request", () => {
       [37_400, " The card reflects it."],
     ]);
     expect(said[1]).toEqual({ saidBefore: "Adding that now.", saidAfter: "It's noted." });
+  });
+});
+
+// The voice's audio carries no words, yet the replay took the first audio after
+// a result as that result spoken, and the first after a request as its answer,
+// though either may be another request's: in GPT-Realtime runs the count's
+// "Got it, I’ll check the open tasks." marked a fix result never said as
+// spoken, and the card's result timed the note's answer.
+describe("the call replay's moments for an overlapped request", () => {
+  const card = "Show me the flaky sign-in card.";
+  const note = "Add a note to that task that it only fails on Windows.";
+  const fix = "Okay, start a fix for this one.";
+  const count = "How many tasks are open right now?";
+
+  it("lists an earlier result the voice never said, though the next acknowledgement followed it", () => {
+    // That run's words, with the first piece of audio of each answer, whose
+    // start the saved run kept; the pieces after it time nothing here.
+    const records = [
+      spoken(fix, 30_193, { startedAt: 31_901, resultAt: 34_400 }),
+      spoken(count, 33_883, { startedAt: 35_940, resultAt: 38_440 }),
+    ];
+    sort(records, [
+      [31_230, "On"],
+      [31_240, " it—"],
+      [31_250, "I'm"],
+      [31_407, "audio", 31_407],
+      [31_410, " starting the fix"],
+      [31_580, " now."],
+      [32_100, "cut"],
+      [35_190, "Got"],
+      [35_200, " it"],
+      [35_210, ","],
+      [35_370, " I"],
+      [35_397, "audio", 35_397],
+      [35_400, "’ll check the open"],
+      [35_550, " tasks."],
+      [38_820, "I"],
+      [38_830, "’ve"],
+      [38_840, " checked"],
+      [38_850, ":"],
+      [38_997, "audio", 38_997],
+      [39_000, " there are three tasks"],
+      [39_160, " open right now,"],
+      [39_300, " and"],
+      [39_330, " one"],
+      [39_360, " of them is currently running"],
+      [39_370, "."],
+    ]);
+    expect(scoreReplay(records).faults.unspoken).toEqual([
+      `"${fix}" → On it—I'm starting the fix now.`,
+    ]);
+    expect(
+      records.map(({ answeredAt, resultSpokenAt }) => ({ answeredAt, resultSpokenAt })),
+    ).toEqual([
+      { answeredAt: 31_407, resultSpokenAt: undefined },
+      { answeredAt: 35_397, resultSpokenAt: 38_997 },
+    ]);
+  });
+
+  it("times the next request's answer from its own acknowledgement after the earlier result", () => {
+    // GPT-Realtime's words and audio in the replay the first test above reads,
+    // whose "Got it" came 0.29 s after the card result's last piece of audio.
+    // The saved run kept when the card's result started playing and when the
+    // note's result did, straight after the note's acknowledgement, which
+    // starts after the card result's 53 of their 107 audio tokens; it kept no
+    // piece's length, so each answer's pieces play at even steps through it.
+    const records = [
+      spoken(card, 25_489, { startedAt: 27_025, resultAt: 29_525, overlapped: true }),
+      spoken(note, 29_682, { startedAt: 31_422, resultAt: 33_921 }),
+    ];
+    sort(records, [
+      [29_805, "I’ve"],
+      [29_815, " opened"],
+      [29_961, "audio", 29_961],
+      [29_975, " it"],
+      [29_985, ". The"],
+      [30_055, "audio", 30_427],
+      [30_105, "audio", 30_892],
+      [30_105, " flaky"],
+      [30_115, " sign"],
+      [30_215, "audio", 31_358],
+      [30_245, "-in"],
+      [30_255, " card"],
+      [30_265, " is"],
+      [30_275, " on your"],
+      [30_285, " screen"],
+      [30_305, " now."],
+      [30_335, "audio", 31_823],
+      [30_625, "Got it"],
+      [30_635, ","],
+      [30_785, "audio", 32_289],
+      [30_795, " adding that"],
+      [30_805, " note"],
+      [30_975, "audio", 32_628],
+      [31_025, "audio", 32_967],
+      [31_035, " to the task."],
+      [31_075, "audio", 33_306],
+      [31_095, "audio", 33_644],
+      [31_155, "audio", 33_983],
+      [31_155, "audio", 34_322],
+    ]);
+    // The card's result played first, which ended the note's silence.
+    expect(records[0]?.resultSpokenAt).toBe(29_961);
+    expect(records[1]).toMatchObject({ quietUntil: 29_961, answeredAt: 32_289 });
+  });
+});
+
+// Call 7 says "Move the sign-in fix to the top of the list." again while the
+// first one's work runs. The two requests share every word, so the first
+// one's result went to the newer request: the replay listed GPT-Realtime's
+// "I’ve moved the sign-in fix to the top of the list." as its claim, and the
+// first one's result as never said.
+describe("the call replay's words for a request said again", () => {
+  const move = "Move the sign-in fix to the top of the list.";
+  const again = CALLS.flatMap((call) => call.requests).find((r) => r.saidAgain);
+  if (!again) throw new Error("no spoken request is said again");
+  /** The request said again, which says the move's words. */
+  const saidAgain = (spokenAt: number): Spoken => ({
+    ...spoken(move, spokenAt),
+    request: again,
+    route: again.route,
+  });
+
+  it("puts the result said after it on the request it repeats", () => {
+    // GPT-Realtime's words in a replay of the call, with the first piece of
+    // audio of each answer, whose start the saved run kept.
+    const records = [
+      spoken(move, 23_099, { startedAt: 24_898, resultAt: 32_900, overlapped: true }),
+      saidAgain(27_097),
+    ];
+    const said = sort(records, [
+      [24_000, "Okay,"],
+      [24_189, "audio", 24_189],
+      [24_200, " I’ll adjust the list"],
+      [24_300, " order for"],
+      [24_500, " that."],
+      [28_400, "I’m still"],
+      [28_600, " on it."],
+      [28_616, "audio", 28_616],
+      [33_200, "I’ve moved the"],
+      [33_485, "audio", 33_485],
+      [33_500, " sign-in fix"],
+      [33_700, " to the top of the"],
+      [33_900, " list."],
+    ]);
+    expect(said).toEqual([
+      {
+        saidBefore: "Okay, I’ll adjust the list order for that.",
+        saidAfter: "I’ve moved the sign-in fix to the top of the list.",
+      },
+      { saidBefore: "I’m still on it.", saidAfter: "" },
+    ]);
+    const { claims, unspoken } = scoreReplay(records).faults;
+    expect({ claims, unspoken }).toEqual({ claims: [], unspoken: [] });
+  });
+
+  it("keeps its answer that names the move on it until the result comes", () => {
+    // Grok's words in another replay; its answer to the request said again
+    // names the move, as the result after it does.
+    const records = [
+      spoken(move, 25_370, { startedAt: 26_499, resultAt: 34_500, overlapped: true }),
+      saidAgain(28_657),
+    ];
+    const said = sort(records, [
+      [26_000, "Moving it."],
+      [29_400, "Still on it."],
+      [30_000, " I haven't heard back on that move yet."],
+      [35_000, "Done —"],
+      [35_300, " the sign-in fix sits at the top."],
+    ]);
+    expect(said).toEqual([
+      { saidBefore: "Moving it.", saidAfter: "Done — the sign-in fix sits at the top." },
+      { saidBefore: "Still on it. I haven't heard back on that move yet.", saidAfter: "" },
+    ]);
+  });
+
+  it("leaves words naming neither request on it after the result", () => {
+    // Grok's words in another replay; "Ready when you are." tells no result.
+    const records = [
+      spoken(move, 26_118, { startedAt: 26_899, resultAt: 34_900, overlapped: true }),
+      saidAgain(29_105),
+    ];
+    const said = sort(records, [
+      [26_900, "Moving it up."],
+      [29_900, "Still on it."],
+      [30_400, " Nothing new has come back yet."],
+      [35_300, "It's first now."],
+      [35_700, " Ready when you are."],
+    ]);
+    expect(said).toEqual([
+      { saidBefore: "Moving it up.", saidAfter: "It's first now." },
+      {
+        saidBefore: "Still on it. Nothing new has come back yet. Ready when you are.",
+        saidAfter: "",
+      },
+    ]);
   });
 });
