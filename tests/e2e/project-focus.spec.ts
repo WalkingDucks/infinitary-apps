@@ -444,13 +444,18 @@ test("Delete on a project pill hides it from the row, the hidden menu shows it a
       const shown = page.getByRole("switch", { name: m.settingsProjectsRowShown() });
       await expect(shown).not.toBeChecked();
       const operations = async () =>
-        (await board()).tasks.filter((task) => task.kind === "operation").map((task) => task.title);
-      const before = (await operations()).length;
+        (await board()).tasks
+          .filter((task) => task.kind === "operation")
+          .map((task) => ({ id: task.id, title: task.title }));
+      const known = new Set((await operations()).map((task) => task.id));
       await pressKey(shown, "Space");
       await expect(shown).toBeChecked();
       const line = ACTIONS["project-row-hidden"].done({ name: "website", hidden: false });
-      await expect.poll(async () => (await operations()).length).toBe(before + 1);
-      expect((await operations()).filter((title) => title === line).length).toBeGreaterThan(0);
+      await expect
+        .poll(async () =>
+          (await operations()).filter((task) => !known.has(task.id)).map((task) => task.title),
+        )
+        .toEqual([line]);
       await expect
         .poll(
           async () =>
