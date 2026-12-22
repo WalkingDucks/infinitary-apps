@@ -2040,6 +2040,8 @@
   "settingsProjectsRowPersonal": "construido en el lugar",
   "settingsProjectsRowRecommends": "recomienda por defecto",
   "settingsProjectsRowRuns": "se ejecuta {where}",
+  "settingsProjectsRowShown": "Mostrar en la fila de proyectos",
+  "settingsProjectsRowShownDescription": "Desactívalo para quitar la píldora de este proyecto de la fila de proyectos de la barra superior. No se borra nada: sus tareas y su historial se quedan, y Todos los proyectos los sigue contando.",
   "settingsProjectsSaveDetails": "Guardar detalles",
   "settingsProjectsScope": "Alcance",
   "settingsProjectsScopeDescription": "Qué trabajo pertenece a este proyecto. Tu primer oficial lo lee para elegir adónde va el trabajo nuevo.",

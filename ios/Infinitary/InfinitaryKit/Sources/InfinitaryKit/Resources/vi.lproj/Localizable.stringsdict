@@ -3839,6 +3839,20 @@
       <string>Thuyền phó của bạn trả lời từ %2$@, và %1$ld mô hình của nguồn này cần một lần kiểm tra mới. Việc kiểm tra có thể dùng token tính phí và chỉ gửi văn bản thử nghiệm, không bao giờ gửi công việc của bạn.</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld đã ẩn</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

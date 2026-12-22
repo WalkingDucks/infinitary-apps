@@ -22,6 +22,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "project-settings": "shared",
   "project-move": "shared",
   "project-name": "shared",
+  "project-row-hidden": "shared",
   "project-runs-on": "shared",
   "device-rename": "shared",
   theme: "window",

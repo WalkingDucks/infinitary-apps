@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "ae018b563979b6f2"
   "#how-changes-reach-your-project":
     "6049a8fd02f8feb8"
   "#settings-from-a-projects-files":
@@ -180,6 +180,8 @@ Cada clave de tarea en la cabecera de una tarjeta, sus palabras, su título y su
 
 Presiona la **×** junto a la píldora (**Mostrar todos los proyectos**), o elige **Todos los proyectos** en la fila, para volver a ver todo.
 Infinitary recuerda tu centro cuando lo reinicias.
+
+Para quitar de la fila un proyecto terminado, abre la fila y presiona la **×** de su píldora (**Ocultar {name} de esta fila**), o presiona Supr sobre ella. No se borra nada: sus tareas, tarjetas e historial se quedan, y **Todos los proyectos** los sigue contando. Una píldora punteada **N ocultos** al final de la fila lista los proyectos ocultos; elige uno (**Mostrar {name}**) para devolverlo. También puedes activar o desactivar **Mostrar en la fila de proyectos** en la página de un proyecto, en **Configuración → Proyectos**; es el camino de vuelta cuando quedan menos de dos proyectos visibles. Scratch no tiene página; su interruptor está bajo la lista de proyectos, en **Configuración → Proyectos**. Un proyecto oculto también sale del Filtro de tu iPhone, iPad o teléfono Android; el teléfono no tiene un control propio para ocultar.
 
 En tu iPhone o iPad, toca **Filtro** a la derecha de la barra superior para centrar el teléfono en un proyecto.
 El teléfono guarda su propio enfoque para cada computadora, aparte del de tu computadora.

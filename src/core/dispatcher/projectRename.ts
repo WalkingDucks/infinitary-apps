@@ -15,3 +15,21 @@ export function renameProject(
   services.tasks.invalidatePresentation("projects");
   return renamed;
 }
+
+/**
+ * `inf:projects:row-hidden`: hide a project from the top bar's project row,
+ * or show it again, and have the board read its projects again so every
+ * window and the phone Filter follow. Nothing but the mark changes.
+ */
+export function setProjectRowHidden(
+  services: Pick<CoreServices, "tasks">,
+  projectId: string,
+  hidden: boolean,
+): { id: string; name: string; hidden: boolean; changed: boolean } {
+  const project = services.tasks.projects.get(projectId);
+  const changed = services.tasks.projects.setRowHidden(projectId, hidden);
+  if (!project || changed === null)
+    throw new Error("That project is not here. It may have been removed.");
+  if (changed) services.tasks.invalidatePresentation("projects");
+  return { id: projectId, name: project.name, hidden, changed };
+}

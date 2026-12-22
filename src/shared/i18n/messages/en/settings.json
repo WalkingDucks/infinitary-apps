@@ -1997,6 +1997,8 @@
   "settingsProjectsRowPersonal": "builds in place",
   "settingsProjectsRowRecommends": "recommends defaults",
   "settingsProjectsRowRuns": "runs {where}",
+  "settingsProjectsRowShown": "Show in the project row",
+  "settingsProjectsRowShownDescription": "Turn off to take this project's pill out of the top bar's project row. Nothing is deleted: its tasks and history stay, and All projects still counts them.",
   "settingsProjectsSaveDetails": "Save details",
   "settingsProjectsScope": "Scope",
   "settingsProjectsScopeDescription": "What work belongs in this project. Your first mate reads it to choose where new work goes.",

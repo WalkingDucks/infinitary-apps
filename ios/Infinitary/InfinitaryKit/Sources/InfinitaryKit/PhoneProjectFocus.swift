@@ -31,7 +31,7 @@ public enum PhoneProjectFocus {
     /// The Mac's `WorkingLight`: how a task that counts as working reads in the counts, by its row mark's color.
     public enum Light: Equatable, Sendable { case now, idle }
 
-    /// The Mac's `projectPillsOf`: every project that is not archived, in the board's order, except Scratch (no
+    /// The Mac's `projectPillsOf`: every project that is not archived or hidden from the Mac's project row, in the board's order, except Scratch (no
     /// repository) and the app's own workspace (a repository of kind `personal`), which get one only while each has a
     /// task Tasks lists, counting the Done rows a board read without its closed rows left out. Each task counts once, by
     /// its own state (`PhoneTask.group`, the Mac's `nowGroupOf`), not the Working tree Tasks draws it in, a task
@@ -51,7 +51,7 @@ public enum PhoneProjectFocus {
             counts[task.projectId] = entry
         }
         let projects = board.projects.filter { project in
-            guard project.archived != true else { return false }
+            guard project.archived != true, project.rowHidden != true else { return false }
             if let repo = project.repo, repo.kind != "personal" { return true }
             return (counts[project.id]?.listed ?? 0) + (board.closedLeftOut?.done[project.id]?.count ?? 0) > 0
         }.map { project in

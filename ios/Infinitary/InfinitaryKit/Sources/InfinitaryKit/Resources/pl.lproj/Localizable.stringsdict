@@ -5483,6 +5483,26 @@
       <string>Twój pierwszy oficer odpowiada przez %2$@, a jego %1$ld modelu wymaga jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ukryty</string>
+      <key>few</key>
+      <string>%1$ld ukryte</string>
+      <key>many</key>
+      <string>%1$ld ukrytych</string>
+      <key>other</key>
+      <string>%1$ld ukrytego</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "hide-projects-from-the-project-row",
+      "kind": "feature",
+      "area": "projects",
+      "title": "Clear a finished project out of the top bar's project row",
+      "body": "Point at a project's pill in the open row and press its ×, or press Delete on it, to take it out of the row. Nothing is deleted: its tasks, cards and history stay, and All projects still counts them. A dashed pill at the end of the row, such as 1 hidden, lists what you hid, and Show puts a project back in its place. Each project's page in Settings → Projects has a Show in the project row switch too, for when fewer than two projects stay shown. Your phone's Filter follows what you hid.",
+      "picture": {
+        "dark": "hide-projects-from-the-project-row-dark.webp",
+        "light": "hide-projects-from-the-project-row-light.webp",
+        "alt": "The open project row in the top bar with a × on the pill under the pointer and a dashed 1 hidden pill before the fold arrow"
+      },
+      "docsSite": ["projects"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

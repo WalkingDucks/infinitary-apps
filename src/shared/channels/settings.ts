@@ -95,6 +95,22 @@ export const settingsChannels = {
     request: z.tuple([z.string().min(1), z.string().trim().min(1)]),
     response: z.object({ id: z.string(), name: z.string(), was: z.string() }),
   },
+  // Hide a project from the top bar's project row, or show it again
+  // (docs/project-focus.md, `project-row-hidden.md`): only the row reads the
+  // mark; tasks, cards and history stay. The answer says whether the mark
+  // changed, so a second press is quiet.
+  "inf:projects:row-hidden": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1), z.boolean()]),
+    response: z.object({
+      id: z.string(),
+      name: z.string(),
+      hidden: z.boolean(),
+      changed: z.boolean(),
+    }),
+  },
   // A project's own tags (docs/task-tags.md, `project-tags.md`): add one,
   // edit its name or description, or remove it from every task. Settings
   // and the first mate's `project-tags` line share it; a refusal throws

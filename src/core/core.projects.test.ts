@@ -408,6 +408,59 @@ describe("the core, driven with no Electron in the process", () => {
     }
   });
 
+  // INF-22's plan, the captain's words: a × that clears a project from the top bar's row, "nothing
+  // deleting from the system". The project, its tasks and its key stay; only its view says rowHidden.
+  it("hides a project from the row and shows it again, keeping the project and its tasks", async () => {
+    const change = createAppTools({
+      dispatch: core.dispatch,
+      actor: () => ({ kind: "firstmate", wake: "captain" }),
+    }).find((t) => t.name === "app_change");
+    if (!change) throw new Error("Missing app_change");
+    const made = await core.dispatch("inf:repos:setup", [
+      { kind: "init", name: "row-hide-app", key: "RHA" },
+    ]);
+    const projectOf = async () =>
+      (await core.dispatch("inf:projects:list", [])).find((one) => one.key === "RHA");
+    const id = (await projectOf())?.id ?? "";
+    core.services.tasks.create({
+      id: "row-hide-task",
+      title: "Stay put",
+      prompt: "p",
+      repoId: made.repo.id,
+    });
+    expect(await projectOf()).not.toHaveProperty("rowHidden");
+
+    const lines: string[] = [];
+    const off = core.events.subscribe((channel, event) => {
+      const said = event as FmEvent;
+      if (channel === "inf:event" && said.type === "personalized") lines.push(said.text);
+    });
+    expect(await core.dispatch("inf:projects:row-hidden", [id, true])).toMatchObject({
+      id,
+      hidden: true,
+      changed: true,
+    });
+    expect(await projectOf()).toMatchObject({ rowHidden: true, archived: false });
+    expect(core.services.tasks.get("row-hide-task")?.status).not.toBe("dropped");
+    // A second press is quiet: nothing changes and nothing is rewritten.
+    expect(await core.dispatch("inf:projects:row-hidden", [id, true])).toMatchObject({
+      changed: false,
+    });
+    off();
+    // The captain's own press leaves one line naming the project, and the quiet one leaves none.
+    expect(lines).toEqual(["Hid row-hide-app from the project row"]);
+
+    await change.run({
+      action: "project-row-hidden",
+      value: { projectId: id, hidden: false },
+      evidence: "show row-hide-app in the row again",
+    });
+    expect(await projectOf()).not.toHaveProperty("rowHidden");
+    await expect(
+      core.dispatch("inf:projects:row-hidden", ["no-such-project", true]),
+    ).rejects.toThrow("That project is not here");
+  });
+
   // INF-5005's plan, part 1, with the captain's answer "keep each task's
   // key": repositories move into another project on the app's move card, and
   // nothing that names a repository or a task changes.

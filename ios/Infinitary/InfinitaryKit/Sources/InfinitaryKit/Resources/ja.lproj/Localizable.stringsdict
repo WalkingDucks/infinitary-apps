@@ -3839,6 +3839,20 @@
       <string>一等航海士は %2$@ で応答するため、その%1$ld個のモデルを一度改めて確認する必要があります。確認では課金対象のトークンを使う場合がありますが、送るのはテスト用の文だけで、あなたの作業は送りません。</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件を非表示</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

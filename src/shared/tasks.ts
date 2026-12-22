@@ -804,6 +804,12 @@ export const projectViewSchema = z.object({
   repos: z.array(projectRepoViewSchema).optional(),
   archived: z.boolean(),
   /**
+   * True while the captain has hidden the project from the top bar's project
+   * row (`project-row-hidden.md`); absent while it shows, and on an older
+   * home. Only the row and the phone Filter read it.
+   */
+  rowHidden: z.boolean().optional(),
+  /**
    * The project's own tags, alphabetical (docs/task-tags.md). Absent while
    * it has none, and on an older home.
    */

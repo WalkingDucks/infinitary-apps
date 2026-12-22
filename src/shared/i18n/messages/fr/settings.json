@@ -2040,6 +2040,8 @@
   "settingsProjectsRowPersonal": "construit sur place",
   "settingsProjectsRowRecommends": "propose les choix par défaut",
   "settingsProjectsRowRuns": "s’exécute {where}",
+  "settingsProjectsRowShown": "Afficher dans la rangée des projets",
+  "settingsProjectsRowShownDescription": "Désactivez pour retirer la pastille de ce projet de la rangée des projets de la barre du haut. Rien n’est supprimé : ses tâches et son historique restent, et Tous les projets les compte toujours.",
   "settingsProjectsSaveDetails": "Enregistrer les détails",
   "settingsProjectsScope": "Périmètre",
   "settingsProjectsScopeDescription": "Le travail qui relève de ce projet. Votre second le lit pour choisir où va le nouveau travail.",

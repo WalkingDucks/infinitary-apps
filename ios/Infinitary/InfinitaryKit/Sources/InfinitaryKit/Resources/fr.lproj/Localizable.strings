@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "construit sur place";
 "settingsProjectsRowRecommends" = "propose les choix par défaut";
 "settingsProjectsRowRuns" = "s’exécute %1$@";
+"settingsProjectsRowShown" = "Afficher dans la rangée des projets";
+"settingsProjectsRowShownDescription" = "Désactivez pour retirer la pastille de ce projet de la rangée des projets de la barre du haut. Rien n’est supprimé : ses tâches et son historique restent, et Tous les projets les compte toujours.";
 "settingsProjectsSaveDetails" = "Enregistrer les détails";
 "settingsProjectsScope" = "Périmètre";
 "settingsProjectsScopeDescription" = "Le travail qui relève de ce projet. Votre second le lit pour choisir où va le nouveau travail.";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "Fermer la rangée des projets";
 "shellProjectFocusPill" = "Se concentrer sur un projet : %1$@";
 "shellProjectFocusRow" = "Se concentrer sur un projet";
+"shellProjectHiddenMenu" = "Projets masqués";
+"shellProjectHide" = "Masquer %1$@ de cette rangée";
 "shellProjectMoreMenu" = "Plus de projets";
 "shellProjectPillWords" = "%2$@ · %3$@ en attente de vous · %4$@ en cours · %1$@ au repos";
 "shellProjectShowAll" = "Afficher tous les projets";
+"shellProjectShowHidden" = "Afficher %1$@";
 "shellPromptCheckConnection" = "vérifiez d’abord votre connexion";
 "shellPromptConnectFirst" = "connectez d’abord un abonnement";
 "shellPromptFirstTask" = "confiez une tâche à votre second";

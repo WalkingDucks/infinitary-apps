@@ -7253,6 +7253,8 @@
     <string name="settingsProjectsRowPersonal">xây dựng tại chỗ</string>
     <string name="settingsProjectsRowRecommends">đề xuất mặc định</string>
     <string name="settingsProjectsRowRuns">chạy %1$s</string>
+    <string name="settingsProjectsRowShown">Hiện trong hàng dự án</string>
+    <string name="settingsProjectsRowShownDescription">Tắt để bỏ nhãn của dự án này khỏi hàng dự án ở thanh trên. Không có gì bị xóa: các tác vụ và lịch sử vẫn còn, và Tất cả dự án vẫn tính chúng.</string>
     <string name="settingsProjectsSaveDetails">Lưu chi tiết</string>
     <string name="settingsProjectsScope">Phạm vi</string>
     <string name="settingsProjectsScopeDescription">Những loại công việc thuộc về dự án này. Thuyền phó đọc mục này để chọn nơi giao công việc mới.</string>
@@ -8441,12 +8443,18 @@
     <string name="shellProjectCloseRow">Đóng hàng dự án</string>
     <string name="shellProjectFocusPill">Tập trung vào một dự án: %1$s</string>
     <string name="shellProjectFocusRow">Tập trung vào một dự án</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="other">%1$s đã ẩn</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">Dự án đã ẩn</string>
+    <string name="shellProjectHide">Ẩn %1$s khỏi hàng này</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="other">Thêm %1$s dự án</item>
     </plurals>
     <string name="shellProjectMoreMenu">Thêm dự án</string>
     <string name="shellProjectPillWords">%2$s · %3$s đang chờ bạn · %4$s đang làm · %1$s đang nghỉ</string>
     <string name="shellProjectShowAll">Hiện tất cả dự án</string>
+    <string name="shellProjectShowHidden">Hiện %1$s</string>
     <string name="shellPromptCheckConnection">hãy kiểm tra kết nối trước</string>
     <string name="shellPromptConnectFirst">hãy kết nối gói đăng ký trước</string>
     <string name="shellPromptFirstTask">giao tác vụ cho thuyền phó của bạn</string>

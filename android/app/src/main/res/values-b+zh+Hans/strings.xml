@@ -7253,6 +7253,8 @@
     <string name="settingsProjectsRowPersonal">就地构建</string>
     <string name="settingsProjectsRowRecommends">推荐默认</string>
     <string name="settingsProjectsRowRuns">%1$s运行</string>
+    <string name="settingsProjectsRowShown">在项目行中显示</string>
+    <string name="settingsProjectsRowShownDescription">关闭后，此项目的标签会从顶部栏的项目行中移除。不会删除任何内容：它的任务和历史都会保留，“所有项目”仍会统计它们。</string>
     <string name="settingsProjectsSaveDetails">保存详细信息</string>
     <string name="settingsProjectsScope">范围</string>
     <string name="settingsProjectsScopeDescription">哪些工作属于这个项目。你的大副会读取它来决定新工作放在哪里。</string>
@@ -8441,12 +8443,18 @@
     <string name="shellProjectCloseRow">关闭项目栏</string>
     <string name="shellProjectFocusPill">聚焦于一个项目：%1$s</string>
     <string name="shellProjectFocusRow">聚焦于一个项目</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="other">已隐藏 %1$s 个</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">已隐藏的项目</string>
+    <string name="shellProjectHide">从此行隐藏 %1$s</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="other">还有 %1$s 个项目</item>
     </plurals>
     <string name="shellProjectMoreMenu">更多项目</string>
     <string name="shellProjectPillWords">%2$s · %3$s 个等你处理 · %4$s 个进行中 · %1$s 个空闲</string>
     <string name="shellProjectShowAll">显示所有项目</string>
+    <string name="shellProjectShowHidden">显示 %1$s</string>
     <string name="shellPromptCheckConnection">请先检查你的连接</string>
     <string name="shellPromptConnectFirst">请先连接一个订阅</string>
     <string name="shellPromptFirstTask">给你的大副一个任务</string>

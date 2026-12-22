@@ -15,6 +15,14 @@ A task captures its selected route and the host's contribution state on its deli
 Saved story destinations may additionally carry `media: card-only`, retaining the pictures on the card while publishing the contribution as text.
 The migration history guard refuses a build that predates the new column before it can write these records.
 
+## Project row visibility
+
+`projects.row_hidden_at` is a nullable timestamp the person sets with the × on a pill in the top bar's project row or the Show in the project row switch; null means the project shows.
+`ProjectStore.setRowHidden` is its only writer, and it changes nothing else about the project: tasks, cards, crew and history stay, and All projects still counts them.
+The migration only adds the column, so an existing project keeps showing.
+The migration history guard refuses a build that predates the new column before it can write these records, so an older build never opens a migrated record and ignores the mark.
+Task export does not carry the mark, so an imported record shows every project until the person hides it again.
+
 ## Before services start
 
 `createServices` first calls `assertSavedDataCompatible` in `src/core/storage/db.ts`, before overflow initialization, shell probes, account vault warming, database writes, launch/crash counters, agents or derived views.

@@ -3839,6 +3839,20 @@
       <string>你的大副透過 %2$@ 回應，它的 %1$ld 個模型需要重新檢查一次。檢查可能會用到計費的 token，而且只會送出測試文字，絕不會送出你的工作內容。</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>已隱藏 %1$ld 個</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

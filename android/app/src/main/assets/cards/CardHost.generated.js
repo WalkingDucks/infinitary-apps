@@ -200859,6 +200859,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `runs ${where}`;
   }
+  function settingsProjectsRowShown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العرض في صف المشاريع`;
+      case "de":
+        return `In der Projektreihe anzeigen`;
+      case "es":
+        return `Mostrar en la fila de proyectos`;
+      case "fr":
+        return `Afficher dans la rangée des projets`;
+      case "ja":
+        return `プロジェクトの列に表示`;
+      case "ko":
+        return `프로젝트 줄에 표시`;
+      case "pl":
+        return `Pokaż w rzędzie projektów`;
+      case "pt-BR":
+        return `Mostrar na fileira de projetos`;
+      case "ru":
+        return `Показывать в ряду проектов`;
+      case "vi":
+        return `Hiện trong hàng dự án`;
+      case "zh-Hans":
+        return `在项目行中显示`;
+      case "zh-Hant":
+        return `在專案列中顯示`;
+      case "en-XA":
+        return `[Šĥöŵ îñ ţĥé þŕöĵéçţ ŕöŵ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show in the project row‬`;
+    }
+    return `Show in the project row`;
+  }
+  function settingsProjectsRowShownDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقفه لإزالة شارة هذا المشروع من صف المشاريع في الشريط العلوي. لا يُحذف شيء: تبقى مهامه وسجله، وما زالت «كل المشاريع» تحتسبها.`;
+      case "de":
+        return `Ausschalten, um die Schaltfläche dieses Projekts aus der Projektreihe der oberen Leiste zu nehmen. Nichts wird gelöscht: Aufgaben und Verlauf bleiben, und Alle Projekte zählt sie weiter.`;
+      case "es":
+        return `Desactívalo para quitar la píldora de este proyecto de la fila de proyectos de la barra superior. No se borra nada: sus tareas y su historial se quedan, y Todos los proyectos los sigue contando.`;
+      case "fr":
+        return `Désactivez pour retirer la pastille de ce projet de la rangée des projets de la barre du haut. Rien n’est supprimé : ses tâches et son historique restent, et Tous les projets les compte toujours.`;
+      case "ja":
+        return `オフにすると、このプロジェクトのピルが上部バーのプロジェクトの列から外れます。何も削除されません。タスクと履歴は残り、「すべてのプロジェクト」は引き続きそれらを数えます。`;
+      case "ko":
+        return `끄면 이 프로젝트의 알약이 상단 바의 프로젝트 줄에서 빠집니다. 삭제되는 것은 없습니다. 작업과 기록은 그대로 남고 '모든 프로젝트'는 계속 집계합니다.`;
+      case "pl":
+        return `Wyłącz, aby zdjąć pastylkę tego projektu z rzędu projektów na górnym pasku. Nic nie jest usuwane: zadania i historia zostają, a Wszystkie projekty nadal je liczy.`;
+      case "pt-BR":
+        return `Desative para tirar a pílula deste projeto da fileira de projetos da barra superior. Nada é apagado: as tarefas e o histórico ficam, e Todos os projetos continua contando.`;
+      case "ru":
+        return `Выключите, чтобы убрать значок этого проекта из ряда проектов в верхней панели. Ничего не удаляется: задачи и история остаются, а «Все проекты» по-прежнему их считает.`;
+      case "vi":
+        return `Tắt để bỏ nhãn của dự án này khỏi hàng dự án ở thanh trên. Không có gì bị xóa: các tác vụ và lịch sử vẫn còn, và Tất cả dự án vẫn tính chúng.`;
+      case "zh-Hans":
+        return `关闭后，此项目的标签会从顶部栏的项目行中移除。不会删除任何内容：它的任务和历史都会保留，“所有项目”仍会统计它们。`;
+      case "zh-Hant":
+        return `關閉後，此專案的標籤會從頂端列的專案列中移除。不會刪除任何內容：它的任務與歷史都會保留，「所有專案」仍會統計它們。`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ ţö ţáķé ţĥîš þŕöĵéçţ'š þîļļ öûţ öƒ ţĥé ţöþ ƀáŕ'š þŕöĵéçţ ŕöŵ. Ñöţĥîñĝ îš ðéļéţéð: îţš ţášķš áñð ĥîšţöŕý šţáý, áñð Åļļ þŕöĵéçţš šţîļļ çöûñţš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off to take this project's pill out of the top bar's project row. Nothing is deleted: its tasks and history stay, and All projects still counts them.‬`;
+    }
+    return `Turn off to take this project's pill out of the top bar's project row. Nothing is deleted: its tasks and history stay, and All projects still counts them.`;
+  }
   function settingsProjectsSaveDetails() {
     switch (currentLanguage()) {
       case "ar":
@@ -240914,6 +240980,194 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Focus on a project`;
   }
+  function shellProjectHiddenCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} مخفي`;
+          case "one":
+            return `${count} مخفي`;
+          case "two":
+            return `${count} مخفيان`;
+          case "few":
+            return `${count} مخفية`;
+          case "many":
+            return `${count} مخفيًا`;
+          default:
+            return `${count} مخفي`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ausgeblendet`;
+          default:
+            return `${count} ausgeblendet`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} oculto`;
+          case "many":
+            return `${count} de ocultos`;
+          default:
+            return `${count} ocultos`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} masqué`;
+          case "many":
+            return `${count} de masqués`;
+          default:
+            return `${count} masqués`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件を非表示`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개 숨김`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ukryty`;
+          case "few":
+            return `${count} ukryte`;
+          case "many":
+            return `${count} ukrytych`;
+          default:
+            return `${count} ukrytego`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} oculto`;
+          case "many":
+            return `${count} de ocultos`;
+          default:
+            return `${count} ocultos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} скрыт`;
+          case "few":
+            return `${count} скрыто`;
+          case "many":
+            return `${count} скрыто`;
+          default:
+            return `${count} скрыто`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} đã ẩn`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已隐藏 ${count} 个`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已隱藏 ${count} 個`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ĥîððéñ ~~~]`;
+          default:
+            return `[${count} ĥîððéñ ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ hidden‬`;
+          default:
+            return `${count}‮ hidden‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} hidden`;
+      default:
+        return `${count} hidden`;
+    }
+  }
+  function shellProjectHiddenMenu() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشاريع المخفية`;
+      case "de":
+        return `Ausgeblendete Projekte`;
+      case "es":
+        return `Proyectos ocultos`;
+      case "fr":
+        return `Projets masqués`;
+      case "ja":
+        return `非表示のプロジェクト`;
+      case "ko":
+        return `숨긴 프로젝트`;
+      case "pl":
+        return `Ukryte projekty`;
+      case "pt-BR":
+        return `Projetos ocultos`;
+      case "ru":
+        return `Скрытые проекты`;
+      case "vi":
+        return `Dự án đã ẩn`;
+      case "zh-Hans":
+        return `已隐藏的项目`;
+      case "zh-Hant":
+        return `已隱藏的專案`;
+      case "en-XA":
+        return `[Ĥîððéñ þŕöĵéçţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Hidden projects‬`;
+    }
+    return `Hidden projects`;
+  }
+  function shellProjectHide(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إخفاء ${name} من هذا الصف`;
+      case "de":
+        return `${name} aus dieser Reihe ausblenden`;
+      case "es":
+        return `Ocultar ${name} de esta fila`;
+      case "fr":
+        return `Masquer ${name} de cette rangée`;
+      case "ja":
+        return `${name}をこの列から非表示にする`;
+      case "ko":
+        return `이 줄에서 ${name} 숨기기`;
+      case "pl":
+        return `Ukryj ${name} w tym rzędzie`;
+      case "pt-BR":
+        return `Ocultar ${name} desta fileira`;
+      case "ru":
+        return `Скрыть ${name} из этого ряда`;
+      case "vi":
+        return `Ẩn ${name} khỏi hàng này`;
+      case "zh-Hans":
+        return `从此行隐藏 ${name}`;
+      case "zh-Hant":
+        return `從此列隱藏 ${name}`;
+      case "en-XA":
+        return `[Ĥîðé ${name} ƒŕöɱ ţĥîš ŕöŵ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hide ‬${name}‮ from this row‬`;
+    }
+    return `Hide ${name} from this row`;
+  }
   function shellProjectMoreCount(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -241137,6 +241391,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show all projects‬`;
     }
     return `Show all projects`;
+  }
+  function shellProjectShowHidden(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض ${name}`;
+      case "de":
+        return `${name} anzeigen`;
+      case "es":
+        return `Mostrar ${name}`;
+      case "fr":
+        return `Afficher ${name}`;
+      case "ja":
+        return `${name}を表示`;
+      case "ko":
+        return `${name} 표시`;
+      case "pl":
+        return `Pokaż ${name}`;
+      case "pt-BR":
+        return `Mostrar ${name}`;
+      case "ru":
+        return `Показать ${name}`;
+      case "vi":
+        return `Hiện ${name}`;
+      case "zh-Hans":
+        return `显示 ${name}`;
+      case "zh-Hant":
+        return `顯示 ${name}`;
+      case "en-XA":
+        return `[Šĥöŵ ${name} ~~]`;
+      case "ar-XB":
+        return `‮Show ‬${name}`;
+    }
+    return `Show ${name}`;
   }
   function shellPromptCheckConnection() {
     switch (currentLanguage()) {
@@ -268289,6 +268577,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsRowPersonal,
     settingsProjectsRowRecommends,
     settingsProjectsRowRuns,
+    settingsProjectsRowShown,
+    settingsProjectsRowShownDescription,
     settingsProjectsSaveDetails,
     settingsProjectsScope,
     settingsProjectsScopeDescription,
@@ -269429,10 +269719,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellProjectCloseRow,
     shellProjectFocusPill,
     shellProjectFocusRow,
+    shellProjectHiddenCount,
+    shellProjectHiddenMenu,
+    shellProjectHide,
     shellProjectMoreCount,
     shellProjectMoreMenu,
     shellProjectPillWords,
     shellProjectShowAll,
+    shellProjectShowHidden,
     shellPromptCheckConnection,
     shellPromptConnectFirst,
     shellPromptFirstTask,
@@ -275405,6 +275699,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsRowPersonal": [],
     "settingsProjectsRowRecommends": [],
     "settingsProjectsRowRuns": ["where"],
+    "settingsProjectsRowShown": [],
+    "settingsProjectsRowShownDescription": [],
     "settingsProjectsSaveDetails": [],
     "settingsProjectsScope": [],
     "settingsProjectsScopeDescription": [],
@@ -276545,10 +276841,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellProjectCloseRow": [],
     "shellProjectFocusPill": ["words"],
     "shellProjectFocusRow": [],
+    "shellProjectHiddenCount": ["count"],
+    "shellProjectHiddenMenu": [],
+    "shellProjectHide": ["name"],
     "shellProjectMoreCount": ["count"],
     "shellProjectMoreMenu": [],
     "shellProjectPillWords": ["idle", "name", "waiting", "working"],
     "shellProjectShowAll": [],
+    "shellProjectShowHidden": ["name"],
     "shellPromptCheckConnection": [],
     "shellPromptConnectFirst": [],
     "shellPromptFirstTask": [],
@@ -286373,6 +286673,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "project-settings": true,
     "project-move": true,
     "project-name": true,
+    "project-row-hidden": true,
     "project-tags": [
       "destructive",
       "Removing a tag takes it off every task for good; tags are not panel data yet"
@@ -301377,6 +301678,12 @@ ${startersHtml()}`;
      */
     repos: array(projectRepoViewSchema).optional(),
     archived: boolean(),
+    /**
+     * True while the captain has hidden the project from the top bar's project
+     * row (`project-row-hidden.md`); absent while it shows, and on an older
+     * home. Only the row and the phone Filter read it.
+     */
+    rowHidden: boolean().optional(),
     /**
      * The project's own tags, alphabetical (docs/task-tags.md). Absent while
      * it has none, and on an older home.

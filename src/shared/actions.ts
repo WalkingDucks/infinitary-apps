@@ -348,6 +348,36 @@ const actionLines = {
     }),
     done: (v) => `Renamed project ${v.was as string} to ${v.name as string}`,
   },
+  // The top bar's project row (docs/project-focus.md): the pill's × and the
+  // "hidden" menu send the same request. Nothing is deleted.
+  "project-row-hidden": {
+    area: "projects",
+    tier: "asked",
+    change: "inf:projects:row-hidden",
+    current: "inf:projects:list",
+    value: z.strictObject({
+      projectId: z.string().min(1),
+      hidden: z.boolean(),
+    }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Hide a project's pill from the top bar's project row, or show it again, when asked (projectId from the current projects; hidden true hides). Nothing is deleted: its tasks, cards, crew and history stay, and All projects still counts them.",
+    toRequest: (v) => [v.projectId, v.hidden],
+    readValue: (c) => ({
+      projects: (c as ProjectView[])
+        .filter((project) => !project.archived)
+        .map(({ id, key, name, rowHidden }) => ({ id, key, name, hidden: rowHidden === true })),
+    }),
+    // A press that found the mark as asked changed nothing, so it leaves no line.
+    trailOf: (_args, result) => {
+      const done = result as { name: string; hidden: boolean; changed: boolean };
+      return done.changed ? { name: done.name, hidden: done.hidden } : null;
+    },
+    // i18n-exempt: activity trail line matching sibling project-* actions
+    done: (v) =>
+      v.hidden
+        ? `Hid ${v.name as string} from the project row`
+        : `Showed ${v.name as string} in the project row`,
+  },
   ...tagLines,
   // Where a project's next task starts (docs/helper.md, "Runs on"): asked,
   // like the project's other settings. A task already started finishes

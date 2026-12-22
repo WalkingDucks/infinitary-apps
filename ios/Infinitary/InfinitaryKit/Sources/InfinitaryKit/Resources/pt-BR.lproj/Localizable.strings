@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "feito no local";
 "settingsProjectsRowRecommends" = "recomenda padrões";
 "settingsProjectsRowRuns" = "roda %1$@";
+"settingsProjectsRowShown" = "Mostrar na fileira de projetos";
+"settingsProjectsRowShownDescription" = "Desative para tirar a pílula deste projeto da fileira de projetos da barra superior. Nada é apagado: as tarefas e o histórico ficam, e Todos os projetos continua contando.";
 "settingsProjectsSaveDetails" = "Salvar detalhes";
 "settingsProjectsScope" = "Escopo";
 "settingsProjectsScopeDescription" = "Que trabalho pertence a este projeto. Seu imediato lê isso para escolher para onde vai o trabalho novo.";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "Fechar a linha de projetos";
 "shellProjectFocusPill" = "Focar em um projeto: %1$@";
 "shellProjectFocusRow" = "Focar em um projeto";
+"shellProjectHiddenMenu" = "Projetos ocultos";
+"shellProjectHide" = "Ocultar %1$@ desta fileira";
 "shellProjectMoreMenu" = "Mais projetos";
 "shellProjectPillWords" = "%2$@ · %3$@ esperando por você · %4$@ trabalhando · %1$@ ociosas";
 "shellProjectShowAll" = "Mostrar todos os projetos";
+"shellProjectShowHidden" = "Mostrar %1$@";
 "shellPromptCheckConnection" = "verifique sua conexão primeiro";
 "shellPromptConnectFirst" = "conecte uma assinatura primeiro";
 "shellPromptFirstTask" = "dê uma tarefa ao seu imediato";

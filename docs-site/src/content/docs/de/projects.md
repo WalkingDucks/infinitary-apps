@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "ae018b563979b6f2"
   "#how-changes-reach-your-project":
     "6049a8fd02f8feb8"
   "#settings-from-a-projects-files":
@@ -180,6 +180,8 @@ Jeder Aufgabenschlüssel im Kopf einer Karte, in ihren Worten, in ihrem Titel un
 
 Drück auf das **×** neben der Auswahl (**Alle Projekte anzeigen**) oder wähl **Alle Projekte** in der Reihe, um wieder alles zu sehen.
 Infinitary merkt sich deinen Fokus, wenn du es neu startest.
+
+Um ein abgeschlossenes Projekt aus der Reihe zu nehmen, öffne die Reihe und drück auf das **×** an seiner Auswahl (**{name} aus dieser Reihe ausblenden**) oder auf Entf. Nichts wird gelöscht: Aufgaben, Karten und Verlauf bleiben, und **Alle Projekte** zählt sie weiter. Eine gestrichelte Auswahl **N ausgeblendet** am Ende der Reihe listet die ausgeblendeten Projekte; wähl eines (**{name} anzeigen**), um es zurückzuholen. Auf der Seite eines Projekts unter **Einstellungen → Projekte** kannst du außerdem **In der Projektreihe anzeigen** an- oder ausschalten; das ist der Weg zurück, wenn weniger als zwei Projekte sichtbar bleiben. Scratch hat keine Seite; sein Schalter steht unter der Projektliste in **Einstellungen → Projekte**. Ein ausgeblendetes Projekt verschwindet auch aus dem Filter auf deinem iPhone, iPad oder Android-Telefon; das Telefon hat selbst keine Ausblenden-Steuerung.
 
 Auf deinem iPhone oder iPad tippst du rechts in der oberen Leiste auf **Filter**, um das Telefon auf ein Projekt zu konzentrieren.
 Das Telefon behält für jeden Computer seinen eigenen Fokus, getrennt von dem auf deinem Computer.

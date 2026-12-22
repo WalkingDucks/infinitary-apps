@@ -15,7 +15,8 @@ import { closedLeftOutDone, type ProjectView, type TaskBoard, type TaskView } fr
  * the stage paints its crew ember or cyan.
  */
 
-export type FocusProjectInput = Pick<ProjectView, "id" | "key" | "name" | "repo" | "archived">;
+export type FocusProjectInput = Pick<ProjectView, "id" | "key" | "name" | "repo" | "archived"> &
+  Partial<Pick<ProjectView, "rowHidden">>;
 
 export type FocusTaskInput = NowGroupInput & Pick<TaskView, "projectId">;
 
@@ -32,6 +33,12 @@ export type ProjectPill = {
 /** The pills and the totals the All projects pill shows. */
 export type ProjectPills = {
   projects: ProjectPill[];
+  /**
+   * Projects the captain hid from the row (docs/project-focus.md), in the
+   * same order, for the "hidden" menu. Their tasks still count in the
+   * totals below, which All projects shows.
+   */
+  hidden: ProjectPill[];
   waiting: number;
   working: number;
   idle: number;
@@ -44,7 +51,8 @@ export type ProjectPills = {
  * Done rows a board read without its closed rows left out; an archived
  * project gets none (the captain's answer to INF-1091's question 8, and to
  * INF-1292's: one project of yours and an idle workspace leave nothing to
- * choose).
+ * choose). A project the captain hid from the row gets no pill either but is
+ * returned in `hidden`, and its tasks stay in the totals.
  */
 export function projectPillsOf(board: {
   projects: readonly FocusProjectInput[];
@@ -68,7 +76,7 @@ export function projectPillsOf(board: {
     }
     counts.set(task.projectId, entry);
   }
-  const projects = board.projects
+  const listed = board.projects
     .filter(
       (project) =>
         !project.archived &&
@@ -82,8 +90,14 @@ export function projectPillsOf(board: {
       waiting: counts.get(project.id)?.waiting ?? 0,
       working: counts.get(project.id)?.working ?? 0,
       idle: counts.get(project.id)?.idle ?? 0,
+      hidden: project.rowHidden === true,
     }));
-  return { projects, ...totals };
+  const pill = ({ hidden: _hidden, ...rest }: (typeof listed)[number]): ProjectPill => rest;
+  return {
+    projects: listed.filter((project) => !project.hidden).map(pill),
+    hidden: listed.filter((project) => project.hidden).map(pill),
+    ...totals,
+  };
 }
 
 /**

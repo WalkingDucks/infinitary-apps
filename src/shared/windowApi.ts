@@ -1042,6 +1042,11 @@ export type FirstmateApi = {
     list: () => Promise<ProjectView[]>;
     /** Name a project of several repositories; one of one is named with its repository. */
     rename: (projectId: string, name: string) => Promise<{ id: string; name: string }>;
+    /** Hide a project from the top bar's project row, or show it again; nothing is deleted. */
+    rowHidden: (
+      projectId: string,
+      hidden: boolean,
+    ) => Promise<{ id: string; name: string; hidden: boolean; changed: boolean }>;
     /** Add, edit or remove one of a project's tags (docs/task-tags.md). */
     tags: (change: ProjectTagChange) => Promise<ProjectTagChangeResult>;
     /** Each project's Check existing tasks, or the one named, counted for these tags. */

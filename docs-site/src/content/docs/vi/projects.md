@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "ae018b563979b6f2"
   "#how-changes-reach-your-project":
     "6049a8fd02f8feb8"
   "#settings-from-a-projects-files":
@@ -180,6 +180,8 @@ Mỗi mã tác vụ ở dòng đầu của thẻ, nội dung, tiêu đề và ch
 
 Nhấn **×** bên cạnh nút (**Hiện tất cả dự án**), hoặc chọn **Tất cả dự án** trong hàng, để xem lại mọi thứ.
 Infinitary ghi nhớ tiêu điểm của bạn khi bạn khởi động lại.
+
+Để dọn một dự án đã xong khỏi hàng, hãy mở hàng và nhấn **×** trên nhãn của nó (**Ẩn {name} khỏi hàng này**), hoặc nhấn Delete trên đó. Không có gì bị xóa: tác vụ, thẻ và lịch sử vẫn còn, và **Tất cả dự án** vẫn tính chúng. Một nhãn nét đứt **N đã ẩn** ở cuối hàng liệt kê các dự án đã ẩn; chọn một dự án (**Hiện {name}**) để đưa nó trở lại. Bạn cũng có thể bật hoặc tắt **Hiện trong hàng dự án** trên trang của một dự án, trong **Cài đặt → Dự án**; đó là đường quay lại khi còn dưới hai dự án được hiển thị. Scratch không có trang riêng, nên công tắc của nó nằm dưới danh sách dự án trong **Cài đặt → Dự án**. Dự án đã ẩn cũng biến khỏi Bộ lọc trên iPhone, iPad hoặc điện thoại Android; điện thoại không có nút ẩn riêng.
 
 Trên iPhone hoặc iPad, chạm **Lọc** ở bên phải thanh trên cùng để tập trung điện thoại vào một dự án.
 Điện thoại giữ tiêu điểm riêng cho từng máy tính, tách biệt với tiêu điểm trên máy tính của bạn.

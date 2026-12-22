@@ -2083,6 +2083,8 @@
   "settingsProjectsRowPersonal": "собирается прямо в папке",
   "settingsProjectsRowRecommends": "рекомендует варианты",
   "settingsProjectsRowRuns": "работает {where}",
+  "settingsProjectsRowShown": "Показывать в ряду проектов",
+  "settingsProjectsRowShownDescription": "Выключите, чтобы убрать значок этого проекта из ряда проектов в верхней панели. Ничего не удаляется: задачи и история остаются, а «Все проекты» по-прежнему их считает.",
   "settingsProjectsSaveDetails": "Сохранить подробности",
   "settingsProjectsScope": "Область",
   "settingsProjectsScopeDescription": "Какая работа относится к этому проекту. Ваш старпом читает это, чтобы решить, куда направить новую работу.",

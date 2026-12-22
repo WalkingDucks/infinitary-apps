@@ -4935,6 +4935,24 @@
       <string>Votre second répond depuis %2$@, et ses %1$ld modèles doivent être vérifiés une nouvelle fois. La vérification peut consommer des jetons facturables et n’envoie que du texte de test, jamais votre travail.</string>
     </dict>
   </dict>
+  <key>shellProjectHiddenCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld masqué</string>
+      <key>many</key>
+      <string>%1$ld de masqués</string>
+      <key>other</key>
+      <string>%1$ld masqués</string>
+    </dict>
+  </dict>
   <key>shellProjectMoreCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

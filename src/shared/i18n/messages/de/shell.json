@@ -109,6 +109,13 @@
   "shellProjectCloseRow": "Projektzeile schließen",
   "shellProjectFocusPill": "Auf ein Projekt konzentrieren: {words}",
   "shellProjectFocusRow": "Auf ein Projekt konzentrieren",
+  "shellProjectHiddenCount": {
+    "plural": "count",
+    "one": "{count} ausgeblendet",
+    "other": "{count} ausgeblendet"
+  },
+  "shellProjectHiddenMenu": "Ausgeblendete Projekte",
+  "shellProjectHide": "{name} aus dieser Reihe ausblenden",
   "shellProjectMoreCount": {
     "plural": "count",
     "one": "{count} weiteres Projekt",
@@ -117,6 +124,7 @@
   "shellProjectMoreMenu": "Weitere Projekte",
   "shellProjectPillWords": "{name} · {waiting} warten auf dich · {working} in Arbeit · {idle} im Leerlauf",
   "shellProjectShowAll": "Alle Projekte anzeigen",
+  "shellProjectShowHidden": "{name} anzeigen",
   "shellPromptCheckConnection": "prüf zuerst deine Verbindung",
   "shellPromptConnectFirst": "verbinde zuerst ein Abo",
   "shellPromptFirstTask": "gib deinem ersten Offizier eine Aufgabe",

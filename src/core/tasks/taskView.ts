@@ -514,6 +514,7 @@ function projectView(
     repo: repos[0] ?? null,
     ...(repos.length > 0 ? { repos } : {}),
     archived: project.archivedAt !== null,
+    ...(project.rowHiddenAt !== undefined ? { rowHidden: true } : {}),
     ...tagsOf(tags),
     counts: counts.get(project.id) ?? NO_COUNTS,
   };

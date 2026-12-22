@@ -6500,6 +6500,8 @@
 "settingsProjectsRowPersonal" = "construido en el lugar";
 "settingsProjectsRowRecommends" = "recomienda por defecto";
 "settingsProjectsRowRuns" = "se ejecuta %1$@";
+"settingsProjectsRowShown" = "Mostrar en la fila de proyectos";
+"settingsProjectsRowShownDescription" = "Desactívalo para quitar la píldora de este proyecto de la fila de proyectos de la barra superior. No se borra nada: sus tareas y su historial se quedan, y Todos los proyectos los sigue contando.";
 "settingsProjectsSaveDetails" = "Guardar detalles";
 "settingsProjectsScope" = "Alcance";
 "settingsProjectsScopeDescription" = "Qué trabajo pertenece a este proyecto. Tu primer oficial lo lee para elegir adónde va el trabajo nuevo.";
@@ -7616,9 +7618,12 @@
 "shellProjectCloseRow" = "Cerrar la fila de proyectos";
 "shellProjectFocusPill" = "Centrarse en un proyecto: %1$@";
 "shellProjectFocusRow" = "Centrarse en un proyecto";
+"shellProjectHiddenMenu" = "Proyectos ocultos";
+"shellProjectHide" = "Ocultar %1$@ de esta fila";
 "shellProjectMoreMenu" = "Más proyectos";
 "shellProjectPillWords" = "%2$@ · %3$@ esperándote · %4$@ trabajando · %1$@ en reposo";
 "shellProjectShowAll" = "Mostrar todos los proyectos";
+"shellProjectShowHidden" = "Mostrar %1$@";
 "shellPromptCheckConnection" = "comprueba primero tu conexión";
 "shellPromptConnectFirst" = "conecta primero una suscripción";
 "shellPromptFirstTask" = "dale una tarea a tu primer oficial";

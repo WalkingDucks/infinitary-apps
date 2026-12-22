@@ -85975,6 +85975,9 @@
                 "archived": {
                   "type": "boolean"
                 },
+                "rowHidden": {
+                  "type": "boolean"
+                },
                 "tags": {
                   "type": "array",
                   "items": {
@@ -108194,6 +108197,9 @@
             "archived": {
               "type": "boolean"
             },
+            "rowHidden": {
+              "type": "boolean"
+            },
             "tags": {
               "type": "array",
               "items": {
@@ -108299,6 +108305,48 @@
           "id",
           "name",
           "was"
+        ]
+      }
+    },
+    "inf:projects:row-hidden": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "changed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "hidden",
+          "changed"
         ]
       }
     },
@@ -149004,6 +149052,7 @@
                       "project-settings",
                       "project-move",
                       "project-name",
+                      "project-row-hidden",
                       "project-runs-on",
                       "device-rename",
                       "theme",
@@ -149713,6 +149762,7 @@
                       "project-settings",
                       "project-move",
                       "project-name",
+                      "project-row-hidden",
                       "project-runs-on",
                       "device-rename",
                       "theme",
@@ -150641,6 +150691,7 @@
                       "project-settings",
                       "project-move",
                       "project-name",
+                      "project-row-hidden",
                       "project-runs-on",
                       "device-rename",
                       "theme",
@@ -178837,6 +178888,9 @@
                 "archived": {
                   "type": "boolean"
                 },
+                "rowHidden": {
+                  "type": "boolean"
+                },
                 "tags": {
                   "type": "array",
                   "items": {
@@ -183685,6 +183739,9 @@
                 "archived": {
                   "type": "boolean"
                 },
+                "rowHidden": {
+                  "type": "boolean"
+                },
                 "tags": {
                   "type": "array",
                   "items": {
@@ -183954,6 +184011,7 @@
                       "project-settings",
                       "project-move",
                       "project-name",
+                      "project-row-hidden",
                       "project-runs-on",
                       "device-rename",
                       "theme",
@@ -184663,6 +184721,7 @@
                       "project-settings",
                       "project-move",
                       "project-name",
+                      "project-row-hidden",
                       "project-runs-on",
                       "device-rename",
                       "theme",
@@ -185451,6 +185510,7 @@
                       "project-settings",
                       "project-move",
                       "project-name",
+                      "project-row-hidden",
                       "project-runs-on",
                       "device-rename",
                       "theme",

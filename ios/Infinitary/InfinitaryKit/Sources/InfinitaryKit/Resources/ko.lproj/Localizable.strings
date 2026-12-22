@@ -6502,6 +6502,8 @@
 "settingsProjectsRowPersonal" = "그 자리에서 만듦";
 "settingsProjectsRowRecommends" = "기본값 추천";
 "settingsProjectsRowRuns" = "%1$@ 실행";
+"settingsProjectsRowShown" = "프로젝트 줄에 표시";
+"settingsProjectsRowShownDescription" = "끄면 이 프로젝트의 알약이 상단 바의 프로젝트 줄에서 빠집니다. 삭제되는 것은 없습니다. 작업과 기록은 그대로 남고 '모든 프로젝트'는 계속 집계합니다.";
 "settingsProjectsSaveDetails" = "세부 정보 저장";
 "settingsProjectsScope" = "범위";
 "settingsProjectsScopeDescription" = "이 프로젝트에 속하는 작업이에요. 일등항해사는 이것을 읽고 새 작업을 어디에 둘지 정해요.";
@@ -7618,9 +7620,12 @@
 "shellProjectCloseRow" = "프로젝트 줄 닫기";
 "shellProjectFocusPill" = "프로젝트에 집중: %1$@";
 "shellProjectFocusRow" = "프로젝트에 집중";
+"shellProjectHiddenMenu" = "숨긴 프로젝트";
+"shellProjectHide" = "이 줄에서 %1$@ 숨기기";
 "shellProjectMoreMenu" = "프로젝트 더 보기";
 "shellProjectPillWords" = "%2$@ · 내 응답 대기 %3$@ · 작업 중 %4$@ · 유휴 %1$@";
 "shellProjectShowAll" = "모든 프로젝트 보기";
+"shellProjectShowHidden" = "%1$@ 표시";
 "shellPromptCheckConnection" = "먼저 연결을 확인하세요";
 "shellPromptConnectFirst" = "먼저 구독을 연결하세요";
 "shellPromptFirstTask" = "일등항해사에게 작업 맡기기";

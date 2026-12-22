@@ -6755,6 +6755,8 @@ public enum PhoneMessages {
     public static func `settingsProjectsRowPersonal`() -> String { PhoneWords.format("settingsProjectsRowPersonal", []) }
     public static func `settingsProjectsRowRecommends`() -> String { PhoneWords.format("settingsProjectsRowRecommends", []) }
     public static func `settingsProjectsRowRuns`(`where`: String) -> String { PhoneWords.format("settingsProjectsRowRuns", [`where`]) }
+    public static func `settingsProjectsRowShown`() -> String { PhoneWords.format("settingsProjectsRowShown", []) }
+    public static func `settingsProjectsRowShownDescription`() -> String { PhoneWords.format("settingsProjectsRowShownDescription", []) }
     public static func `settingsProjectsSaveDetails`() -> String { PhoneWords.format("settingsProjectsSaveDetails", []) }
     public static func `settingsProjectsScope`() -> String { PhoneWords.format("settingsProjectsScope", []) }
     public static func `settingsProjectsScopeDescription`() -> String { PhoneWords.format("settingsProjectsScopeDescription", []) }
@@ -7895,10 +7897,14 @@ public enum PhoneMessages {
     public static func `shellProjectCloseRow`() -> String { PhoneWords.format("shellProjectCloseRow", []) }
     public static func `shellProjectFocusPill`(`words`: String) -> String { PhoneWords.format("shellProjectFocusPill", [`words`]) }
     public static func `shellProjectFocusRow`() -> String { PhoneWords.format("shellProjectFocusRow", []) }
+    public static func `shellProjectHiddenCount`(`count`: Int) -> String { PhoneWords.format("shellProjectHiddenCount", [`count`]) }
+    public static func `shellProjectHiddenMenu`() -> String { PhoneWords.format("shellProjectHiddenMenu", []) }
+    public static func `shellProjectHide`(`name`: String) -> String { PhoneWords.format("shellProjectHide", [`name`]) }
     public static func `shellProjectMoreCount`(`count`: Int) -> String { PhoneWords.format("shellProjectMoreCount", [`count`]) }
     public static func `shellProjectMoreMenu`() -> String { PhoneWords.format("shellProjectMoreMenu", []) }
     public static func `shellProjectPillWords`(`idle`: String, `name`: String, `waiting`: String, `working`: String) -> String { PhoneWords.format("shellProjectPillWords", [`idle`, `name`, `waiting`, `working`]) }
     public static func `shellProjectShowAll`() -> String { PhoneWords.format("shellProjectShowAll", []) }
+    public static func `shellProjectShowHidden`(`name`: String) -> String { PhoneWords.format("shellProjectShowHidden", [`name`]) }
     public static func `shellPromptCheckConnection`() -> String { PhoneWords.format("shellPromptCheckConnection", []) }
     public static func `shellPromptConnectFirst`() -> String { PhoneWords.format("shellPromptConnectFirst", []) }
     public static func `shellPromptFirstTask`() -> String { PhoneWords.format("shellPromptFirstTask", []) }
@@ -15270,6 +15276,8 @@ extension PhoneWords {
         "settingsProjectsRowPersonal": [],
         "settingsProjectsRowRecommends": [],
         "settingsProjectsRowRuns": ["where"],
+        "settingsProjectsRowShown": [],
+        "settingsProjectsRowShownDescription": [],
         "settingsProjectsSaveDetails": [],
         "settingsProjectsScope": [],
         "settingsProjectsScopeDescription": [],
@@ -16410,10 +16418,14 @@ extension PhoneWords {
         "shellProjectCloseRow": [],
         "shellProjectFocusPill": ["words"],
         "shellProjectFocusRow": [],
+        "shellProjectHiddenCount": ["count"],
+        "shellProjectHiddenMenu": [],
+        "shellProjectHide": ["name"],
         "shellProjectMoreCount": ["count"],
         "shellProjectMoreMenu": [],
         "shellProjectPillWords": ["idle", "name", "waiting", "working"],
         "shellProjectShowAll": [],
+        "shellProjectShowHidden": ["name"],
         "shellPromptCheckConnection": [],
         "shellPromptConnectFirst": [],
         "shellPromptFirstTask": [],
@@ -17307,6 +17319,7 @@ extension PhoneWords {
         "shareVotesClosed": "count",
         "shareVotesSoFar": "count",
         "shellGateFreshCheckLine": "count",
+        "shellProjectHiddenCount": "count",
         "shellProjectMoreCount": "count",
         "taskLeftoversEvidenceAnd": "count",
         "taskLeftoversOthers": "count",

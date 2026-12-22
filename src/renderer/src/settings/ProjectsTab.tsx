@@ -9,7 +9,7 @@ import { useCutWords } from "../design/core/overflowTitle";
 import { isView } from "../devices/viewWords";
 import { AddProject } from "./AddProject";
 import { FOLDER_THERE_WORDS } from "./addProjectWords";
-import { ProjectPage, type ProjectPageActions } from "./ProjectPage";
+import { ProjectPage, type ProjectPageActions, ProjectRowShown } from "./ProjectPage";
 import { type GroupProject, type ProjectEntry, projectEntries } from "./projectGroups";
 import { PROJECT_ROW_WORDS, projectRowWords } from "./projectsWords";
 import { runsOnWhere, useWorkComputers } from "./RunsOn";
@@ -470,6 +470,27 @@ export function ProjectsTab() {
         <AddProject repos={repos} onAdded={added} />
         <ProjectsFolderLine folder={folder} />
       </div>
+      {projects
+        .filter((one) => !one.archived && one.repo === null && !one.repos?.length)
+        .map((one) => (
+          <div key={one.id} data-project-scratch-row="" style={{ marginTop: ROW_GAP }}>
+            <div
+              style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)", marginBottom: LABEL_GAP }}
+            >
+              {one.name}
+            </div>
+            <div
+              style={{
+                background: "var(--bg-1)",
+                border: "1px solid var(--line-1)",
+                borderRadius: "var(--radius-m)",
+                padding: "0 18px",
+              }}
+            >
+              <ProjectRowShown projectId={one.id} />
+            </div>
+          </div>
+        ))}
     </div>
   );
 }

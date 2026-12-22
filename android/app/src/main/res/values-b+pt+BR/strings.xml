@@ -7753,6 +7753,8 @@
     <string name="settingsProjectsRowPersonal">feito no local</string>
     <string name="settingsProjectsRowRecommends">recomenda padrões</string>
     <string name="settingsProjectsRowRuns">roda %1$s</string>
+    <string name="settingsProjectsRowShown">Mostrar na fileira de projetos</string>
+    <string name="settingsProjectsRowShownDescription">Desative para tirar a pílula deste projeto da fileira de projetos da barra superior. Nada é apagado: as tarefas e o histórico ficam, e Todos os projetos continua contando.</string>
     <string name="settingsProjectsSaveDetails">Salvar detalhes</string>
     <string name="settingsProjectsScope">Escopo</string>
     <string name="settingsProjectsScopeDescription">Que trabalho pertence a este projeto. Seu imediato lê isso para escolher para onde vai o trabalho novo.</string>
@@ -8989,6 +8991,13 @@
     <string name="shellProjectCloseRow">Fechar a linha de projetos</string>
     <string name="shellProjectFocusPill">Focar em um projeto: %1$s</string>
     <string name="shellProjectFocusRow">Focar em um projeto</string>
+    <plurals name="shellProjectHiddenCount">
+        <item quantity="one">%1$s oculto</item>
+        <item quantity="many">%1$s de ocultos</item>
+        <item quantity="other">%1$s ocultos</item>
+    </plurals>
+    <string name="shellProjectHiddenMenu">Projetos ocultos</string>
+    <string name="shellProjectHide">Ocultar %1$s desta fileira</string>
     <plurals name="shellProjectMoreCount">
         <item quantity="one">Mais %1$s projeto</item>
         <item quantity="many">Mais %1$s projetos</item>
@@ -8997,6 +9006,7 @@
     <string name="shellProjectMoreMenu">Mais projetos</string>
     <string name="shellProjectPillWords">%2$s · %3$s esperando por você · %4$s trabalhando · %1$s ociosas</string>
     <string name="shellProjectShowAll">Mostrar todos os projetos</string>
+    <string name="shellProjectShowHidden">Mostrar %1$s</string>
     <string name="shellPromptCheckConnection">verifique sua conexão primeiro</string>
     <string name="shellPromptConnectFirst">conecte uma assinatura primeiro</string>
     <string name="shellPromptFirstTask">dê uma tarefa ao seu imediato</string>
